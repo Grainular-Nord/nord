@@ -5,8 +5,8 @@ layout: docs
 lastUpdated: true
 links:
     prev:
-        text: Configuration
-        link: /configuration
+        text: Content and loaders
+        link: /content
     next:
         text: Components and islands
         link: /islands

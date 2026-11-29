@@ -22,6 +22,8 @@ export {
     type AuroraStaticPage,
     defineConfig,
 } from './lib/config/config';
+export type { AuroraContentEntry, AuroraContentLoader } from './lib/content/content-loader';
+export { readData } from '@grainular/aurora/runtime';
 export {
     type AuroraBuildOptions,
     type AuroraDevOptions,

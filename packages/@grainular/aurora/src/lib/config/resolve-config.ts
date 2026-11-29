@@ -3,6 +3,7 @@ import { glob } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import type { UserConfig } from 'vite';
 import { normalizeRoutePath } from '../path/normalize-route-path';
+import { resolveRelativeFile } from '../path/resolve-relative-file';
 import type { AuroraConfig, AuroraNavigationItem } from './config';
 
 export type ResolvedContentRoute = {
@@ -14,7 +15,7 @@ export type ResolvedNavigationItem = Omit<AuroraNavigationItem, 'children'> & {
     children: ResolvedNavigationItem[];
 };
 
-export type ResolvedAuroraConfig = Omit<AuroraConfig, 'content' | 'navigation' | 'vite' | 'search'> & {
+export type ResolvedAuroraConfig = Omit<AuroraConfig, 'content' | 'navigation' | 'vite' | 'search' | 'llms'> & {
     root: string;
     configFile?: string;
     contentPatterns: string[];
@@ -24,6 +25,7 @@ export type ResolvedAuroraConfig = Omit<AuroraConfig, 'content' | 'navigation' |
     styles: string[];
     vite: UserConfig;
     search: boolean;
+    llms: boolean;
 };
 
 const patternRoot = (root: string, pattern: string) => {
@@ -77,7 +79,7 @@ export const resolveConfig = async (
     const content = await resolveContent(contentPatterns, resolvedRoot);
     const rootSource = content.find(({ path }) => path === '/')?.source;
     if (!rootSource) throw new Error('Could not determine root.');
-    const notFoundSource = resolve(dirname(rootSource), '404.md');
+    const notFoundSource = resolveRelativeFile(rootSource, '404.md');
 
     return {
         ...config,

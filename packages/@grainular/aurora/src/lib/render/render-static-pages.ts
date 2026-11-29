@@ -1,9 +1,11 @@
 import { createServer } from 'vite';
-import type { AuroraStaticPage } from '../config/config';
 import type { ResolvedAuroraConfig } from '../config/resolve-config';
 import { AURORA_SSG_ENTRY } from '../plugin/constants';
 import { pluginAuroraMarkdown } from '../plugin/plugin-aurora-markdown';
 import { pluginAuroraSsg } from '../plugin/plugin-aurora-ssg';
+import type { createSsgPages } from './create-ssg-pages';
+
+export type RenderedStaticPages = Awaited<ReturnType<typeof createSsgPages>>;
 
 export const renderStaticPages = async (config: ResolvedAuroraConfig, base: string) => {
     const server = await createServer({
@@ -17,8 +19,7 @@ export const renderStaticPages = async (config: ResolvedAuroraConfig, base: stri
     });
 
     try {
-        const rendered = (await server.ssrLoadModule(AURORA_SSG_ENTRY)) as { pages: AuroraStaticPage[] };
-        return rendered.pages;
+        return (await server.ssrLoadModule(AURORA_SSG_ENTRY)) as RenderedStaticPages;
     } finally {
         await server.close();
     }

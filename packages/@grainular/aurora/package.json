@@ -12,6 +12,7 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.mts",
+      "browser": "./dist/esm/runtime/index.mjs",
       "import": "./dist/esm/index.mjs",
       "require": "./dist/cjs/index.cjs"
     },
@@ -19,6 +20,10 @@
       "types": "./dist/types/runtime/index.d.mts",
       "import": "./dist/esm/runtime/index.mjs",
       "require": "./dist/cjs/runtime/index.cjs"
+    },
+    "./ssg": {
+      "types": "./dist/types/ssg.d.mts",
+      "default": "./dist/esm/ssg.mjs"
     }
   },
   "devDependencies": {

@@ -1,20 +1,19 @@
 import type { Plugin } from 'vite';
-import type { AuroraStaticPage } from '../config/config';
 import type { ResolvedAuroraConfig } from '../config/resolve-config';
-import { renderStaticPages } from '../render/render-static-pages';
+import { renderStaticPages, type RenderedStaticPages } from '../render/render-static-pages';
 import { createClientEntry } from '../virtual/client-entry';
 import { AURORA_CLIENT_ENTRY } from './constants';
 import { createIndexHtml } from './create-index-html';
 import { devPageMiddleware } from './dev-page-middleware';
 import { previewPageMiddleware } from './preview-page-middleware';
 
-export const pluginAuroraCore = (config: ResolvedAuroraConfig): Plugin => {
+export const pluginAuroraCore = (config: ResolvedAuroraConfig) => {
     const resolvedClientEntry = `\0${AURORA_CLIENT_ENTRY}`;
     let base = '/';
     let command: 'build' | 'serve' = 'serve';
-    let pages: AuroraStaticPage[] = [];
+    let rendered: RenderedStaticPages | undefined;
 
-    return {
+    const plugin: Plugin = {
         name: 'aurora-core',
         config() {
             return {
@@ -27,18 +26,19 @@ export const pluginAuroraCore = (config: ResolvedAuroraConfig): Plugin => {
             command = vite.command;
         },
         async buildStart() {
-            if (command === 'build') pages = await renderStaticPages(config, base);
+            if (command === 'build') rendered = await renderStaticPages(config, base);
         },
         generateBundle(_options, bundle) {
-            if (pages.length === 0) return;
+            if (!rendered?.pages.length) return;
 
-            const entry = Object.values(bundle).filter((output) => output.type === 'chunk' && output.isEntry)[0];
+            const entry = Object.values(bundle).find((output) => output.type === 'chunk' && output.isEntry);
+            if (!entry) this.error('Could not find the Aurora client entry.');
 
             const stylesheets = Object.values(bundle)
                 .filter((output) => output.type === 'asset' && output.fileName.endsWith('.css'))
                 .map((output) => output.fileName);
 
-            for (const page of pages) {
+            for (const page of rendered.pages) {
                 const fileName =
                     page.fileName ?? (page.path === '/' ? 'index.html' : `${page.path.slice(1)}/index.html`);
                 const depth = fileName.split('/').length - 1;
@@ -66,13 +66,9 @@ export const pluginAuroraCore = (config: ResolvedAuroraConfig): Plugin => {
             server.middlewares.use(devPageMiddleware(server, base));
         },
         configurePreviewServer(server) {
-            server.middlewares.use(
-                previewPageMiddleware(
-                    server,
-                    base,
-                    config.content.map(({ path }) => path),
-                ),
-            );
+            server.middlewares.use(previewPageMiddleware(server, base));
         },
     };
+
+    return { plugin, getGeneratedContent: () => rendered?.generatedContent ?? [] };
 };

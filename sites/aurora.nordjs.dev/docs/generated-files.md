@@ -27,18 +27,12 @@ Search loads the index on demand, ranks matches, and links directly to generated
 
 ## LLM text
 
-Every site exposes two plain-text files:
+Aurora emits two plain-text files by default:
 
 - `llms.txt` contains the site description and a concise route index.
 - `llms-full.txt` concatenates all configured Markdown pages in navigation order.
 
-Both files are emitted on every production build without a feature flag.
-
-In addition to the general files, a single index.llms.txt is emitted per page, allowing easy integration and indexing.
-
-:::Tip
-If you do not need Llms.txt files, you can disable generation with `config.llms: false` in the aurora config.
-:::
+Aurora also emits an `index.llms.txt` for each page included in the LLM index. Set `llms: false` in `aurora.config.ts` to disable all LLM text output.
 
 ## Metadata
 

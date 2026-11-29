@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
-import { dirname, matchesGlob, relative, resolve } from 'node:path';
+import { matchesGlob, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { type ResolvedAuroraConfig, resolveContent } from '../config/resolve-config';
+import { resolveRelativeFile } from '../path/resolve-relative-file';
 import { createComponentModule } from '../virtual/component-module';
 import { createSsgEntry } from '../virtual/ssg-entry';
 import { AURORA_COMPONENT_PREFIX, AURORA_CONFIG_ID, AURORA_SSG_ENTRY } from './constants';
@@ -17,13 +18,17 @@ export const pluginAuroraSsg = (config: ResolvedAuroraConfig): Plugin => {
         const rootSource = config.content.find(({ path }) => path === '/')?.source;
         if (!rootSource) throw new Error('Could not determine root.');
 
-        const notFoundSource = resolve(dirname(rootSource), '404.md');
+        const notFoundSource = resolveRelativeFile(rootSource, '404.md');
         if (existsSync(notFoundSource)) config.notFoundSource = notFoundSource;
         else delete config.notFoundSource;
     };
 
     return {
         name: 'aurora-ssg',
+        config() {
+            // The renderer and components must share the same page-data scope.
+            return { ssr: { external: ['@grainular/aurora/runtime'] } };
+        },
         configResolved(vite) {
             base = vite.base;
         },

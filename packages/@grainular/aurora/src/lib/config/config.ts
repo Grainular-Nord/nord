@@ -87,6 +87,7 @@ export type AuroraStaticPage = {
     markup: string;
     head: string;
     language: string;
+    data?: Record<string, unknown>;
     status?: number;
 };
 

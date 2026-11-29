@@ -1,34 +1,45 @@
 import { readFile } from 'node:fs/promises';
-import type { ResolvedAuroraConfig } from '../config/resolve-config';
+import type { ResolvedNavigationItem } from '../config/resolve-config';
+import type { RenderedStaticPages } from '../render/render-static-pages';
 import { readFrontmatterValue, stripFrontmatter } from './frontmatter';
-import type { LlmsPage } from './llms-page';
 
-export const loadLlmsPages = async (config: ResolvedAuroraConfig): Promise<LlmsPage[]> => {
+type LlmsPagesOptions = {
+    routes: RenderedStaticPages['generatedContent'];
+    navigation: ResolvedNavigationItem[];
+};
+
+export const loadLlmsPages = async ({ routes, navigation }: LlmsPagesOptions) => {
     const pages = await Promise.all(
-        config.content.map(async (route) => {
-            const markdown = await readFile(route.source, 'utf8');
+        routes.map(async ({ path, source, meta, data }) => {
+            const markdown = await readFile(source, 'utf8');
+            if (readFrontmatterValue(markdown, 'llms') === 'false') return;
+
+            // Dynamic pages share one Markdown template across every generated
+            // route; its body alone would read identically for each entry, so
+            // the loader's own data stands in for the entry-specific content.
+            const body = stripFrontmatter(markdown);
+            const content = data ? `${body}\n\n\`\`\`json\n${JSON.stringify(data, null, 2)}\n\`\`\`` : body;
+
             return {
-                content: stripFrontmatter(markdown),
-                description: readFrontmatterValue(markdown, 'description'),
-                include: readFrontmatterValue(markdown, 'llms') !== 'false',
-                label: readFrontmatterValue(markdown, 'title') ?? route.path,
-                path: route.path,
+                content,
+                description: meta.description ?? readFrontmatterValue(markdown, 'description'),
+                label: meta.title ?? readFrontmatterValue(markdown, 'title') ?? path,
+                path,
             };
         }),
     );
 
     const order = new Map<string, number>();
-    const visit = (items: ResolvedAuroraConfig['navigationTree']) => {
+    const visit = (items: ResolvedNavigationItem[]) => {
         for (const item of items) {
             if (item.path) order.set(item.path, order.size);
             visit(item.children);
         }
     };
 
-    visit(config.navigationTree);
+    visit(navigation);
 
     return pages
-        .filter(({ include }) => include)
-        .sort((left, right) => (order.get(left.path) ?? Infinity) - (order.get(right.path) ?? Infinity))
-        .map(({ ...page }) => page);
+        .filter((page) => page !== undefined)
+        .sort((left, right) => (order.get(left.path) ?? Infinity) - (order.get(right.path) ?? Infinity));
 };

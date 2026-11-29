@@ -11,6 +11,7 @@ import { AURORA_COMPONENT_PREFIX } from './constants';
 
 export const pluginAuroraMarkdown = (config: ResolvedAuroraConfig): Plugin =>
     nordMarkdown({
+        deferContent: true,
         components: [
             ...['Note', 'Tip', 'Important', 'Warning', 'Caution', 'Details'].map((identifier) => ({
                 identifier,

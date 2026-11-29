@@ -17,6 +17,7 @@ export default defineConfig({
             label: 'Core concepts',
             children: [
                 { path: '/configuration', label: 'Configuration' },
+                { path: '/content', label: 'Content and loaders' },
                 { path: '/markdown', label: 'Markdown' },
                 { path: '/islands', label: 'Components and islands' },
                 { path: '/layouts', label: 'Layouts' },
