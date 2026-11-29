@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    [data-aurora-transition-content] {
+        view-transition-name: aurora-content;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+
+    /* Show the incoming header, navigation, and footer throughout the fade. */
+    ::view-transition-old(root) {
+        display: none;
+    }
+
+    ::view-transition-group(aurora-content) {
+        animation-name: none;
+    }
+}

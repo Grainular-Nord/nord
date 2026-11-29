@@ -41,7 +41,7 @@ export const Docs: AuroraLayoutModule['default'] = ({ content, lastUpdated, meta
                     : null)
             }
             ${slots?.sidebar?.({}) ?? Navigation()}
-            <main class="application-content docs">
+            <main class="application-content docs" data-aurora-transition-content>
                 ${slots?.beforeContent?.({ meta }) ?? null} ${content}
                 ${slots?.pageLinks?.({ meta }) ?? (meta.links && PageLinks(meta.links))}
                 ${PageDetails({ source: meta.source, lastUpdated })}
