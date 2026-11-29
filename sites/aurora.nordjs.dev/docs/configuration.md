@@ -107,6 +107,53 @@ lastUpdated: true
 
 Aurora combines the page title with `site.title` for the document `<title>`. A page description overrides the shared site description. Set `lastUpdated` to `true` to display that page’s UTC generation time at the bottom of a built-in layout; it defaults to `false`. Custom layouts receive the same ISO 8601 value as `lastUpdated` in their layout props. The built-in `docs` layout renders configured previous and next links beneath the page content; either direction may be omitted.
 
+## View transitions
+
+Set `viewTransitions: true` in `aurora.config.ts` to crossfade page content during same-origin navigation. The feature is off by default.
+
+```ts title="aurora.config.ts"
+export default defineConfig({
+    viewTransitions: true,
+});
+```
+
+The built-in layouts animate their main content. The site header, sidebar, and footer update immediately. To include a custom layout in the crossfade, add `data-aurora-transition-content` to its main content wrapper. Use the attribute once per page.
+
+Visitors who prefer reduced motion get ordinary navigation.
+
+### Customize the animation
+
+Enable `viewTransitions` and import `./custom.css` from `aurora.config.ts`. Use the `aurora-content` name to animate the outgoing and incoming snapshots of the main content. Wrap your animation rules in a reduced-motion media query.
+
+```css title="custom.css"
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(aurora-content) {
+        animation: aurora-fade-out 200ms ease both;
+        mix-blend-mode: plus-lighter;
+    }
+
+    ::view-transition-new(aurora-content) {
+        animation: aurora-slide-in 200ms ease both;
+        mix-blend-mode: plus-lighter;
+    }
+
+    @keyframes aurora-fade-out {
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes aurora-slide-in {
+        from {
+            opacity: 0;
+            transform: translateY(0.5rem);
+        }
+    }
+}
+```
+
+This example fades out the previous page and slides the incoming content up as it fades in.
+
 ## Content and routing
 
 `content` accepts a Markdown glob or an array of globs. Aurora infers routes from the paths of matched files.

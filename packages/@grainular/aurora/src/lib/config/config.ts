@@ -164,6 +164,8 @@ export type AuroraConfig = {
     search?: boolean;
     /** Generates the llms.txt files for the site. On by default */
     llms?: boolean;
+    /** Crossfades page content on supported same-origin navigations. Off by default. */
+    viewTransitions?: boolean;
     /** Document settings applied to every generated page. */
     page?: AuroraPageConfig;
     site?: {
