@@ -1,5 +1,20 @@
 # @grainular/aurora
 
+## 2.4.0
+
+### Minor Changes
+
+- [#206](https://github.com/Grainular-Nord/nord/pull/206) [`c8ccdd2`](https://github.com/Grainular-Nord/nord/commit/c8ccdd27d11c85c26dfe99eee0cb9b6968cbc48c) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Add frontmatter loaders to Aurora. A loader can supply data and metadata to one page or generate multiple routes from a Markdown template. Components and islands can read the current page's data through `readData` with a synchronous Standard Schema validator.
+
+    Add the optional `deferContent` setting to the Markdown plugin so consumers can create the content after setting up the page's render context.
+
+- [#208](https://github.com/Grainular-Nord/nord/pull/208) [`54b8fa8`](https://github.com/Grainular-Nord/nord/commit/54b8fa8ddd5a2f80571a32d4cfb1893c9551dd00) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Add an opt-in `viewTransitions` setting that crossfades the main content on supported same-origin page navigations and respects reduced-motion preferences.
+
+### Patch Changes
+
+- Updated dependencies [[`c8ccdd2`](https://github.com/Grainular-Nord/nord/commit/c8ccdd27d11c85c26dfe99eee0cb9b6968cbc48c)]:
+    - vite-plugin-nord-md@2.2.0
+
 ## 2.3.1
 
 ### Patch Changes
