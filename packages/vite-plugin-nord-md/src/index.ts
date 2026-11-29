@@ -9,28 +9,37 @@ type PluginOptions = {
     remarkPlugins?: PluggableList;
     rehypePlugins?: PluggableList;
     transforms?: ((code: string, id: string) => string | Promise<string>)[];
+    /** Export content as a factory so the caller can set up page context before rendering. */
+    deferContent?: boolean;
 };
 export const nordMarkdown = ({
     components,
     remarkPlugins = [],
-    rehypePlugins: plugins = [],
+    rehypePlugins = [],
     transforms = [],
+    deferContent = false,
 }: PluginOptions): Plugin => {
+    const componentMap = new Map(components.map(({ identifier, importPath }) => [identifier, importPath]));
+
     return {
         name: 'nord-markdown',
         enforce: 'pre',
         transform: async (code, id) => {
             if (!id.endsWith('.md')) return;
-            const componentMap = new Map(components.map((c) => [c.identifier, c.importPath]));
-            const nodes = new Map<string, NodeData>();
 
-            // For of because of async transforms
+            // Each transform receives the output of the previous one.
             let transformed = code;
             for (const fn of transforms) {
                 transformed = await fn(transformed, id);
             }
 
-            return parseMarkdown(transformed, componentMap, nodes, remarkPlugins, plugins);
+            return parseMarkdown({
+                code: transformed,
+                components: componentMap,
+                remarkPlugins,
+                rehypePlugins,
+                deferContent,
+            });
         },
     };
 };

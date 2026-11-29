@@ -12,14 +12,23 @@ import { collectHeadings, type MarkdownHeading } from './collect-headings';
 import { createOutputFile } from './create-output-file';
 import { remarkPluginComponents } from './remark-plugin-components';
 
-export const parseMarkdown = async (
-    code: string,
-    components: Map<string, string>,
-    nodes: Map<string, NodeData>,
-    remarkPlugins: PluggableList,
-    rehypePlugins: PluggableList,
-) => {
+type MarkdownOptions = {
+    code: string;
+    components: Map<string, string>;
+    remarkPlugins: PluggableList;
+    rehypePlugins: PluggableList;
+    deferContent: boolean;
+};
+
+export const parseMarkdown = async ({
+    code,
+    components,
+    remarkPlugins,
+    rehypePlugins,
+    deferContent,
+}: MarkdownOptions) => {
     const headings: MarkdownHeading[] = [];
+    const nodes = new Map<string, NodeData>();
     const processor = unified()
         .use(remarkParse)
         .use(remarkGfm)
@@ -39,10 +48,11 @@ export const parseMarkdown = async (
         .use(rehypeStringify);
 
     const { data, value } = await processor.process(code);
-    const props = (data.matter ?? {}) as Record<PropertyKey, unknown>;
+    const frontmatter = (data.matter ?? {}) as Record<string, unknown>;
+    const meta = { ...frontmatter, headings };
 
     return {
-        code: createOutputFile(String(value), props, headings, components, nodes),
+        code: createOutputFile({ content: String(value), meta, components, nodes, deferContent }),
         map: null,
     };
 };

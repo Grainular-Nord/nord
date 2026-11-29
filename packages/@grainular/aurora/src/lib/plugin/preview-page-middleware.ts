@@ -3,36 +3,31 @@ import { resolve } from 'node:path';
 import type { Connect, PreviewServer } from 'vite';
 import { stripBasePath } from '../path/strip-base-path';
 
-export const previewPageMiddleware = (
-    server: PreviewServer,
-    base: string,
-    routes: string[],
-): Connect.NextHandleFunction => {
-    const notFoundFile = resolve(server.config.root, server.config.build.outDir, '404.html');
+const isFile = (path: string) =>
+    stat(path)
+        .then((entry) => entry.isFile())
+        .catch(() => false);
 
-    return async (request, response, next) => {
+export const previewPageMiddleware = ({ config }: PreviewServer, base: string) => {
+    const output = resolve(config.root, config.build.outDir);
+    const notFoundFile = resolve(output, '404.html');
+
+    const servePage: Connect.NextHandleFunction = async (request, response, next) => {
         const url = new URL(request.url ?? '/', 'http://localhost');
         const requestPath = stripBasePath(url.pathname, base);
-        const path = requestPath.length > 1 ? requestPath.replace(/\/$/, '') : requestPath;
-        const isRoute = routes.includes(path);
+        const pagePath = `${requestPath.replace(/\/$/, '')}/index.html`;
 
-        if (isRoute) {
+        if (await isFile(resolve(output, `.${pagePath}`))) {
             const prefix =
                 requestPath === '/'
                     ? url.pathname.replace(/\/$/, '')
                     : url.pathname.slice(0, url.pathname.length - requestPath.length);
-            url.pathname = `${prefix}${path === '/' ? '/index.html' : `${path}/index.html`}`;
+            url.pathname = `${prefix}${pagePath}`;
             request.url = `${url.pathname}${url.search}`;
             return next();
         }
 
-        const asset = resolve(server.config.root, server.config.build.outDir, requestPath.slice(1));
-        if (
-            await stat(asset)
-                .then((entry) => entry.isFile())
-                .catch(() => false)
-        )
-            return next();
+        if (await isFile(resolve(output, requestPath.slice(1)))) return next();
 
         if (!request.headers.accept?.includes('text/html')) return next();
 
@@ -45,4 +40,6 @@ export const previewPageMiddleware = (
             next(error);
         }
     };
+
+    return servePage;
 };

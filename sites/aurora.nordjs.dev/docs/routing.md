@@ -41,6 +41,8 @@ The content tree must contain an `index.md` that resolves to `/`. Aurora looks f
 content: ['docs/*.md', 'docs/guides/**/*.md'];
 ```
 
+See [Content and loaders](/content) for page data and generated routes.
+
 ## Sidebar navigation
 
 `navigation` defines links and groups rendered in the documentation sidebar. It does not generate routes or read Markdown files. Top-level groups are collapsible, while nested items may recurse to any depth.

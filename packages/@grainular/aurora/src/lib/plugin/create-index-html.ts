@@ -1,5 +1,13 @@
+import { pageDataElementId } from '../../runtime/lib/page-data';
 import type { AuroraStaticPage } from '../config/config';
 import { escapeHtml } from '../utils/escape-html';
+
+const renderPageData = (data: AuroraStaticPage['data']) => {
+    if (data == null) return '';
+
+    const serialized = JSON.stringify(data).replaceAll('<', '\\u003c');
+    return `<script id="${pageDataElementId}" type="application/json">${serialized}</script>`;
+};
 
 export const createIndexHtml = (entry: string, page: AuroraStaticPage, stylesheets: string[] = []) => {
     const styles = stylesheets
@@ -25,6 +33,7 @@ export const createIndexHtml = (entry: string, page: AuroraStaticPage, styleshee
             ${styles}
         </head>
         <body>
+            ${renderPageData(page.data)}
             <div id="app">${page.markup}</div>
             <script type="module" crossorigin src="${entry}"></script>
         </body>

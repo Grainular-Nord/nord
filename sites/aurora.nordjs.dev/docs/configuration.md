@@ -8,8 +8,8 @@ links:
         text: CLI and deployment
         link: /cli
     next:
-        text: Markdown
-        link: /markdown
+        text: Content and loaders
+        link: /content
 ---
 
 # Configuration
@@ -99,8 +99,8 @@ links:
         text: Getting started
         link: /getting-started
     next:
-        text: Markdown
-        link: /markdown
+        text: Content and loaders
+        link: /content
 lastUpdated: true
 ---
 ```
@@ -109,7 +109,7 @@ Aurora combines the page title with `site.title` for the document `<title>`. A p
 
 ## Content and routing
 
-`content` accepts a Markdown glob or an array of globs. Every matched file becomes a page, with its route inferred from its path.
+`content` accepts a Markdown glob or an array of globs. Aurora infers routes from the paths of matched files.
 
 ```ts
 content: 'docs/**/*.md';
@@ -132,7 +132,7 @@ Top-level navigation groups are collapsible. Children may contain further links 
 
 Top-level items can also define a `root` to create route-specific sidebar views. Items with the same root form one view, and Aurora selects the most specific root containing the current route. Without roots, the complete navigation is rendered as before.
 
-See [Routing](/routing) for path inference, recursive sidebar groups, and site links.
+See [Routing](/routing) for path inference, recursive sidebar groups, and site links. See [Content and loaders](/content) for pages generated from data.
 
 ## Components and layouts
 

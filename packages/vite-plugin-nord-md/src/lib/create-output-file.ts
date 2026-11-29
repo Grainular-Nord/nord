@@ -1,17 +1,16 @@
 import type { NodeData } from '..';
-import type { MarkdownHeading } from './collect-headings';
 import { escapeHtmlString } from './escape-html-string';
 
-export const createOutputFile = (
-    content: string,
-    meta: Record<PropertyKey, unknown>,
-    headings: MarkdownHeading[],
-    components: Map<string, string>,
-    nodes: Map<string, NodeData>,
-) => {
-    const componentEntries = [
-        ...Array.from(components.entries()).map(([id, path]) => `import { ${id} } from "${path}";\n`),
-    ];
+type OutputOptions = {
+    content: string;
+    meta: Record<string, unknown>;
+    components: Map<string, string>;
+    nodes: Map<string, NodeData>;
+    deferContent: boolean;
+};
+
+export const createOutputFile = ({ content, meta, components, nodes, deferContent }: OutputOptions) => {
+    const componentEntries = Array.from(components, ([id, path]) => `import { ${id} } from "${path}";\n`);
 
     let template = escapeHtmlString(content);
     // Parent directives are inserted before their nested child markers are
@@ -21,8 +20,9 @@ export const createOutputFile = (
         template = template.replace(`{{${key}}}`, insert);
     }
 
-    // Clear the node map after consuming it
-    nodes.clear();
+    // A page generator may need to set up per-page context before components run.
+    const fragment = `html\`${template}\``;
+    const contentExport = deferContent ? `() => ${fragment}` : fragment;
 
     return `
 import { html } from "@grainular/nord";
@@ -31,7 +31,7 @@ import { html } from "@grainular/nord";
 ${componentEntries.join('')}
 
 // Content (Frontmatter & Fragment)
-export const meta = ${JSON.stringify({ ...meta, headings })};
-export const content = html\`${template}\`;
+export const meta = ${JSON.stringify(meta)};
+export const content = ${contentExport};
 `;
 };
