@@ -9,7 +9,7 @@
     "docs:preview": "aurora preview"
   },
   "devDependencies": {
-    "vite": "^8.3.5"
+    "vite": "^8.4.0"
   },
   "dependencies": {
     "@grainular/aurora": "*",
