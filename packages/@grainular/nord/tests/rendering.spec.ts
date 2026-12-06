@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { grain } from '@grainular/grains';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { $render, $unsafeHtml, html, mount, on, renderToString } from '../src';
 import { setup } from './setup';
 
@@ -74,6 +74,7 @@ describe('[Nørd Runtime] Rendering', () => {
 
         // Update fragment
         val.set(html`<button ${on('click', handler)}>Updated</button>`);
+
         const updatedBtn = document.querySelector('button');
         updatedBtn?.click();
         expect(handler).toBeCalledTimes(2);

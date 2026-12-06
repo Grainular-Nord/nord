@@ -1,3 +1,4 @@
+import { disconnectNodes } from '../internals/disconnect-nodes';
 import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { createStruct } from './create-struct';
@@ -61,11 +62,11 @@ export const $try = (render: () => Fragment): TryStruct => {
                     } catch (e: unknown) {
                         nodes = hydrateFragment(fallback(e), lifecycle);
                     } finally {
-                        node.replaceWith(...nodes);
+                        node.before(...nodes);
                     }
 
                     return () => {
-                        lifecycle.disconnectNodes(nodes);
+                        disconnectNodes(nodes);
                         nodes = [];
                     };
                 },

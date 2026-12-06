@@ -54,8 +54,8 @@ export const createDirective = <T extends Element = Element>(
         render: () => snapshot?.() ?? '',
         hydrate: (node: Node, { lifecycle }) => {
             if (node instanceof Element) {
-                const onDestroy = handler(node as T, lifecycle);
-                if (onDestroy) lifecycle.trackUnmount(node, onDestroy);
+                const dispose = handler(node as T, lifecycle);
+                lifecycle.trackNodeForUnmount(node, dispose);
             }
         },
     } satisfies Fragment;

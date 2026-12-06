@@ -1,78 +1,64 @@
-export const createLifecycleObserver = () =>
-    new (class LifecycleObserver extends MutationObserver {
-        // We add all callbacks to the mounting queue, and
-        // on trigger check if any of the nodes are connected.
-        // if yes, the callbacks get executed and the return
-        // added to the unmounts
-        pendingMounts = new Set<{ node: Node; callback: () => () => void }>();
+type Task = () => UnmountFn;
+type UnmountFn = (() => void) | void;
 
-        // On trigger, we check all nodes in the map if they are
-        // still mounted, and if not, run the unmount callback
-        activeUnmounts = new Map<Node, Set<() => void>>();
+export const createLifecycleObserver = () => {
+    const mounts = new Set<{ node: Node; task: Task }>();
+    const unmounts = new Map<Node, Set<UnmountFn>>();
 
-        constructor() {
-            // We abuse the mutation observer as basically
-            // a signal, triggering our lifecycle logic iteration
-            super(() => {
-                this.processLifecycle();
-            });
-        }
-
-        processLifecycle() {
-            for (const entry of this.pendingMounts) {
-                const { node, callback } = entry;
-
-                // When connected, we run the callback, remove the
-                // entry, and add any eventual cleanup to the
-                // unmounts map
-                if (node.isConnected) {
-                    const cleanup = callback();
-
-                    // If it returned a cleanup, register it
-                    if (typeof cleanup === 'function') {
-                        let unmounts = this.activeUnmounts.get(node);
-                        if (!unmounts) {
-                            unmounts = new Set();
-                            this.activeUnmounts.set(node, unmounts);
-                        }
-                        unmounts.add(cleanup);
-                    }
-
-                    // Remove from pending list (Job Done)
-                    this.pendingMounts.delete(entry);
-                }
-            }
-
-            // Same for the unmounting entries, we iterate them
-            // and execute every unmounting cb where the node is disconnected
-            for (const [node, callbacks] of this.activeUnmounts) {
-                if (!node.isConnected) {
-                    for (const fn of callbacks) fn();
-                    this.activeUnmounts.delete(node);
-                }
+    const processMounts = () => {
+        for (const entry of mounts) {
+            const { node, task } = entry;
+            // When connected, we run the callback, remove the
+            // entry, and add any eventual cleanup to the
+            // unmounts map
+            if (node.isConnected) {
+                const unmountTasks = unmounts.getOrInsert(node, new Set());
+                unmountTasks.add(task());
+                unmounts.set(node, unmountTasks);
+                // Remove from pending list (Job Done)
+                mounts.delete(entry);
             }
         }
+    };
 
-        start(node: Node) {
-            this.observe(node, { childList: true, subtree: true });
-        }
-
-        trackMount(node: Node, callback: () => () => void) {
-            this.pendingMounts.add({ node, callback });
-        }
-
-        trackUnmount(node: Node, callback: () => void) {
-            let unmounts = this.activeUnmounts.get(node);
-            if (!unmounts) {
-                unmounts = new Set();
-                this.activeUnmounts.set(node, unmounts);
+    const processUnmounts = () => {
+        for (const [node, unmountFns] of unmounts) {
+            if (!node.isConnected) {
+                for (const fn of unmountFns) fn?.();
+                unmounts.delete(node);
             }
-            unmounts.add(callback);
         }
+    };
 
-        disconnectNodes = (nodes: Node[]) => {
-            for (const node of nodes) node.parentNode?.removeChild(node);
-        };
-    })();
+    // We crete the Observer, and abuse it's callback as signal
+    // to trigger our processing loop. As we most of the time have
+    // more Elements then tracked nodes, checking if a task has a connected
+    // or disconnected element is usually faster then the other way around
+    // even if it seems unintuitive. Especially for larger amount of elements,
+    // this is a active performance improvement.
+    const observer = new MutationObserver(() => {
+        processMounts();
+        processUnmounts();
+    });
+
+    return {
+        trackNodeForMount: (node: Node, task: Task) => {
+            mounts.add({ node, task });
+        },
+        trackNodeForUnmount: (node: Node, unmount: UnmountFn) => {
+            const unmountTasks = unmounts.getOrInsert(node, new Set());
+            unmountTasks.add(unmount);
+            unmounts.set(node, unmountTasks);
+        },
+        connect: (node: Node) => {
+            observer.observe(node, { childList: true, subtree: true });
+
+            return () => {
+                processUnmounts();
+                observer.disconnect();
+            };
+        },
+    };
+};
 
 export type LifecycleObserver = ReturnType<typeof createLifecycleObserver>;

@@ -132,7 +132,7 @@ describe('[Nørd Runtime] Async Operations', () => {
     test('should render $suspend pending state initially', () => {
         const Comp = () =>
             html`<div>
-                ${$suspend(async () => html`<span>Done</span>`, {
+                ${$suspend(() => new Promise(() => {}), {
                     pending: () => html`<span>Loading...</span>`,
                     error: (err) => html`<span>Error: ${err?.toString()}</span>`,
                 })}

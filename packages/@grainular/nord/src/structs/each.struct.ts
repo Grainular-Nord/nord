@@ -1,4 +1,5 @@
 import type { Subscribable } from '../application/subscribable';
+import { disconnectNodes } from '../internals/disconnect-nodes';
 import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { isSubscribableValue } from '../internals/is-subscribable-value';
@@ -168,7 +169,7 @@ export const $each = <T>(source: (() => T[]) | Subscribable<T[]>): EachStruct<T>
                     }
 
                     if (emptyNodes.length > 0) {
-                        lifecycle.disconnectNodes(emptyNodes);
+                        disconnectNodes(emptyNodes);
                         emptyNodes = [];
                     }
 
@@ -211,7 +212,7 @@ export const $each = <T>(source: (() => T[]) | Subscribable<T[]>): EachStruct<T>
                         cache.forEach(({ nodes }) => {
                             removeNodes(nodes);
                         });
-                        lifecycle.disconnectNodes(emptyNodes);
+                        disconnectNodes(emptyNodes);
                     };
                 }
             },

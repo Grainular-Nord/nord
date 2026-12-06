@@ -1,5 +1,6 @@
 import type { LifecycleObserver } from '../application/lifecycle-observer';
 import type { Subscribable } from '../application/subscribable';
+import { disconnectNodes } from '../internals/disconnect-nodes';
 import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { isSubscribableValue } from '../internals/is-subscribable-value';
@@ -99,20 +100,20 @@ export const $if = (conditional: Subscribable<boolean> | (() => boolean)): IfStr
                     if (value === previousValue) return;
                     previousValue = value;
 
-                    lifecycle.disconnectNodes(evaluated);
+                    disconnectNodes(evaluated);
                     evaluated = nodes.get(value)?.() ?? [];
                     root.before(...evaluated);
                 });
 
                 return () => {
-                    unsubscribe();
-                    lifecycle.disconnectNodes(evaluated);
+                    unsubscribe?.();
+                    disconnectNodes(evaluated);
                     evaluated = [];
                 };
             }
 
             return () => {
-                lifecycle.disconnectNodes(evaluated);
+                disconnectNodes(evaluated);
                 evaluated = [];
             };
         };
