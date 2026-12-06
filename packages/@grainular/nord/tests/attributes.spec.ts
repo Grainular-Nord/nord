@@ -10,24 +10,24 @@ import { setup } from './setup';
 describe('[Nørd Runtime] Attribute bindings', () => {
     beforeEach(() => setup());
 
-    test('should add a attribute via fragment to an element', async () => {
+    test('should add a attribute via fragment to an element', () => {
         const App = () => {
             return html`<div data-test="${0}"></div>`;
         };
 
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         expect(document.querySelector('#app')?.firstElementChild?.hasAttribute('data-test')).toBeTruthy();
         expect(document.querySelector('#app')?.firstElementChild?.getAttribute('data-test')).toBe('0');
     });
 
-    test('should add a reactive attribute binding to an element', async () => {
+    test('should add a reactive attribute binding to an element', () => {
         const Counter = () => {
             const count = grain(0);
             return html`<button data-count="${count}" ${on('click', () => count.set(count() + 1))}>${count}</button>`;
         };
 
-        await mount(Counter, { to: document.querySelector('#app') });
+        mount(Counter, { to: document.querySelector('#app') });
         const button = document.querySelector('#app > button') as HTMLButtonElement | null;
 
         expect(button).toBeDefined();
@@ -36,12 +36,12 @@ describe('[Nørd Runtime] Attribute bindings', () => {
         expect(button?.getAttribute('data-count')).toBe('1');
     });
 
-    test('should mix reactive and non reactive properties in a binding', async () => {
+    test('should mix reactive and non reactive properties in a binding', () => {
         const dynamic = grain('test');
         const App = () => {
             return html`<div class="start ${dynamic} end"></div>`;
         };
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         // Check if the element has the correct class attribute
         expect(document.querySelector('#app')?.firstElementChild?.className).toBe('start test end');
@@ -51,10 +51,10 @@ describe('[Nørd Runtime] Attribute bindings', () => {
         expect(document.querySelector('#app')?.firstElementChild?.className).toBe('start updated end');
     });
 
-    test('should correctly assign boolean attributes without value', async () => {
+    test('should correctly assign boolean attributes without value', () => {
         const disabled = grain(false);
         const App = () => html`<button disabled="${disabled}"></button>`;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         // Check state of the falsy attribute
         expect(document.querySelector('#app')?.firstElementChild?.hasAttribute('disabled')).toBeFalsy();
@@ -66,10 +66,10 @@ describe('[Nørd Runtime] Attribute bindings', () => {
         expect(document.querySelector('#app')?.firstElementChild?.outerHTML).toBe('<button disabled=""></button>');
     });
 
-    test.each([null, undefined])('should omit and restore a nullish reactive attribute: %s', async (empty) => {
+    test.each([null, undefined])('should omit and restore a nullish reactive attribute: %s', (empty) => {
         const value = grain<string | null | undefined>(empty);
         const App = () => html`<div title="${value}" ${attr({ 'aria-label': value })}></div>`;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
         const node = document.querySelector('#app > div')!;
 
         expect(node.hasAttribute('title')).toBe(false);
@@ -82,11 +82,11 @@ describe('[Nørd Runtime] Attribute bindings', () => {
         expect(node.hasAttribute('aria-label')).toBe(false);
     });
 
-    test('should keep nullish segments in mixed attributes empty', async () => {
+    test('should keep nullish segments in mixed attributes empty', () => {
         const first = grain<string | null>(null);
         const second = grain<string | undefined>('end');
         const App = () => html`<div class="prefix ${first} ${second}"></div>`;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
         const node = document.querySelector('#app > div')!;
         expect(node.getAttribute('class')).toBe('prefix  end');
         first.set('middle');
@@ -95,14 +95,14 @@ describe('[Nørd Runtime] Attribute bindings', () => {
         expect(renderToString(App)).toBe('<div class="prefix middle undefined"></div>');
     });
 
-    test('should apply attribute directive rules in SSR and the browser', async () => {
+    test('should apply attribute directive rules in SSR and the browser', () => {
         const value = grain<string | null>('a & "b"');
         const App = () =>
             html`<input ${attr({ hidden: false, checked: true, 'aria-label': value, 'data-missing': undefined })} />`;
         const snapshot = renderToString(App);
         const container = document.createElement('div');
         container.innerHTML = snapshot;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
         expect(container.firstElementChild?.outerHTML).toBe(document.querySelector('#app > input')?.outerHTML);
         expect(snapshot).toContain('aria-label="a &amp; &quot;b&quot;"');
         value.set(null);
@@ -116,18 +116,18 @@ describe('[Nørd Runtime] Attribute bindings', () => {
         value.set(undefined);
         expect(renderToString(App)).toBe('<div title="" data-value="undefined" disabled="false"></div>');
     });
-    test('should treat falsy boolean values consistently across bindings', async () => {
+    test('should treat falsy boolean values consistently across bindings', () => {
         const App = () =>
             html`<input disabled="${0}" required="${'false'}" ${attr({ hidden: 0, checked: 'false' })} />`;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
         expect(document.querySelector('#app > input')?.attributes).toHaveLength(0);
     });
 
-    test('should preserve escaped literal text in mixed SSR attributes', async () => {
+    test('should preserve escaped literal text in mixed SSR attributes', () => {
         const App = () => html`<div title='a "quote" &amp; ${'value & more'}'></div>`;
         const container = document.createElement('div');
         container.innerHTML = renderToString(App);
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
         expect(container.firstElementChild?.getAttribute('title')).toBe(
             document.querySelector('#app > div')?.getAttribute('title'),
         );

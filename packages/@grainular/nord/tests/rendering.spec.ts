@@ -19,55 +19,54 @@ describe('[Nørd Runtime] Rendering', () => {
         );
     });
 
-    test('should not render null or undefined values', async () => {
+    test('should not render null or undefined values', () => {
         const App = () => html`<div>${null}${undefined}</div>`;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         expect(document.querySelector('#app')?.firstElementChild?.textContent).toBe('');
     });
 
-    test('should render an initial component fragment', async () => {
+    test('should render an initial component fragment', () => {
         const comp = html`<div>Hello</div>`;
         const App = () => html`${$render(grain(comp))}`;
 
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         expect(renderToString(App)).toBe('<div>Hello</div>');
         expect(document.querySelector('#app')?.textContent).toBe('Hello');
     });
 
-    test('should render a fragment directly', async () => {
+    test('should render a fragment directly', () => {
         const frag = html`<span>Direct</span>`;
         const App = () => html`${$render(grain(frag))}`;
 
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         expect(renderToString(App)).toBe('<span>Direct</span>');
         expect(document.querySelector('#app')?.textContent).toBe('Direct');
     });
 
-    test('should update when the subscribable changes', async () => {
+    test('should update when the subscribable changes', () => {
         const val = grain(html`<p>One</p>`);
         const App = () => html`${$render(val)}`;
 
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         expect(renderToString(App)).toBe('<p>One</p>');
         expect(document.querySelector('#app')?.textContent).toBe('One');
 
         val.set(html`<p>Two</p>`);
-        await Promise.resolve();
 
         expect(renderToString(App)).toBe('<p>Two</p>');
         expect(document.querySelector('#app')?.textContent).toBe('Two');
     });
 
-    test('should support fragments with events', async () => {
+    test('should support fragments with events', () => {
         const handler = vi.fn();
         const val = grain(html`<button ${on('click', handler)}>Click</button>`);
         const App = () => html`${$render(val)}`;
 
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         const btn = document.querySelector('button');
         btn?.click();
@@ -75,25 +74,24 @@ describe('[Nørd Runtime] Rendering', () => {
 
         // Update fragment
         val.set(html`<button ${on('click', handler)}>Updated</button>`);
-        await Promise.resolve();
 
         const updatedBtn = document.querySelector('button');
         updatedBtn?.click();
         expect(handler).toBeCalledTimes(2);
     });
 
-    test('should not render unsafe html', async () => {
+    test('should not render unsafe html', () => {
         const unsafeHtml = '<div>Hello World</div>';
         const EscapedApp = () => html`${unsafeHtml}`;
-        await mount(EscapedApp, { to: document.querySelector('#app') });
+        mount(EscapedApp, { to: document.querySelector('#app') });
 
         expect(document.querySelector('#app')?.textContent).toBe(unsafeHtml);
     });
 
-    test('should render unsafe html via $unsafeHtml', async () => {
+    test('should render unsafe html via $unsafeHtml', () => {
         const unsafeHtml = '<div>Hello World</div>';
         const App = () => html`${$unsafeHtml(unsafeHtml)}`;
-        await mount(App, { to: document.querySelector('#app') });
+        mount(App, { to: document.querySelector('#app') });
 
         expect(document.querySelector('#app')?.innerHTML).toBe(unsafeHtml);
     });

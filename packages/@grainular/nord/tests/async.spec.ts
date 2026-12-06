@@ -5,7 +5,7 @@ import { setup } from './setup';
 describe('[Nørd Runtime] Async Operations', () => {
     beforeEach(() => setup());
 
-    test('should render pending state initially', async () => {
+    test('should render pending state initially', () => {
         const promise: Promise<string> = new Promise(() => {});
         const Comp = () =>
             html`<div>
@@ -14,7 +14,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$pending(() => html`<span>Loading...</span>`)}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
         const span = document.querySelector('span');
         expect(span).toBeDefined();
         expect(span?.textContent).toBe('Loading...');
@@ -33,7 +33,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$pending(() => html`<span>Loading...</span>`)}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
 
         // initially pending
         expect(document.querySelector('span')?.textContent).toBe('Loading...');
@@ -60,7 +60,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$catch((err: Error) => html`<span>Error: ${err.message}</span>`)}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
 
         // initially pending
         expect(document.querySelector('span')?.textContent).toBe('Loading...');
@@ -86,7 +86,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$pending(() => html`<span class="pending">Loading...</span>`)}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
 
         const pendingNode = document.querySelector('.pending');
         expect(pendingNode).toBeDefined();
@@ -117,7 +117,7 @@ describe('[Nørd Runtime] Async Operations', () => {
 
         const root = document.createElement('div');
         document.body.append(root);
-        await mount(Comp, { to: root });
+        mount(Comp, { to: root });
 
         // remove root before resolution
         root.remove();
@@ -129,7 +129,7 @@ describe('[Nørd Runtime] Async Operations', () => {
         expect(document.body.contains(document.querySelector('.done'))).toBe(false);
     });
 
-    test('should render $suspend pending state initially', async () => {
+    test('should render $suspend pending state initially', () => {
         const Comp = () =>
             html`<div>
                 ${$suspend(() => new Promise(() => {}), {
@@ -138,7 +138,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
         const span = document.querySelector('span');
         expect(span).toBeDefined();
         expect(span?.textContent).toBe('Loading...');
@@ -158,7 +158,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
 
         // initially pending
         expect(document.querySelector('.pending')?.textContent).toBe('Loading...');
@@ -189,7 +189,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        await mount(Comp, { to: document.querySelector('#app') });
+        mount(Comp, { to: document.querySelector('#app') });
 
         expect(document.querySelector('.pending')?.textContent).toBe('Loading...');
 
@@ -222,7 +222,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        await mount(Comp, { to: root });
+        mount(Comp, { to: root });
 
         root.remove();
 

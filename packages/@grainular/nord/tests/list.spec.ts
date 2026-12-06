@@ -6,7 +6,7 @@ import { setup } from './setup';
 describe('[Nørd Runtime] Lists', () => {
     beforeEach(() => setup());
 
-    test('should inline render a static list directly in the template', async () => {
+    test('should inline render a static list directly in the template', () => {
         // Setup test items
         const items = [1, 2, 3];
         const List = () => {
@@ -15,7 +15,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>`;
         };
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         // Assert that the list was rendered correctly
         const listElement = document.querySelector('#app')?.firstElementChild;
@@ -36,7 +36,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(listElement?.children.item(2)?.textContent).toBe('Test 3');
     });
 
-    test('should create and render a list of static items', async () => {
+    test('should create and render a list of static items', () => {
         // Setup the list items and component
         const items = [{ name: 'Test 1' }, { name: 'Test 2' }, { name: 'Test 3' }];
         const List = () => {
@@ -47,7 +47,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>`;
         };
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         // Assert that the list was rendered correctly
         const listElement = document.querySelector('#app')?.firstElementChild;
@@ -68,7 +68,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(listElement?.children.item(2)?.textContent).toBe('Test 3');
     });
 
-    test('should create and render a list of dynamic items', async () => {
+    test('should create and render a list of dynamic items', () => {
         // Setup the list items and component
         const items = grain([{ name: 'Test 1' }, { name: 'Test 2' }, { name: 'Test 3' }]);
         const List = () => {
@@ -79,7 +79,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>`;
         };
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         // Assert that the list was rendered correctly
         const listElement = document.querySelector('#app')?.firstElementChild;
@@ -100,7 +100,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(listElement?.children.item(2)?.textContent).toBe('Test 3');
     });
 
-    test('should create, render and update a list of dynamic items', async () => {
+    test('should create, render and update a list of dynamic items', () => {
         // Setup the list items and component
         const items = grain([{ name: 'Test 1' }]);
         const List = () => {
@@ -111,7 +111,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>`;
         };
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         // Assert that the list was rendered correctly
         const listElement = document.querySelector('#app')?.firstElementChild;
@@ -127,7 +127,6 @@ describe('[Nørd Runtime] Lists', () => {
 
         // Add an item to the list
         items.update((current) => [...current, { name: 'Test 2' }]);
-        await Promise.resolve();
 
         // Assert that the correct amount of children is present
         expect(listElement?.childElementCount).toBe(2);
@@ -144,7 +143,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(listElement?.children.item(1)?.textContent).toBe('Test 2');
     });
 
-    test('should not update on mutation', async () => {
+    test('should not update on mutation', () => {
         // Setup the list items and component
         const items = grain([{ name: 'Test 1' }]);
         const List = () => {
@@ -155,7 +154,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>`;
         };
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         // Assert that the list was rendered correctly
         const listElement = document.querySelector('#app')?.firstElementChild;
@@ -174,7 +173,6 @@ describe('[Nørd Runtime] Lists', () => {
             current[0].name = 'Test 2';
             return current;
         });
-        await Promise.resolve();
 
         // Assert that the correct amount of children is present
         expect(listElement?.childElementCount).toBe(1);
@@ -185,7 +183,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(listElement?.children.item(0)?.textContent).toBe('Test 1');
     });
 
-    test('should reorder items without recreating nodes', async () => {
+    test('should reorder items without recreating nodes', () => {
         const a = { id: 1, name: 'A' };
         const b = { id: 2, name: 'B' };
         const c = { id: 3, name: 'C' };
@@ -200,13 +198,12 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         const list = document.querySelector('ul');
         const [aEl, bEl, cEl] = Array.from(list?.children ?? []);
 
         items.set([c, a, b]);
-        await Promise.resolve();
 
         const [cEl2, aEl2, bEl2] = Array.from(list?.children ?? []);
 
@@ -215,7 +212,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(cEl2).toBe(cEl);
     });
 
-    test('should remove nodes when items are deleted', async () => {
+    test('should remove nodes when items are deleted', () => {
         const items = grain([
             { id: 1, name: 'A' },
             { id: 2, name: 'B' },
@@ -230,7 +227,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         const list = document.querySelector('ul');
         const [, b] = Array.from(list?.children ?? []);
@@ -239,13 +236,12 @@ describe('[Nørd Runtime] Lists', () => {
             { id: 1, name: 'A' },
             { id: 3, name: 'C' },
         ]);
-        await Promise.resolve();
 
         expect(list?.childElementCount).toBe(2);
         expect(Array.from(list?.children ?? [])).not.toContain(b);
     });
 
-    test('should remove all nodes when list becomes empty', async () => {
+    test('should remove all nodes when list becomes empty', () => {
         const items = grain([{ name: 'A' }]);
 
         const List = () => html`
@@ -254,7 +250,7 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         const list = document.querySelector('ul');
         expect(list?.childElementCount).toBe(1);
@@ -264,7 +260,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(list?.childElementCount).toBe(0);
     });
 
-    test('should render an empty fallback and replace it when items are added', async () => {
+    test('should render an empty fallback and replace it when items are added', () => {
         const items = grain<string[]>([]);
 
         const List = () => html`
@@ -275,20 +271,19 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         const list = document.querySelector('ul');
         expect(list?.textContent?.trim()).toBe('Nothing here.');
         expect(list?.querySelector('.empty')).not.toBeNull();
 
         items.set(['A', 'B']);
-        await Promise.resolve();
 
         expect(list?.querySelector('.empty')).toBeNull();
         expect(Array.from(list?.children ?? []).map((node) => node.textContent)).toEqual(['A', 'B']);
     });
 
-    test('should restore the empty fallback when all items are removed', async () => {
+    test('should restore the empty fallback when all items are removed', () => {
         const items = grain(['A']);
 
         const List = () => html`
@@ -299,9 +294,8 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
         items.set([]);
-        await Promise.resolve();
 
         const list = document.querySelector('ul');
         expect(list?.textContent?.trim()).toBe('Nothing here.');
@@ -320,7 +314,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(renderToString(List)).toContain('<li>Nothing here.</li>');
     });
 
-    test('should replace node when identity changes', async () => {
+    test('should replace node when identity changes', () => {
         const items = grain([{ name: 'A' }]);
 
         const List = () => html`
@@ -329,13 +323,12 @@ describe('[Nørd Runtime] Lists', () => {
             </ul>
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
 
         const list = document.querySelector('ul');
         const first = list?.children[0];
 
         items.set([{ name: 'B' }]);
-        await Promise.resolve();
 
         const next = list?.children[0];
 
@@ -343,7 +336,7 @@ describe('[Nørd Runtime] Lists', () => {
         expect(next?.textContent).toBe('B');
     });
 
-    test('$each updates when used as first top-level node of a hydrated fragment', async () => {
+    test('$each updates when used as first top-level node of a hydrated fragment', () => {
         const items = grain([
             { id: 1, title: 'A' },
             { id: 2, title: 'B' },
@@ -355,7 +348,7 @@ describe('[Nørd Runtime] Lists', () => {
                 .$as((item) => html`<div>${item.title}</div>`)}
         `;
 
-        await mount(List, { to: document.querySelector('#app') });
+        mount(List, { to: document.querySelector('#app') });
         expect(document.querySelector('#app')?.textContent.trim()).toBe('AB');
 
         expect(() => {
@@ -364,7 +357,6 @@ describe('[Nørd Runtime] Lists', () => {
                 { id: 1, title: 'A' },
             ]);
         }).not.toThrow();
-        await Promise.resolve();
 
         expect(document.querySelector('#app')?.textContent.trim()).toBe('BA');
     });
