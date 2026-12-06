@@ -29,7 +29,7 @@ import { createStruct } from './create-struct';
  */
 
 type KeyFn<T> = (entry: T) => unknown;
-type RenderFn<T> = (entry: T, idx: Subscribable<number>, arr: T[]) => Fragment;
+type RenderFn<T> = (entry: T, idx: Subscribable<number>, arr: readonly T[]) => Fragment;
 type EmptyRenderFn = () => Fragment;
 
 type EachFragment = Fragment & {
@@ -68,7 +68,7 @@ type EachStruct<T> = {
  *
  * @template T - The type of each item in the list.
  *
- * @param {(() => T[]) | Subscribable<T[]>} source - A getter function or
+ * @param {(() => readonly T[]) | Subscribable<readonly T[]>} source - A getter function or
  * subscribable that returns the current list of items.
  *
  * @returns {EachStruct<T>} An object with `$as` and `$withKey` methods for
@@ -97,7 +97,7 @@ type EachStruct<T> = {
  * }`;
  * ```
  */
-export const $each = <T>(source: (() => T[]) | Subscribable<T[]>): EachStruct<T> => {
+export const $each = <T>(source: (() => readonly T[]) | Subscribable<readonly T[]>): EachStruct<T> => {
     const createEach = (keyFn: (value: T) => unknown, render: RenderFn<T>): EachFragment => {
         let emptyFragment: EmptyRenderFn | undefined;
 
@@ -108,7 +108,7 @@ export const $each = <T>(source: (() => T[]) | Subscribable<T[]>): EachStruct<T>
                 let prevKeys: unknown[] = [];
                 let emptyNodes: Node[] = [];
 
-                const create = (item: T, idx: number, arr: T[]) => {
+                const create = (item: T, idx: number, arr: readonly T[]) => {
                     const reactiveIdx = settable(idx);
                     indexed.set(keyFn(item), reactiveIdx);
                     return {
@@ -129,7 +129,7 @@ export const $each = <T>(source: (() => T[]) | Subscribable<T[]>): EachStruct<T>
                     }
                 };
 
-                const reconcile = (items: T[]) => {
+                const reconcile = (items: readonly T[]) => {
                     const keys = items.map(keyFn);
                     const keyIndex = new Map<unknown, number>();
 
