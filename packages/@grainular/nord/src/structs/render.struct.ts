@@ -1,5 +1,6 @@
-import type { Fragment } from '../internals/fragment';
 import type { Subscribable } from '../application/subscribable';
+import { disconnectNodes } from '../internals/disconnect-nodes';
+import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { createStruct } from './create-struct';
 
@@ -44,7 +45,7 @@ export const $render = (source: Subscribable<Fragment>) => {
             let nodes: Node[] = [];
 
             const render = (maybeFragment: (() => Fragment) | Fragment) => {
-                lifecycle.disconnectNodes(nodes);
+                disconnectNodes(nodes);
 
                 const fragment = typeof maybeFragment === 'function' ? maybeFragment() : maybeFragment;
                 nodes = hydrateFragment(fragment, lifecycle);
@@ -57,7 +58,7 @@ export const $render = (source: Subscribable<Fragment>) => {
 
             return () => {
                 ondestroy?.();
-                lifecycle.disconnectNodes(nodes);
+                disconnectNodes(nodes);
                 nodes = [];
             };
         },

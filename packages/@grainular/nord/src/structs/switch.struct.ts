@@ -1,4 +1,5 @@
 import type { Subscribable } from '../application/subscribable';
+import { disconnectNodes } from '../internals/disconnect-nodes';
 import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { isSubscribableValue } from '../internals/is-subscribable-value';
@@ -88,7 +89,7 @@ export const $switch = <T>(condition: Subscribable<T> | (() => T)): SwitchStruct
                 // Get the initial fragment and clear the current
                 // set and nodes, so that all unmount run correctly
                 const fragment = cases.get(value) ?? defaultFragment;
-                lifecycle.disconnectNodes([...current.values()]);
+                disconnectNodes([...current.values()]);
                 current.clear();
 
                 // Hydrate the nodes, assign them to the nodes

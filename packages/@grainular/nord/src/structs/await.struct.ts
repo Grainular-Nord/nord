@@ -1,5 +1,6 @@
-import type { Fragment } from '../internals/fragment';
 import type { LifecycleObserver } from '../application/lifecycle-observer';
+import { disconnectNodes } from '../internals/disconnect-nodes';
+import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { createStruct } from './create-struct';
 
@@ -69,7 +70,8 @@ export const $await = <T>(source: Promise<T> | T) => {
                             if (!root.isConnected) return;
 
                             const nodes = hydrateFragment(template(result), lifecycle);
-                            lifecycle.disconnectNodes(initialNodes);
+                            disconnectNodes(initialNodes);
+
                             root.before(...nodes);
                             resolvedNodes = nodes;
                         })
@@ -77,7 +79,7 @@ export const $await = <T>(source: Promise<T> | T) => {
                             if (!root.isConnected) return;
                             // Disconnect the current nodes
                             // regardless if new nodes exist
-                            lifecycle.disconnectNodes(initialNodes);
+                            disconnectNodes(initialNodes);
 
                             // Create the new error state nodes,
                             // or clear the nodes entirely
@@ -89,7 +91,7 @@ export const $await = <T>(source: Promise<T> | T) => {
                         });
 
                     return () => {
-                        lifecycle.disconnectNodes(resolvedNodes);
+                        disconnectNodes(resolvedNodes);
                     };
                 },
                 // For our SSR snapshot, we only render the Pending nodes if they

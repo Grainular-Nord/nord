@@ -11,6 +11,11 @@ type MountOptions = {
  * It ensures the application bootstraps correctly by enforcing that the
  * mount target is a valid `Element` or `DocumentFragment`.
  *
+ * NOTE: The method is asynchronous, so that any sync work performed
+ * after mount has an accurate application snapshot. Top level async await
+ * is baseline by now, so this shouldn't be much of an issue. If you want to listen
+ * to the dispose, await mount.
+ *
  * @param {PureComponent} component - The component to mount.
  * @param {MountOptions} options - Mount options. `to` specifies the target
  * root element to mount the component into.
@@ -18,7 +23,7 @@ type MountOptions = {
  * @throws {ReferenceError} If the target element is null, undefined, or not
  * a valid `Element` or `DocumentFragment`.
  *
- * @returns {() => void} A cleanup function that disconnects the lifecycle
+ * @returns {Promise<() => void>} A Promise containing a cleanup function that disconnects the lifecycle
  * observer created during mount.
  *
  * @example
@@ -30,7 +35,7 @@ type MountOptions = {
  * ```
  */
 
-export const mount = (component: PureComponent, { to: target }: MountOptions) => {
+export const mount = async (component: PureComponent, { to: target }: MountOptions) => {
     // We really want to make sure that the target element is defined,
     // As otherwise the whole application start will fail. We also accept
     // a document fragment here, as integration compromise for custom elements
@@ -47,7 +52,7 @@ export const mount = (component: PureComponent, { to: target }: MountOptions) =>
     // Start the lifecycle and hydrate
     // the component.
     const lifecycle = createLifecycleObserver();
-    lifecycle.start(target);
+    const dispose = lifecycle.connect(target);
     component().hydrate(anchor, { lifecycle });
 
     // Update the nodes and render the application
@@ -56,8 +61,11 @@ export const mount = (component: PureComponent, { to: target }: MountOptions) =>
     // render beforehand, it's now gone
     target.replaceChildren(fragment);
 
+    // The observers micro task will run now, meaning
+    // any further sync operation AFTER calling mount
+    // has an up to date snapshot.
+    await Promise.resolve();
+
     // Return a cleanup fn.
-    return () => {
-        lifecycle.disconnect();
-    };
+    return () => dispose();
 };
