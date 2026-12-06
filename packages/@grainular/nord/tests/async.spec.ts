@@ -5,7 +5,7 @@ import { setup } from './setup';
 describe('[Nørd Runtime] Async Operations', () => {
     beforeEach(() => setup());
 
-    test('should render pending state initially', () => {
+    test('should render pending state initially', async () => {
         const promise: Promise<string> = new Promise(() => {});
         const Comp = () =>
             html`<div>
@@ -14,7 +14,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$pending(() => html`<span>Loading...</span>`)}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
         const span = document.querySelector('span');
         expect(span).toBeDefined();
         expect(span?.textContent).toBe('Loading...');
@@ -33,7 +33,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$pending(() => html`<span>Loading...</span>`)}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
 
         // initially pending
         expect(document.querySelector('span')?.textContent).toBe('Loading...');
@@ -60,7 +60,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$catch((err: Error) => html`<span>Error: ${err.message}</span>`)}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
 
         // initially pending
         expect(document.querySelector('span')?.textContent).toBe('Loading...');
@@ -86,7 +86,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                     .$pending(() => html`<span class="pending">Loading...</span>`)}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
 
         const pendingNode = document.querySelector('.pending');
         expect(pendingNode).toBeDefined();
@@ -117,7 +117,7 @@ describe('[Nørd Runtime] Async Operations', () => {
 
         const root = document.createElement('div');
         document.body.append(root);
-        mount(Comp, { to: root });
+        await mount(Comp, { to: root });
 
         // remove root before resolution
         root.remove();
@@ -129,16 +129,16 @@ describe('[Nørd Runtime] Async Operations', () => {
         expect(document.body.contains(document.querySelector('.done'))).toBe(false);
     });
 
-    test('should render $suspend pending state initially', () => {
+    test('should render $suspend pending state initially', async () => {
         const Comp = () =>
             html`<div>
-                ${$suspend(async () => html`<span>Done</span>`, {
+                ${$suspend(() => new Promise(() => {}), {
                     pending: () => html`<span>Loading...</span>`,
                     error: (err) => html`<span>Error: ${err?.toString()}</span>`,
                 })}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
         const span = document.querySelector('span');
         expect(span).toBeDefined();
         expect(span?.textContent).toBe('Loading...');
@@ -158,7 +158,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
 
         // initially pending
         expect(document.querySelector('.pending')?.textContent).toBe('Loading...');
@@ -189,7 +189,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        mount(Comp, { to: document.querySelector('#app') });
+        await mount(Comp, { to: document.querySelector('#app') });
 
         expect(document.querySelector('.pending')?.textContent).toBe('Loading...');
 
@@ -222,7 +222,7 @@ describe('[Nørd Runtime] Async Operations', () => {
                 })}
             </div>`;
 
-        mount(Comp, { to: root });
+        await mount(Comp, { to: root });
 
         root.remove();
 

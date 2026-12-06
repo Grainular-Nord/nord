@@ -11,25 +11,25 @@ import { setup } from './setup';
 describe('[Nørd Runtime] Counter', () => {
     beforeEach(() => setup());
 
-    test('should render a button with content 0', () => {
+    test('should render a button with content 0', async () => {
         const Counter = () => {
             const count = grain(0);
             return html`<button>${count}</button>`;
         };
 
-        mount(Counter, { to: document.querySelector('#app') });
+        await mount(Counter, { to: document.querySelector('#app') });
         const element = document.querySelector('#app')?.firstElementChild;
 
         expect(element?.tagName).toBe('BUTTON');
         expect(element?.textContent).toBe('0');
     });
 
-    test('should update text content but not element when grain changes', () => {
+    test('should update text content but not element when grain changes', async () => {
         const count = grain(0);
         const Counter = () => {
             return html`<button>${count}</button>`;
         };
-        mount(Counter, { to: document.querySelector('#app') });
+        await mount(Counter, { to: document.querySelector('#app') });
 
         const element = document.querySelector('#app')?.firstElementChild;
         expect(element).toBeDefined();
@@ -41,12 +41,12 @@ describe('[Nørd Runtime] Counter', () => {
         expect(element?.textContent).toBe('1');
     });
 
-    test('should update text content but not element when clicked', () => {
+    test('should update text content but not element when clicked', async () => {
         const Counter = () => {
             const count = grain(0);
             return html`<button ${on('click', () => count.set(count() + 1))}>${count}</button>`;
         };
-        mount(Counter, { to: document.querySelector('#app') });
+        await mount(Counter, { to: document.querySelector('#app') });
 
         const element = document.querySelector('#app')?.firstElementChild;
         expect(element).toBeDefined();
