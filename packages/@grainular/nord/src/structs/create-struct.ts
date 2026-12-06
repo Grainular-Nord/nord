@@ -62,7 +62,8 @@ export const createStruct = (
         render: () => snapshot(),
         hydrate: (node: Node, { lifecycle }) => {
             if (node instanceof Comment) {
-                lifecycle.trackNode(node, () => struct(node, lifecycle));
+                const dispose = struct(node, lifecycle);
+                lifecycle.trackNodeForUnmount(node, dispose);
             }
         },
     };

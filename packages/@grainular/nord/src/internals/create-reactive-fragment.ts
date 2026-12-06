@@ -16,21 +16,15 @@ export const createReactiveFragment = (fragmentValue: Subscribable): Fragment =>
                 const text = new Text(String(fragmentValue() ?? ''));
                 node.replaceWith(text);
 
-                lifecycle.trackNode(text, () =>
-                    fragmentValue.subscribe((value) => {
-                        text.textContent = String(value ?? '');
-                    }),
-                );
+                const dispose = fragmentValue.subscribe((value) => (text.textContent = String(value ?? '')));
+                lifecycle.trackNodeForUnmount(text, dispose);
             }
 
             if (node instanceof Element) {
                 binding?.(fragmentValue());
 
-                lifecycle.trackNode(node, () =>
-                    fragmentValue.subscribe((value) => {
-                        binding?.(value);
-                    }),
-                );
+                const dispose = fragmentValue.subscribe((value) => binding?.(value));
+                lifecycle.trackNodeForUnmount(node, dispose);
             }
         },
     };

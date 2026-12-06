@@ -23,7 +23,7 @@ type MountOptions = {
  * @throws {ReferenceError} If the target element is null, undefined, or not
  * a valid `Element` or `DocumentFragment`.
  *
- * @returns {Promise<() => void>} A Promise containing a cleanup function that disconnects the lifecycle
+ * @returns {() => void} A dispose function that disconnects the lifecycle
  * observer created during mount.
  *
  * @example
@@ -35,7 +35,7 @@ type MountOptions = {
  * ```
  */
 
-export const mount = async (component: PureComponent, { to: target }: MountOptions) => {
+export const mount = (component: PureComponent, { to: target }: MountOptions) => {
     // We really want to make sure that the target element is defined,
     // As otherwise the whole application start will fail. We also accept
     // a document fragment here, as integration compromise for custom elements
@@ -60,11 +60,6 @@ export const mount = async (component: PureComponent, { to: target }: MountOptio
     // existing nodes, meaning if there was a ssr
     // render beforehand, it's now gone
     target.replaceChildren(fragment);
-
-    // The observers micro task will run now, meaning
-    // any further sync operation AFTER calling mount
-    // has an up to date snapshot.
-    await Promise.resolve();
 
     // Return a cleanup fn.
     return () => dispose();

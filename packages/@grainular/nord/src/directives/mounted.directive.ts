@@ -31,5 +31,7 @@ import { createDirective } from './create-directive';
  * ```
  */
 export const mounted = <T extends Element>(run: (element: T) => () => void): Fragment => {
-    return createDirective<T>((node) => run(node));
+    return createDirective<T>((node, lifecycle) => {
+        lifecycle.trackNodeForMount(node, () => run(node));
+    });
 };

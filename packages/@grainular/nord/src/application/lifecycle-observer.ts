@@ -1,9 +1,9 @@
-type Task = () => Unmount;
-type Unmount = (() => void) | void;
+type Task = () => UnmountFn;
+type UnmountFn = (() => void) | void;
 
 export const createLifecycleObserver = () => {
     const mounts = new Set<{ node: Node; task: Task }>();
-    const unmounts = new Map<Node, Set<Unmount>>();
+    const unmounts = new Map<Node, Set<UnmountFn>>();
 
     const processMounts = () => {
         for (const entry of mounts) {
@@ -42,7 +42,14 @@ export const createLifecycleObserver = () => {
     });
 
     return {
-        trackNode: (node: Node, task: Task) => mounts.add({ node, task }),
+        trackNodeForMount: (node: Node, task: Task) => {
+            mounts.add({ node, task });
+        },
+        trackNodeForUnmount: (node: Node, unmount: UnmountFn) => {
+            const unmountTasks = unmounts.getOrInsert(node, new Set());
+            unmountTasks.add(unmount);
+            unmounts.set(node, unmountTasks);
+        },
         connect: (node: Node) => {
             observer.observe(node, { childList: true, subtree: true });
 
