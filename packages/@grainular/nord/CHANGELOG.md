@@ -1,5 +1,17 @@
 # @grainular/nord
 
+## 2.5.0
+
+### Minor Changes
+
+- [#214](https://github.com/Grainular-Nord/nord/pull/214) [`b34994b`](https://github.com/Grainular-Nord/nord/commit/b34994b425bba6f571117428bdcd5a53a7cc5c9a) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Subscribable interface allows to forego cleanup functions making them optional again
+
+### Patch Changes
+
+- [#215](https://github.com/Grainular-Nord/nord/pull/215) [`baa6f1f`](https://github.com/Grainular-Nord/nord/commit/baa6f1fcffaa9c3b09067c3f728283980e16dfb0) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Changes $each type T[] to readonly T[] to allow readonly arrays to be read without making them mutatble
+
+- [#214](https://github.com/Grainular-Nord/nord/pull/214) [`5bc8f71`](https://github.com/Grainular-Nord/nord/commit/5bc8f71ae9b80b4d86c8a947916fe89c2ed6e20e) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Improves lifecycle implementation and fixes nodes not running cleanup during unmount
+
 ## 2.4.0
 
 ### Minor Changes
