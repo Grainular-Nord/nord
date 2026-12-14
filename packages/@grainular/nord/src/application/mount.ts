@@ -11,10 +11,9 @@ type MountOptions = {
  * It ensures the application bootstraps correctly by enforcing that the
  * mount target is a valid `Element` or `DocumentFragment`.
  *
- * NOTE: The method is asynchronous, so that any sync work performed
- * after mount has an accurate application snapshot. Top level async await
- * is baseline by now, so this shouldn't be much of an issue. If you want to listen
- * to the dispose, await mount.
+ * Mounting replaces the target’s children synchronously. The lifecycle
+ * observer runs mounted callbacks after the nodes connect. Remove the
+ * rendered nodes before calling the returned disposer.
  *
  * @param {PureComponent} component - The component to mount.
  * @param {MountOptions} options - Mount options. `to` specifies the target

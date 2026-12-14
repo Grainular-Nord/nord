@@ -18,7 +18,7 @@ Custom structs expose specialized rendering behavior without extending Nørd its
 
 ## `createStruct`
 
-`createStruct` creates a fragment around a comment anchor. Its callback receives that anchor after the template mounts and may insert nodes immediately before it.
+`createStruct` creates a fragment around a comment anchor. During hydration, the handler can insert nodes immediately before that anchor. The anchor may still be in a detached fragment.
 
 ```ts
 import { createStruct, html } from '@grainular/nord';
@@ -27,6 +27,7 @@ const timestamp = createStruct((anchor) => {
     const time = document.createElement('time');
     time.textContent = new Date().toLocaleTimeString();
     anchor.before(time);
+    return () => time.remove();
 });
 
 const Clock = () => html`Rendered at ${timestamp}`;
@@ -34,14 +35,17 @@ const Clock = () => html`Rendered at ${timestamp}`;
 
 ## Rendering static output
 
-Pass a second callback when the struct needs server-rendered output. It returns the HTML string included in the static snapshot; the first callback still supplies browser behaviour after hydration.
+Pass a second callback to produce a static HTML snapshot on the server. In the browser, the first callback creates the live nodes.
 
 ```ts
+import { createStruct } from '@grainular/nord';
+
 const greeting = createStruct(
     (anchor) => {
         const message = document.createElement('p');
         message.textContent = 'Hello from the browser.';
         anchor.before(message);
+        return () => message.remove();
     },
     () => '<p>Hello from the server.</p>',
 );
@@ -59,9 +63,11 @@ Built-in structs already handle keyed lists, promises, and conditional branches.
 
 ## Cleanup
 
-Return a cleanup function for timers, observers, subscriptions, or nodes that need explicit disposal. Nørd runs it when the anchor leaves the document, including when an ancestor is removed outside Nørd.
+Return a cleanup function for timers, observers, subscriptions, or nodes that need explicit disposal. Nørd runs it when the lifecycle observer detects that the anchor has disconnected. See [external DOM removal](/lifecycle-and-cleanup#external-dom-removal).
 
 ```ts
+import { createStruct } from '@grainular/nord';
+
 const tickingTime = createStruct((anchor) => {
     const time = document.createElement('time');
     const update = () => (time.textContent = new Date().toLocaleTimeString());
@@ -70,6 +76,9 @@ const tickingTime = createStruct((anchor) => {
     const interval = window.setInterval(update, 1_000);
     anchor.before(time);
 
-    return () => window.clearInterval(interval);
+    return () => {
+        window.clearInterval(interval);
+        time.remove();
+    };
 });
 ```

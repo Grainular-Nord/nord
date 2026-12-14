@@ -29,7 +29,7 @@ const App = () => html`
 mount(App, { to: document.querySelector('#app')! });
 ```
 
-Add `<div id="app"></div>` to your page. The links change the current route, and `$outlet` renders the matching component. To navigate from code, import `navigate` and call `navigate('/about')`.
+The links change the current route, and `$outlet` renders the matching component. To navigate from code, import `navigate` and call `navigate('/about')`.
 
 ## Routing options
 

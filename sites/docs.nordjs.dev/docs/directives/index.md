@@ -18,14 +18,14 @@ Directives receive an element and attach behavior, state, or lifecycle resources
 
 ## Where directives are used
 
-Interpolate a directive where an HTML attribute would normally appear. The directive itself renders no markup; it receives the host element while Nørd hydrates the template.
+Place a directive in an opening tag where an HTML attribute would go. Its handler receives the host element during hydration. Some directives, including `attr`, also produce attributes during server rendering.
 
 ```ts title="counter.ts"
 import { html, on } from '@grainular/nord';
 
 const increment = () => console.log('increment');
 
-const Counter = () => html` <button ${on('click', increment)}>Increment</button> `;
+const Counter = () => html`<button ${on('click', increment)}>Increment</button>`;
 ```
 
 This keeps DOM behavior next to the element it affects. Directives target one element; use a [struct](/structs) when behavior owns a dynamic region of DOM instead.
@@ -60,7 +60,7 @@ Custom directives may subscribe to a value directly when they need to synchroniz
 
 When a directive returns a function, Nørd registers it as cleanup for its host element. Built-in `on` uses this automatically, and custom directives use the same rule for observers, timers, subscriptions, or manually attached listeners.
 
-Cleanup follows DOM connection rather than a framework-owned unmount path. Removing the element through ordinary browser APIs or another library still triggers its registered teardown.
+When a node is removed inside the mount target, Nørd runs registered cleanup even if another library removed it. See [Lifecycle and cleanup](/lifecycle-and-cleanup) for details.
 
 ## Creating a directive
 

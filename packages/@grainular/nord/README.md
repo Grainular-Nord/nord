@@ -14,7 +14,7 @@ bun add @grainular/nord @grainular/grains
 
 ## Usage
 
-Add `<div id="app"></div>` to your page. This example uses [Grains](https://docs.nordjs.dev/reactivity) for state. Nørd works with any compatible subscribable value.
+This example uses [Grains](https://docs.nordjs.dev/reactivity) for state. Nørd works with any compatible subscribable value.
 
 ```ts
 import { grain } from '@grainular/grains';

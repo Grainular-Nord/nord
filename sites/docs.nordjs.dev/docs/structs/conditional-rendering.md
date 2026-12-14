@@ -26,12 +26,12 @@ import { $if, html } from '@grainular/nord';
 
 const signedIn = grain(false);
 
-const Account = () => html` ${$if(signedIn).$then(() => html`<button>Open account</button>`)} `;
+const Account = () => html`${$if(signedIn).$then(() => html`<button>Open account</button>`)}`;
 ```
 
 ## Else branches
 
-Chain `.$else` when both states need content. The callbacks are evaluated only for the branch that becomes active.
+Using the same `signedIn` grain, chain `.$else` when both states need content. The callbacks are evaluated only for the branch that becomes active.
 
 ```ts
 const Status = () => html`
@@ -61,11 +61,11 @@ const Panel = () => html`
 
 ## Matching cases
 
-Cases use strict equality. Keep the values simple and stable, and always provide `.$default` for a state that is not represented by a case.
+Nørd looks up cases by key in a JavaScript `Map`. Use stable keys and finish with `.$default` for unmatched values.
 
 ## Preserving surrounding DOM
 
-The surrounding template is not part of the conditional region. Inputs retain their value and neighbouring components retain their state while a branch changes.
+Only nodes inside the conditional region are replaced. An input outside that region keeps its value as you switch branches.
 
 ```ts
 const Page = () => html`

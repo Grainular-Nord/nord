@@ -44,7 +44,7 @@ Create a Nørd app with the official CLI.
 npm create @grainular/nord@latest
 ```
 
-Choose **Nørd Vite** and let the CLI install dependencies and start the dev server. Open the local URL it prints, then edit `src/app.js` to see your changes in the browser.
+Choose **Nørd Vite** and let the CLI install dependencies and start the dev server. Open the local URL it prints, then edit `src/app.js` (JavaScript) or `src/app.ts` (TypeScript) to see your changes in the browser.
 
 For a setup without a build step, see [Using Nørd from a CDN](https://docs.nordjs.dev/getting-started#using-nrd-from-a-cdn).
 
