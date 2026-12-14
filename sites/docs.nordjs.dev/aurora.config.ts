@@ -49,6 +49,8 @@ export default defineConfig({
                 { path: '/server-rendering', label: 'Server rendering' },
                 { path: '/tooling', label: 'Tooling' },
                 { path: '/api-reference', label: 'API reference' },
+                { path: '/llms', label: 'LLM documentation' },
+                { path: '/llms/mcp', label: 'MCP server' },
             ],
         },
     ],
@@ -71,6 +73,11 @@ export default defineConfig({
                         name: 'Aurora',
                         description: 'Static documentation and content sites with independent interactive islands.',
                         href: 'https://aurora.nordjs.dev',
+                    },
+                    {
+                        name: 'MCP server',
+                        description: 'Documentation and installed API signatures for AI agents and editors.',
+                        href: '/llms/mcp',
                     },
                     {
                         name: 'Router',
