@@ -1,61 +1,50 @@
 # @grainular/nord
 
-A lightweight, dependency-free, TypeScript-first reactive UI framework. Nord is a pure runtime — it requires no build step and ships with zero third-party dependencies. Components are plain functions, templates are tagged literals, and updates are surgical: no virtual DOM, no diffing, no re-rendering.
+[Nørd](https://docs.nordjs.dev) is a small, dependency-free JavaScript library for building reactive UIs. Components are functions and templates are tagged HTML literals. Nørd supports TypeScript and runs in the browser without a build step.
 
 ## Installation
 
+Install Nørd and the optional Grains package used below.
+
 ```bash
-npm install @grainular/nord
+npm install @grainular/nord @grainular/grains
 # or
-bun add @grainular/nord
+bun add @grainular/nord @grainular/grains
 ```
 
 ## Usage
+
+Add `<div id="app"></div>` to your page. This example uses [Grains](https://docs.nordjs.dev/reactivity) for state. Nørd works with any compatible subscribable value.
 
 ```ts
 import { grain } from '@grainular/grains';
 import { html, mount, on } from '@grainular/nord';
 
-// Create some reactive state
-const count = grain(0);
+function Counter() {
+    const count = grain(0);
+    const increment = () => count.update((n) => n + 1);
 
-// Define a component — any function returning an html template
-const App = () => html` <button ${on('click', () => count.update((n) => n + 1))}>Count: ${count}</button> `;
+    return html`<button ${on('click', increment)}>Count: ${count}</button>`;
+}
 
-// Mount the component into the DOM
-mount(App, { to: document.querySelector('#app') });
+mount(Counter, { to: document.querySelector('#app')! });
 ```
 
-## Directives & Structs
+## Directives and structs
 
-Nord exposes DOM functionality through two complementary primitives:
-
-- **Directives** attach behaviour directly to elements — event listeners, attributes, refs, and lifecycle callbacks. Use them to bridge between Nord's declarative templates and the underlying DOM.
-- **Structs** handle control flow within templates — conditionals, loops, async resolution, and error boundaries. Use them anywhere you'd reach for an `if`, `switch`, or `for` in imperative code.
-
-Both can be extended with `createDirective` and `createStruct` for custom primitives.
+- **Directives** attach behavior to elements. In the counter, `on` registers the click listener. Use `createDirective` to define your own.
+- **Structs** handle control flow in templates, including conditionals, loops, async content, and error boundaries. Use `createStruct` to define your own.
 
 ## Performance
 
-Nørd favors fine-grained DOM updates. Once a fragment exists, a reactive change updates only the bound DOM location—without re-running components, diffing a virtual tree, or replacing surrounding nodes.
+Clicking the button updates just the bound text node. Nørd keeps the button in place without rerunning the component or diffing a virtual DOM.
 
-That trade-off is most visible when creating very large tables or lists: because templates are parsed at runtime rather than compiled ahead of time, bulk row creation is not its fastest path. Surgical updates to existing DOM are where Nørd performs best.
-
-- [JS Benchmarks results](https://jsbenchmarks.com/) are available now.
-- [js-framework-benchmark results](https://krausest.github.io/js-framework-benchmark/) are also available.
-
-Benchmark results vary with browser version, hardware, and benchmark methodology. Use them to understand workload-specific trade-offs rather than as a universal ranking.
-
-> Full documentation at [docs.nordjs.dev](https://docs.nordjs.dev).
+Nørd parses templates at runtime, so creating large lists or tables can be more expensive than updating existing rows. Compare those workloads separately in [JS Benchmarks](https://jsbenchmarks.com/) and [js-framework-benchmark](https://krausest.github.io/js-framework-benchmark/). Results vary by browser, hardware, and methodology.
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. Tests were also largely generated via LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

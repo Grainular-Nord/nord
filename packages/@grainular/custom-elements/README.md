@@ -1,39 +1,46 @@
 # @grainular/custom-elements
 
-Turn [Nord](https://docs.nordjs.dev) components into native Web Components.
+Turn [Nørd](https://docs.nordjs.dev) components into native Web Components.
 
 ## Installation
 
 ```bash
-npm install @grainular/custom-elements
+npm install @grainular/custom-elements @grainular/nord
 # or
-bun add @grainular/custom-elements
+bun add @grainular/custom-elements @grainular/nord
 ```
 
 ## Usage
 
 ```ts
 import { createCustomElement } from '@grainular/custom-elements';
-import { html } from '@grainular/nord';
+import { html, syncReactive } from '@grainular/nord';
 
-createCustomElement((ctx) => html`<p>Hello, ${() => ctx.state().name ?? 'stranger'}!</p>`, {
-    selector: 'hello-greeting',
-    attributes: ['name'],
-});
+createCustomElement(
+    (ctx) => {
+        const name = syncReactive({
+            get: () => ctx.state().name ?? 'stranger',
+            subscribe: ctx.state.subscribe,
+        });
+
+        return html`<p>Hello, ${name}!</p>`;
+    },
+    { selector: 'hello-greeting', attributes: ['name'] },
+);
 ```
 
 ```html
 <hello-greeting name="Nørd"></hello-greeting>
 ```
 
-The component function receives the element instance as context, giving access to:
+Changing the `name` attribute updates the greeting. The component receives the element instance as `ctx`.
 
-- `ctx.state` — a reactive grain reflecting the element's observed attributes
+- `ctx.state` — a reactive value containing the element's observed attributes
 - `ctx.emit(event, payload)` — dispatch a `CustomEvent` from the element
 
 ## Options
 
-`createCustomElement(component, definition)` accepts:
+Pass these options as the second argument to `createCustomElement`.
 
 - `selector` — the custom element tag name (must contain a hyphen)
 - `attributes` — attribute names to observe and expose via `ctx.state`
@@ -43,12 +50,8 @@ The component function receives the element instance as context, giving access t
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

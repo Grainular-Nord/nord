@@ -1,8 +1,6 @@
 # @grainular/codemirror
 
-A browser-first, Nørd-native CodeMirror workspace. It provides project state,
-theme and slot contracts, portable project sharing, and project downloads. The
-host supplies framework-specific preview and runtime behaviour.
+A CodeMirror workspace for Nørd applications. It manages project files, sharing, and downloads. The host application supplies the theme, preview, and runtime.
 
 ## Project utilities
 
@@ -17,7 +15,14 @@ downloadProject(project.files(), 'my-app');
 
 ## Workspace slots
 
-`EditorWorkspace` provides stable structural regions for a host theme:
-`toolbarStart`, `toolbarEnd`, `sidebar`, `panel`, and `status`. The regions are
-marked with `data-grainular-editor` attributes so a host can style the complete
-workspace without coupling its CSS to CodeMirror's generated class names.
+`EditorWorkspace` provides five slots for custom UI — `toolbarStart`, `toolbarEnd`, `sidebar`, `panel`, and `status`.
+
+Use the `data-grainular-editor` attributes to style these regions independently of CodeMirror’s generated class names.
+
+## Contributing
+
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
+
+## License
+
+[MIT](../../../license.md)
