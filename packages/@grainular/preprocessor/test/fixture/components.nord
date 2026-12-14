@@ -1,0 +1,21 @@
+import { html, type PropsWithChildren, type PureComponent } from '@grainular/nord';
+
+export const Card: PureComponent<PropsWithChildren<{ title: string; count?: number }>> = ({
+    title,
+    count = 0,
+    children,
+}) =>
+    html`<section>
+        <h2>${title} (${count})</h2>
+        ${children}
+    </section>`;
+
+export const Logo: PureComponent = () => html`<i>nø</i>`;
+
+export const Badge = ({
+    label = 'new',
+    format = (value: string) => value,
+}: {
+    label?: string;
+    format?: (value: string) => string;
+}) => html`<b>${format(label)}</b>`;
