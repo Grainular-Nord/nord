@@ -39,6 +39,8 @@ The section is declared alongside its component but becomes a child of `document
 Use a stable element that exists before the portal hydrates. `document.body` is a good default for dialogs, menus, and notifications; a dedicated overlay root is useful when an application needs to control stacking or styling.
 
 ```ts title="overlay-root.ts"
+import { html, portal } from '@grainular/nord';
+
 const overlayRoot = document.querySelector('#overlays');
 
 const Menu = () => html`<div ${portal(overlayRoot)}>Menu</div>`;
@@ -62,17 +64,12 @@ There is no separate portal renderer or state boundary to coordinate.
 
 ## Cleanup
 
-When Nørd disposes the portalled element, the portal directive removes it from its target. Cleanup returned by directives inside the element still follows that element’s DOM lifetime.
+A portal moves the element outside its original parent. Removing that parent leaves the moved element connected if the portal target is still in the document.
 
-Treat the target as portal infrastructure rather than component content. The component owns the moved element; the target only provides its destination.
+Keep the target’s lifetime in mind when closing an overlay. Nørd observes the mount target’s subtree. Changes in a separate overlay root may fall outside that observation. See [Lifecycle and cleanup](/lifecycle-and-cleanup) for details.
 
 ## Common use cases
 
-Portals are useful for UI that must escape local clipping, stacking, or layout constraints:
-
-- dialogs and popovers;
-- context menus and tooltips;
-- toast and notification regions;
-- drag previews.
+Use a portal when a parent clips a dialog, menu, tooltip, notification, or drag preview. Choose a target outside the clipping or stacking context.
 
 Use a portal for DOM placement, not for communication. Pass grains, callbacks, or ordinary props when portalled content needs to coordinate with its source component.

@@ -20,25 +20,17 @@ Refs expose DOM elements, while lifecycle directives manage resources attached t
 
 `createRef` creates an object with a `current` field. Pass the expected element type to retain native DOM autocomplete and checking.
 
+Pass the reference to `ref` on the element you want to access. Before hydration, `current` is `null`.
+
 ```ts title="search.ts"
-import { createRef } from '@grainular/nord';
+import { createRef, html, ref } from '@grainular/nord';
 
 const searchInput = createRef<HTMLInputElement>();
+
+const Search = () => html`<input ${ref(searchInput)} type="search" placeholder="Search" />`;
 ```
 
-Before hydration, `current` is `null`. A ref does not query the document or create an element by itself.
-
-## Applying a ref
-
-Apply `ref` to the element that should populate the reference.
-
-```ts title="search.ts"
-import { html, ref } from '@grainular/nord';
-
-const Search = () => html` <input ${ref(searchInput)} type="search" placeholder="Search" /> `;
-```
-
-Once Nørd hydrates the input, `searchInput.current` is that exact `HTMLInputElement`.
+Once Nørd hydrates the input, `searchInput.current` is that exact `HTMLInputElement`. Removing the input leaves the reference set.
 
 ## Mounted callbacks
 
@@ -47,9 +39,9 @@ Use `mounted` when behavior belongs to the host element itself and must wait unt
 ```ts title="focus.ts"
 import { html, mounted } from '@grainular/nord';
 
-const focus = mounted((node) => {
-    (node as HTMLInputElement).focus();
-    return () => {};
+const focus = mounted<HTMLInputElement>((input) => {
+    input.focus();
+    return () => input.blur();
 });
 
 const Search = () => html`<input ${focus} type="search" />`;
@@ -62,6 +54,8 @@ This is suitable for focus, element measurement, and browser observers. A mounte
 Return a function from `mounted` or `createDirective` to release anything the element owns.
 
 ```ts title="observe.ts"
+import { mounted } from '@grainular/nord';
+
 const observe = mounted((node) => {
     const observer = new ResizeObserver(() => console.log(node.getBoundingClientRect().width));
     observer.observe(node);
@@ -70,7 +64,7 @@ const observe = mounted((node) => {
 });
 ```
 
-Nørd runs that cleanup when the host disconnects, including when it is removed through ordinary DOM APIs outside Nørd.
+Nørd runs that cleanup when it detects the host has disconnected. See [external DOM removal](/lifecycle-and-cleanup#external-dom-removal).
 
 ## Choosing between refs and directives
 

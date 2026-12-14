@@ -11,13 +11,13 @@ links:
 
 # API reference
 
-This reference lists the public exports provided by Nørd and Grains.
+Import the application, template, directive, and struct APIs from `@grainular/nord`. Import the [Grains APIs](#grains) from `@grainular/grains`.
 
 ## Application
 
 ### `mount`
 
-`mount(component, { to })` creates and hydrates a component fragment inside an `Element` or `DocumentFragment`, replacing the target’s existing children. It returns a cleanup function for the mounted application and throws when no valid target is supplied.
+`mount(component, { to })` replaces the children of an `Element` or `DocumentFragment` with the rendered component. It throws for an invalid target. The returned function processes cleanup for disconnected nodes and stops observation. [Remove the rendered nodes first](/lifecycle-and-cleanup#mounting-an-application).
 
 ### `renderToString`
 
@@ -34,9 +34,11 @@ This reference lists the public exports provided by Nørd and Grains.
 ```ts
 type Subscribable<T> = {
     (): T;
-    subscribe(listener: (value: T) => void): () => void;
+    subscribe: (listener: (value: T) => void) => (() => void) | void;
 };
 ```
+
+Return an unsubscribe function to support automatic cleanup when the binding is removed.
 
 ## Templates and components
 
@@ -76,19 +78,19 @@ type Subscribable<T> = {
 
 ### `mounted`
 
-`mounted(callback)` runs a callback when its host element enters the document. A cleanup function returned by the callback is registered for removal, making it suitable for browser integrations that need a real, connected element.
+`mounted(callback)` runs once the lifecycle observer sees the host connected to the document. The callback receives the element and must return a cleanup function. If there is nothing to release, return `() => {}`.
 
 ### `portal`
 
-`portal(target)` moves its host element into another DOM element while preserving the directive’s normal lifecycle. It is useful for overlays, dialogs, and similar UI that must render outside the local DOM hierarchy.
+`portal(target)` moves the host element into the target. Removing its original parent can leave the element connected. See [portal cleanup](/directives/portals#cleanup).
 
 ### `ref` and `createRef`
 
-`createRef<T>()` creates a `{ current: null }` reference object, and `ref(reference)` assigns the hydrated host element to it. Refs provide direct, typed access to an element when a directive or event callback is not the right place for that work.
+`createRef<T>()` returns a `Ref<T>` with `current` initialized to `null`. The `ref(reference)` directive assigns the host element to `current` during hydration. The reference remains set after removal.
 
 ### `createDirective`
 
-`createDirective(handler)` creates a directive from a function receiving the host element. The handler may return a cleanup function, which Nørd invokes when the element is removed, and forms the extension point behind custom element behavior.
+`createDirective(handler, snapshot?)` calls `handler(element, lifecycle)` during hydration. The handler may return a cleanup function. The optional `snapshot` callback returns the attribute markup to include during server rendering.
 
 ## Structs
 
@@ -98,15 +100,17 @@ type Subscribable<T> = {
 
 ### `$switch`
 
-`$switch(value)` selects one fragment from several cases. Chain `.$case(value, render)` for matching values and finish with `.$default(render)` for the fallback; a subscribable source updates the selected fragment as its value changes.
+`$switch(source)` reads a getter or subscribable and selects the matching case. Chain `.$case(value, render)` for matching values and finish with `.$default(render)` for the fallback; a subscribable source updates the selected fragment as its value changes.
 
 ### `$each`
 
-`$each(source)` renders an array from a getter or subscribable and reconciles it when the source changes. Use `.$as(render)` for stable object identities or `.$withKey(key).$as(render)` to give entries explicit, durable DOM identity.
+`$each(source).$as(render)` reads an array from a getter or subscribable. The callback receives the item, a reactive index, and the array at the time the row was created. Chain `.$empty(render)` for an [empty state](/structs/lists#empty-collections).
+
+By default, each item is its own key. Use [`.$withKey(key).$as(render)`](/structs/lists#explicit-keys) to choose a different key. A matching key keeps the existing row and its original bindings.
 
 ### `$await`
 
-`$await(value)` renders a promise or immediate value through `.$then(render)`, with optional `.$pending(render)` and `.$catch(render)` states. It provides a small async region without requiring the surrounding component to become asynchronous.
+`$await(value)` accepts a promise or immediate value. Chain `.$then(render)` for the result, `.$pending(render)` while waiting, and `.$catch(render)` for errors. Provide a pending branch for server rendering.
 
 ### `$suspend`
 
@@ -153,3 +157,10 @@ type Subscribable<T> = {
 ### `readonly`
 
 `readonly(source)` exposes the read and subscribe surface of a grain without its write methods. It is a lightweight way to share state with consumers while keeping mutation with the owner.
+
+## Grains types
+
+- `Grain<T>` is a callable getter with a `subscribe` method.
+- `WritableGrain<T>` adds `set` and `update`.
+- `Subscriber<T>` receives the new value when the grain changes.
+- `Unsubscribe` is the cleanup function returned by `subscribe`.

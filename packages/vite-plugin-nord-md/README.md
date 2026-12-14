@@ -1,8 +1,10 @@
 # vite-plugin-nord-md
 
-A Vite plugin that compiles Markdown files into [Nord](https://docs.nordjs.dev) components — with GFM, YAML frontmatter, and custom `:::directive` blocks that render registered components inline.
+Compile Markdown into [Nørd](https://docs.nordjs.dev) templates with GitHub Flavored Markdown, YAML frontmatter, and custom directive blocks.
 
 ## Usage
+
+Register the plugin in `vite.config.ts`. This example uses the `Note` component from `@grainular/aurora`.
 
 ```ts
 import { defineConfig } from 'vite';
@@ -17,16 +19,22 @@ export default defineConfig({
 });
 ```
 
-Any imported `.md` file is transformed into a Nord component. `components` maps directive identifiers (e.g. `::note`) to the module they're imported from; `remarkPlugins`/`rehypePlugins` extend the underlying [unified](https://unifiedjs.com) pipeline, and `transforms` lets you pre-process the raw Markdown source before parsing.
+Use the registered component in a Markdown file.
+
+```md
+:::Note
+This block renders inside the Note component.
+:::
+```
+
+Each `.md` module exports `meta` for the frontmatter and `content` for the Nørd fragment. Set `deferContent: true` to export a function that creates the fragment on demand.
+
+Use `transforms` to preprocess Markdown before parsing. Extend the [unified](https://unifiedjs.com) pipeline with `remarkPlugins` and `rehypePlugins`.
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../license.md)

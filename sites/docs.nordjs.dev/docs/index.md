@@ -11,65 +11,62 @@ links:
 
 # Nørd
 
-:::Tip
-Want to get started? Skip to [Getting started](/getting-started).
-:::
+Nørd is a small JavaScript library for building reactive UIs. Write components as functions, describe markup with HTML template literals, and bind state directly to the DOM.
 
-Nørd is a small reactive framework for building web interfaces with JavaScript or TypeScript. It stays close to the platform: ordinary functions compose interfaces, tagged templates create DOM fragments, and reactive values update only the DOM locations that use them.
+[Get started](/getting-started) or [try Nørd in the playground](https://playground.nordjs.dev).
 
 ## Tenets
 
-- **Stay close to JavaScript.** Components are functions, templates use tagged template literals instead of JSX, and state can live in ordinary closures or modules.
-- **Keep the runtime small.** Nørd has no third-party runtime dependencies, compiler, JSX transform, framework plugin, or special file format.
-- **Update the DOM directly.** Reactive changes update their bound nodes without re-running components, using a virtual DOM, or diffing a tree.
-- **Use the browser platform.** HTML, CSS, events, and browser APIs remain available, with directives for controlled DOM access.
-- **Do not prescribe architecture.** Nørd works in a standalone page, an existing site, or a larger application without imposing a file or state structure.
-- **Render static HTML where it fits.** Server rendering supports static output and independently activated islands rather than stateful incremental hydration.
+Simplicity, developer experience, and staying close to the browser guide Nørd’s design. These tenets are non-negotiable.
+
+### Philosophy
+
+- **Nørd** is a JavaScript library for building reactive UIs.
+- **Nørd’s runtime** has zero third-party dependencies.
+- **Nørd** fully supports TypeScript and works equally well with plain JavaScript.
+- **Nørd** requires no build tools and integrates with modern build setups.
+- **Nørd** treats performance as a design priority. We work to keep it competitive.
+- **Nørd** stays small and focused. We aim for a fully tree-shakable runtime under 10 kB.
+
+### Architecture & Reactivity
+
+- **Nørd** does not prescribe a reactive primitive. Any value that implements the [`Subscribable` interface](/reactivity#subscribable-values) works.
+- **Nørd** updates only the affected parts of the DOM, without diffing, rerendering components, or using a virtual DOM.
+- **Nørd** uses ordinary functions and closures to express state and UI.
+- **Nørd** lets you compose UIs declaratively and access the DOM imperatively.
+- **Nørd** uses native browser features wherever possible.
 
 ## Core concepts
 
-- **Templates and components** use `html` tagged templates and ordinary functions to create fragments.
-- **Reactive values** such as Grains subscribe DOM bindings. Any compatible value with a `subscribe` method can be used instead.
-- **Directives** attach behavior to one element: events, attributes, refs, lifecycle work, and browser integrations.
-- **Structs** own dynamic regions of the DOM for conditions, lists, promises, and other multi-node updates.
-- **Rendering** mounts a fragment in the browser or renders it to an HTML string on the server.
-
-## Why Nørd?
-
-Nørd is a good fit for applications that benefit from reactive UI without taking on a compiler pipeline or a broad framework runtime. It can be dropped into an existing page, used for independently activated islands, or used to build a complete client application. The focus is a compact, readable API that leaves the browser platform and application architecture in view.
+- [Templates and components](/templates-and-components) describe the HTML to render. Call a component to get a fragment.
+- [Reactive values](/reactivity) keep text and attributes in sync with state.
+- [Directives](/directives) attach behavior to individual elements.
+- [Structs](/structs) manage regions of the DOM, including conditional branches and lists.
+- [Server rendering](/server-rendering) produces static HTML. Mount interactive components where you need them.
 
 ## Performance trade-offs
 
-Nørd is optimized for fine-grained updates: once a fragment exists, a reactive value changes only the DOM location that uses it. There is no component re-run, virtual-DOM diff, or replacement of the surrounding tree.
+Nørd parses templates at runtime. Creating a large table can be expensive, but updating a single bound cell leaves the surrounding rows in place.
 
-The complementary trade-off is initial bulk creation. Templates are parsed at runtime rather than compiled ahead of time, so creating a very large number of rows is not Nørd's fastest workload. Updating existing rows surgically is where it performs best.
-
-- [JS Benchmarks results](https://jsbenchmarks.com/) are available now.
-- [js-framework-benchmark results](https://krausest.github.io/js-framework-benchmark/) are also available.
-
-Benchmark results vary with the browser, hardware, and methodology. Treat them as workload-specific evidence rather than a universal framework ranking.
+Compare initial creation and updates separately in [JS Benchmarks](https://jsbenchmarks.com/) and [js-framework-benchmark](https://krausest.github.io/js-framework-benchmark/). Results vary by browser, hardware, and workload.
 
 ## Ecosystem
 
-Nørd's core is deliberately small. Companion packages add focused capabilities without becoming part of the runtime:
+Explore the [Nørd ecosystem](/ecosystem) and install the packages your project needs.
 
-- `@grainular/forms` provides reactive controls, validation, bindings, and error rendering.
-- `@grainular/router` provides client-side routing, navigation, outlets, hooks, and transitions.
-- `@grainular/resource` provides abortable reactive asynchronous resources.
-- `@grainular/silo` provides small selector-based stores.
-- `@grainular/styled` provides scoped component styles.
-- `@grainular/custom-elements` exposes Nørd components as platform custom elements.
-- `@grainular/aurora` builds static documentation and content sites with optional independent islands.
+- [`@grainular/forms`](/ecosystem/forms) provides reactive controls, validation, bindings, and error rendering.
+- [`@grainular/router`](/ecosystem/router) provides client-side routing, navigation, outlets, hooks, and transitions.
+- [`@grainular/resource`](/ecosystem/resource) provides abortable reactive asynchronous resources.
+- [`@grainular/silo`](/ecosystem/silo) provides small selector-based stores.
+- [`@grainular/styled`](/ecosystem/styled) provides scoped component styles.
+- [`@grainular/custom-elements`](/ecosystem/custom-elements) exposes Nørd components as platform custom elements.
+- [`@grainular/aurora`](/ecosystem/aurora) builds static documentation and content sites with optional independent islands.
 
-These packages have their own APIs and should not be inferred from React, Vue, or other ecosystem conventions. This guide deliberately documents Nørd core and Grains rather than companion-package APIs. Nørd does not currently provide an official i18n package; use the platform `Intl` APIs or an application-level library.
+For internationalization, use the browser’s `Intl` APIs or a library of your choice.
 
 ## Examples
 
-These examples are a quick tour, not the whole documentation. The dedicated guides explain each API in detail.
-
 ### Hello World
-
-This is all that is required to render a fragment into a page:
 
 ```ts title="app.ts"
 import { html, mount } from '@grainular/nord';
@@ -78,13 +75,13 @@ const App = () => html`Hello World`;
 
 mount(App, { to: document.querySelector('#app') });
 
-// Or, equivalently:
+// Inline version
 // mount(() => html`Hello World`, { to: document.querySelector('#app') });
 ```
 
 ### Components are just functions
 
-Components return fragments. Passing props and composing components is just calling functions with ordinary objects.
+Pass props as an object and call the child component in the parent’s template.
 
 ```ts title="app.ts"
 import { html } from '@grainular/nord';
@@ -96,7 +93,7 @@ export const App = () => html`<main>${Greeting({ name: 'Nørd' })}</main>`;
 
 [Templates and components](/templates-and-components) covers props, children, and composition.
 
-### Component functions only run once
+### Component functions only run once per fragment
 
 Nørd evaluates a component when its fragment is created, then maintains the reactive bindings and structs inside that fragment. It does not call the component again for every update.
 
@@ -111,7 +108,7 @@ export const App = () => {
 
 ### Grains are not scoped — unless you scope them
 
-State can be local to a component, shared from a module, or passed through props. A grain has no special scope of its own; it updates wherever it is used.
+Each call to `Counter()` creates a button bound to the same module-level grain. Move `grain(0)` inside `Counter` to give each button its own count.
 
 ```ts title="counter.ts"
 import { grain } from '@grainular/grains';
@@ -122,6 +119,8 @@ export const count = grain(0);
 export const Counter = () => html`
     <button ${on('click', () => count.update((value) => value + 1))}>Count: ${count}</button>
 `;
+
+export const App = () => html`${Counter()} ${Counter()}`;
 ```
 
 [Reactivity and grains](/reactivity) explains local state, shared state, derived values, and other subscribable sources.
@@ -135,24 +134,24 @@ import { html } from '@grainular/nord';
 
 export const App = () => html`
     <main>
-        <!-- Not visible in the DOM. -->
+        <!-- This comment is invisible on the page. -->
     </main>
 `;
 ```
 
-### Directives access the DOM
+### Directives get their hands on the DOM
 
 Directives are small functions placed on an element. The built-in `on` directive attaches an event listener and cleans it up when the element leaves the document.
 
 ```ts title="button.ts"
 import { html, on } from '@grainular/nord';
 
-export const Button = () => html` <button ${on('click', () => console.log('Clicked'))}>Click me!</button> `;
+export const Button = () => html`<button ${on('click', () => console.log('Clicked'))}>Click me!</button>`;
 ```
 
 [Directives](/directives) cover events, attributes, refs, portals, and custom directives.
 
-### Structs handle control flow
+### What if we used `$if`?
 
 Structs manage dynamic regions rather than a property on a single element. `$if` replaces its region when the condition changes.
 
@@ -176,7 +175,10 @@ Promises can have pending, resolved, and error fragments without introducing a s
 ```ts title="profile.ts"
 import { $await, html } from '@grainular/nord';
 
-const profile = fetch('/api/profile').then((response) => response.json());
+const profile = fetch('/api/profile').then((response) => {
+    if (!response.ok) throw new Error('Profile unavailable');
+    return response.json() as Promise<{ name: string }>;
+});
 
 export const Profile = () => html`
     ${$await(profile)
@@ -188,27 +190,27 @@ export const Profile = () => html`
 
 ### Lists are the final boss
 
-`$each` reconciles a reactive iterable and uses keys to preserve each item’s DOM identity.
+`$each` tracks objects by reference. Keep each user object and update its name grain directly.
 
 ```ts title="users.ts"
 import { grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
 
 const users = grain([
-    { id: 'ada', name: 'Ada' },
-    { id: 'lin', name: 'Lin' },
+    { id: 'ada', name: grain('Ada') },
+    { id: 'lin', name: grain('Lin') },
 ]);
 
 export const Users = () => html`
     <ul>
-        ${$each(users)
-            .$withKey((user) => user.id)
-            .$as((user) => html`<li>${user.name}</li>`)}
+        ${$each(users).$as((user) => html`<li>${user.name}</li>`)}
     </ul>
 `;
 ```
 
-### If Nørd does not have what is needed, build it
+Use `users()[0].name.set('Ada Lovelace')` to update the first name in place. Update the [list](/structs/lists) when users join, leave, or change position.
+
+### If Nørd doesn’t have what you need, build it yourself
 
 `createDirective` and `createStruct` expose the same extension points used by the built-in primitives.
 
@@ -216,16 +218,16 @@ export const Users = () => html`
 import { createDirective, html } from '@grainular/nord';
 
 const color = (value: string) =>
-    createDirective((node) => {
+    createDirective<HTMLElement>((node) => {
         node.style.backgroundColor = value;
     });
 
 export const App = () => html`<p ${color('rebeccapurple')}>Custom directive.</p>`;
 ```
 
-[Structs](/structs) cover dynamic regions, including lists and asynchronous values. Custom directives and structs each have their own guide.
+Learn how to build [custom directives](/directives/custom) and [custom structs](/structs/custom).
 
-### Rendering HTML
+### Turns out HTML is a string
 
 The same component model can produce static HTML on the server:
 
@@ -240,4 +242,4 @@ const html = renderToString(App);
 
 ## Next steps
 
-[Getting started](/getting-started) covers installation and project setup. The following guides expand each concept without requiring a particular application architecture or tooling choice.
+[Create your first project](/getting-started) or explore the [API reference](/api-reference).

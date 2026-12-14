@@ -3,8 +3,7 @@ import { createDirective } from './create-directive';
 
 /**
  * A directive that runs a callback when the target element is mounted into the DOM.
- * If the callback returns a function, it is registered as a cleanup callback and
- * called when the element is removed.
+ * The callback returns a function that runs when the observer detects removal.
  *
  * ```ts
  * const logMount = mounted((node) => {
@@ -19,15 +18,20 @@ import { createDirective } from './create-directive';
 /**
  * Creates a directive that runs a callback when the target element is mounted.
  *
- * @param {(element: Element) => void | (() => void)} run - A function called
- * with the target element on mount. May return a cleanup function that runs
- * when the element is removed from the DOM.
+ * @param {(element: Element) => () => void} run - A function called
+ * with the connected element. Return a cleanup function, or `() => {}`
+ * if the callback has nothing to release.
  *
  * @returns {Fragment} A directive fragment attachable to elements in a template.
  *
  * @example
  * ```ts
- * html`<div ${mounted((node) => console.log('mounted', node))}>Hello</div>`;
+ * const observe = mounted((node) => {
+ *     const observer = new ResizeObserver(() => console.log(node.clientWidth));
+ *     observer.observe(node);
+ *     return () => observer.disconnect();
+ * });
+ * html`<div ${observe}>Hello</div>`;
  * ```
  */
 export const mounted = <T extends Element>(run: (element: T) => () => void): Fragment => {

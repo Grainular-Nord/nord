@@ -1,43 +1,47 @@
 # @grainular/router
 
-Client-side routing for [Nord](https://docs.nordjs.dev), built on the browser's [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API).
+Client-side routing for [Nørd](https://docs.nordjs.dev), built on the browser's [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API).
 
 ## Installation
 
 ```bash
-npm install @grainular/router
+npm install @grainular/router @grainular/nord @grainular/grains
 # or
-bun add @grainular/router
+bun add @grainular/router @grainular/nord @grainular/grains
 ```
 
 ## Usage
 
 ```ts
-import { createRouter, $outlet, navigate } from '@grainular/router';
-import { html } from '@grainular/nord';
-import { Home } from './pages/home';
-import { About } from './pages/about';
+import { html, mount } from '@grainular/nord';
+import { $outlet, createRouter } from '@grainular/router';
 
 const router = createRouter('/', [
-    { path: '/', component: () => Home() },
-    { path: '/about', component: () => About() },
+    { path: '/', component: () => html`<h1>Home</h1>` },
+    { path: '/about', component: () => html`<h1>About</h1>` },
 ]);
 
-const App = () => html`<div>${$outlet({ for: router })}</div>`;
+const App = () => html`
+    <nav><a href="/">Home</a> <a href="/about">About</a></nav>
+    <main>${$outlet({ for: router })}</main>
+`;
 
-navigate('/about');
+mount(App, { to: document.querySelector('#app')! });
 ```
 
-`createRouter(base, routes)` matches the current URL against a list of routes and exposes `params`, `query`, and `state` as grains. `$outlet` renders the matched route's component and reacts to navigation changes; `navigate` triggers a route change programmatically. Routes can declare `use` (navigation hooks — `pre`/`post`/`load`) and `transition` (view transitions via `fade`, `slide`, `scale`, `crossFade`) for more advanced flows, and the `active` directive toggles a class on links matching the current path.
+The links change the current route, and `$outlet` renders the matching component. To navigate from code, import `navigate` and call `navigate('/about')`.
+
+## Routing options
+
+- Read route parameters, query values, and the current match through the router’s `params`, `query`, and `state` grains.
+- Add navigation hooks (`pre`, `post`, `load`) to a route’s `use` array.
+- Set `transition` to use a view transition such as `fade`, `slide`, `scale`, or `crossFade`.
+- Use the `active` directive to toggle a class on links that match the current path.
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

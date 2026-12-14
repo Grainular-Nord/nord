@@ -1,0 +1,47 @@
+{
+    "name": "@grainular/mcp",
+    "version": "2.5.0",
+    "description": "MCP server exposing the Nørd documentation and installed API signatures to AI agents and editors.",
+    "type": "module",
+    "packageManager": "npm@11.6.0",
+    "bin": {
+        "nord-mcp": "./bin/index.mjs"
+    },
+    "files": [
+        "bin",
+        "docs",
+        "README.md",
+        "LICENSE.md"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/server": "^2.5.0",
+        "zod": "^4.2.0"
+    },
+    "devDependencies": {
+        "@grainular/nord": "*",
+        "@modelcontextprotocol/client": "^2.5.0",
+        "@repository/config": "*",
+        "@types/bun": "latest",
+        "@types/node": "^26.6.6",
+        "tsdown": "^0.23.3",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.5"
+    },
+    "scripts": {
+        "dev": "tsdown --watch",
+        "build": "node scripts/bundle-docs.ts && tsc && tsdown",
+        "prepublishOnly": "node scripts/bundle-docs.ts && tsdown",
+        "test": "vitest run"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Grainular-Nord/nord.git"
+    }
+}

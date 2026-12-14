@@ -1,33 +1,37 @@
 # @grainular/forms
 
-Form state, validation, and binding for [Nord](https://docs.nordjs.dev).
+Form state, validation, and binding for [Nørd](https://docs.nordjs.dev).
 
 ## Installation
 
 ```bash
-npm install @grainular/forms
+npm install @grainular/forms @grainular/nord @grainular/grains
 # or
-bun add @grainular/forms
+bun add @grainular/forms @grainular/nord @grainular/grains
 ```
 
 ## How it works
 
-`form(model, schema)` takes a plain data object and derives a matching tree of reactive controls — one per field, nested objects and arrays included. Each control tracks its own `value`, `errors`, `touched`, `dirty`, and `disabled` state as grains, while the form itself exposes aggregated `value`, `errors`, `isValid`, and `isTouched` grains derived from the whole tree.
+`form(model, schema)` creates reactive controls for each field, including nested objects and arrays. Each field tracks its value, errors, and interaction state. The form combines them into `value`, `errors`, `isValid`, and `isTouched` grains.
 
 ```ts
-import { form, required, email } from '@grainular/forms';
+import { form, required } from '@grainular/forms';
+import { html } from '@grainular/nord';
 
-const { validate, value, controls } = form({ email: '', password: '' }, (schema) => {
+const { controls, validate } = form({ email: '', password: '' }, (schema) => {
     required(schema.email, { message: 'Required' });
-    email(schema.email, { message: 'Enter a valid email' });
     required(schema.password, { message: 'Required' });
 });
 
-// validate() touches all controls and runs the schema's validators
-if (validate()) submit(value());
+const LoginFields = () => html`
+    <input type="email" ${controls.email.bind()} />
+    <input type="password" ${controls.password.bind()} />
+`;
 ```
 
-Controls bind to inputs via the `bind` directive inside a Nord template, and validators (`required`, `email`, `min`, `maxLength`, `pattern`, …) write into a control's `errors` grain when its value is invalid.
+Call `validate()` before submitting. It marks all controls as touched, runs the validators, and returns `true` if the form has no errors. Other validators include `email`, `min`, and `pattern`. Read a field’s errors with `controls.email.errors()`.
+
+## Multiple selections
 
 For a single `<select multiple>` backed by a string array, use the `multiselect` directive:
 
@@ -36,27 +40,24 @@ import { form, multiselect } from '@grainular/forms';
 import { html } from '@grainular/nord';
 
 const preferences = form({ topics: ['news'] });
+const topics = multiselect(preferences.controls.topics);
 
 const Topics = () => html`
-    <select multiple ${multiselect(preferences.controls.topics)}>
+    <select multiple ${topics}>
         <option value="news">News</option>
         <option value="events">Events</option>
     </select>
 `;
 ```
 
-The directive exposes its single control as `topics.control`, with its own `touched`, `dirty`, `disabled`, and `errors` state. Its value is synchronized with the list: selection changes replace the list using its `set` method, and programmatic list changes update the select. Selections are strings, matching the browser's option values.
+Selecting options updates the list of strings in `preferences.value().topics`. Calling `preferences.controls.topics.set(['events'])` updates the selection in the browser.
 
-The wrapper's control state is separate from the list items' state. Use `topics.control.reset()` to reset the control and list value.
+`topics.control` tracks `touched`, `dirty`, `disabled`, and `errors` separately from the list items. Call `topics.control.reset()` to restore the initial selection and clear interaction state and errors.
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

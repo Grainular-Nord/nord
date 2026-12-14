@@ -1,6 +1,6 @@
 ---
 title: Lists
-description: Render reactive collections efficiently with $each.
+description: Render and update collections with $each.
 layout: docs
 lastUpdated: true
 links:
@@ -14,71 +14,114 @@ links:
 
 # Lists
 
-The `$each` struct maps iterable values to independently managed DOM fragments.
+Use `$each` to render one fragment per item in an array. When the array changes, Nørd adds, removes, or moves the corresponding DOM nodes.
 
-## Rendering an iterable
+## Rendering a list
 
-Use `$each` with a list and a render callback. Prefer `.$withKey` whenever items have a stable identifier.
+Pass a getter or subscribable that returns an array to `$each`. The `.$as` callback describes how to render one item.
 
-```ts
+```ts title="tasks.ts"
 import { grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
 
-const tasks = grain([
-    { id: 'write', title: 'Write the guide' },
-    { id: 'publish', title: 'Publish it' },
-]);
+const draft = { title: grain('Write the guide') };
+const publish = { title: grain('Publish it') };
+const tasks = grain([draft, publish]);
 
 const TaskList = () => html`
     <ul>
-        ${$each(tasks)
-            .$withKey((task) => task.id)
-            .$as((task) => html`<li>${task.title}</li>`)}
+        ${$each(tasks).$as((task) => html`<li>${task.title}</li>`)}
     </ul>
 `;
 ```
 
-## Reactive collections
+A plain getter supplies the initial array. A subscribable such as `tasks` also tells Nørd when the collection changes.
 
-When the source is subscribable, `$each` reconciles it whenever it changes. Set a new array when updating a grain so subscribers receive the change.
+## Updating individual items
+
+Each task owns a `title` grain. The interpolation `${task.title}` binds that grain to the text inside its `<li>`. To rename a task, update its title directly.
 
 ```ts
-tasks.update((current) => [...current, { id: 'review', title: 'Review the guide' }]);
+draft.title.set('Revise the guide');
 ```
 
-Existing keyed items keep their DOM and lifecycle while Nørd inserts, removes, or moves only what changed.
+Only the text changes. The `tasks` grain keeps the same array, so `$each` has no rows to reconcile.
+
+## Updating a collection
+
+To add, remove, or reorder tasks, give `tasks` a new array. Keep the existing task objects so Nørd can reuse their rows.
+
+```ts
+const review = { title: grain('Review the guide') };
+
+tasks.update((current) => [...current, review]);
+tasks.set([draft, review, publish]);
+tasks.update((current) => current.filter((task) => task !== draft));
+```
+
+The first update creates a row for `review`. The second moves it before `publish`, preserving its DOM nodes, bindings, and event listeners. The last removes the `draft` row and triggers cleanup for its disconnected nodes.
 
 ## Item identity
 
-Keys describe an item's identity, not its position. They must be unique among the current items and remain the same when an item moves.
+Nørd uses a key to match each item to its row. By default, the item itself is the key. Objects are compared by reference and primitives by value. Each key must be unique within the list.
 
-`.$as` without `.$withKey` uses the item value itself as the key. That is fine for unique, stable object references, but a key function is safer for primitives, duplicate values, and objects recreated during updates.
+Two tasks can have the same title because they are distinct objects. Including the same task object twice would give both rows the same key.
 
-The second render argument is a subscribable index. Use it directly when an item's displayed position should update after reordering.
+### Explicit keys
 
-```ts
-$each(tasks)
-    .$withKey((task) => task.id)
-    .$as((task, index) => html`<li>${index}. ${task.title}</li>`);
+Use `.$withKey` to choose a stable identifier. For example, a language picker can use a language code to preserve its rows when a new array contains fresh objects.
+
+```ts title="languages.ts"
+import { grain } from '@grainular/grains';
+import { $each, html } from '@grainular/nord';
+
+const languages = grain([{ code: 'en' }, { code: 'de' }]);
+
+const Languages = () => html`
+    <ul>
+        ${$each(languages)
+            .$withKey((language) => language.code)
+            .$as((language) => html`<li>${language.code}</li>`)}
+    </ul>
+`;
 ```
 
-## Adding and removing items
+With the list mounted, calling `languages.set([{ code: 'de' }, { code: 'en' }])` reorders the two existing rows.
 
-Adding an item renders one new fragment. Removing an item disconnects its nodes and runs cleanup registered by its directives and child components. Reordering keyed items moves the existing nodes instead of recreating them.
+A matching key keeps the original bindings and event handlers. Nørd does not call the render callback again with the replacement object.
+
+For example, suppose you key tasks by ID and replace a task with another object that has the same ID. The row stays subscribed to the original `title` grain. Update that grain to change the displayed title.
+
+## Reactive indices
+
+The second argument to `.$as` is a subscribable that tracks the item’s zero-based index. In the task list, bind it alongside the title to show each task’s current position.
+
+```ts
+const IndexedTasks = () => html`
+    <ul>
+        ${$each(tasks).$as((task, index) => html`<li>${index}. ${task.title}</li>`)}
+    </ul>
+`;
+```
+
+When items are inserted, removed, or reordered, Nørd updates the affected indices automatically.
+
+As with any subscribable, interpolating `index` establishes a reactive binding, while calling `index()` reads its current value.
 
 ## Empty collections
 
-`$each` renders nothing for an empty array by default. Chain `.$empty` after
-`.$as` when the list owns its empty-state markup. The fallback is removed when
-items are added and restored when they are all removed.
+By default, `$each` renders nothing when the collection is empty.
+
+Chain `.$empty` after `.$as` to provide an alternative fragment.
 
 ```ts
-const Tasks = () => html`
+const TasksWithFallback = () => html`
     <ul>
         ${$each(tasks)
-            .$withKey((task) => task.id)
             .$as((task) => html`<li>${task.title}</li>`)
             .$empty(() => html`<li>No tasks yet.</li>`)}
     </ul>
 `;
 ```
+
+The fallback has its own lifecycle. It is removed when the first item enters the collection and recreated when the collection becomes empty again.

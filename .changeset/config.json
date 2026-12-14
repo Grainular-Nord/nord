@@ -11,6 +11,7 @@
       "@grainular/custom-elements",
       "@grainular/forms",
       "@grainular/grains",
+      "@grainular/mcp",
       "@grainular/nord",
       "@grainular/resource",
       "@grainular/router",

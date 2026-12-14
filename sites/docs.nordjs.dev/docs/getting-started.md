@@ -14,26 +14,22 @@ links:
 
 # Getting started
 
-:::Tip
-Want to know more about Nørd? Start with the [overview](/).
-:::
+Try Nørd in the [playground](https://playground.nordjs.dev) or open a [Vite and TypeScript project on StackBlitz](https://stackblitz.com/edit/grainular-nord-vite-ts?file=src%2Fapp.ts).
 
-:::Tip
-You can try out Nørd directly in the browser on [Stackblitz](https://stackblitz.com/edit/grainular-nord-vite-ts?file=src%2Fapp.ts)
-:::
+To work locally, create a project with the CLI or [use a CDN](#using-nrd-from-a-cdn) for a single HTML page.
 
 ## Installation
 
-The official scaffolder is the quickest way to start a project. Run one of the following commands and follow the prompts:
+Run the CLI with your preferred package manager.
 
 :::CodeGroup{label="Create a Nørd project"}
 
 ```bash title="npm"
-npm create @grainular/nord
+npm create @grainular/nord@latest
 ```
 
 ```bash title="pnpm"
-pnpm create @grainular/nord
+pnpm create @grainular/nord@latest
 ```
 
 ```bash title="Bun"
@@ -42,11 +38,11 @@ bun create @grainular/nord
 
 :::
 
-The scaffolder selects a project directory and template interactively. The Vite TypeScript template is a sensible default for most applications. The browser template is useful when no package installation or build process is needed.
+Choose a directory and a template. **Nørd Web** uses native browser modules. **Nørd Vite** includes a development server and bundler, with a choice of JavaScript or TypeScript. The CLI can install dependencies and start the Vite server for you.
 
-Vite is only used for development and bundling. Nørd does not need a Vite plugin.
+## Existing projects
 
-For an existing project, install Nørd and Grains directly:
+Install the renderer and the optional Grains package used throughout these examples.
 
 :::CodeGroup{label="Install manually"}
 
@@ -64,11 +60,11 @@ bun add @grainular/nord @grainular/grains
 
 :::
 
-`@grainular/nord` contains the renderer and its core APIs. `@grainular/grains` provides the reactive values used throughout this guide. Grains is optional: Nørd can work with any compatible subscribable value.
+Already have a state library? Install just `@grainular/nord` and connect your state through the [subscribable interface](/reactivity#subscribable-values).
 
 ## Using Nørd from a CDN
 
-Nørd also works without a package manager or build step. Its ESM bundle can be imported from a CDN in an ordinary HTML file:
+Save this page as `index.html` and serve it with a local HTTP server. The browser loads both libraries as ES modules.
 
 ```html title="index.html"
 <!doctype html>
@@ -82,8 +78,8 @@ Nørd also works without a package manager or build step. Its ESM bundle can be 
         <main id="app"></main>
 
         <script type="module">
-            import { html, mount, on } from 'https://unpkg.com/@grainular/nord/dist/esm/index.js';
-            import { grain } from 'https://unpkg.com/@grainular/grains/dist/esm/index.js';
+            import { html, mount, on } from 'https://unpkg.com/@grainular/nord@2.5.0/dist/esm/index.mjs';
+            import { grain } from 'https://unpkg.com/@grainular/grains@2.5.0/dist/esm/index.mjs';
 
             const count = grain(0);
             const App = () => html`
@@ -96,46 +92,51 @@ Nørd also works without a package manager or build step. Its ESM bundle can be 
 </html>
 ```
 
-These are native browser modules, so they do not add anything to the global scope. Serve the file with any static HTTP server and open it in a modern browser. Code running directly in the browser must remain regular JavaScript; TypeScript-only syntax is not supported there.
+Click the button to increment the count. The browser runs this JavaScript directly, with no build step.
 
 ## Project setup
 
-The Vite TypeScript template starts with a small project structure:
+The Vite TypeScript starter includes these files by default.
 
 ```text
 my-app/
 ├── index.html
 ├── package.json
-├── vite.config.ts
+├── public/
+│   └── nord-logo.svg
+├── tsconfig.json
 └── src/
     ├── app.ts
-    ├── app.css
+    ├── logo.ts
     ├── main.ts
     └── style.css
 ```
 
-`index.html` contains the application root, `main.ts` mounts the application, and `app.ts` contains the first component. This is a starting point rather than a required convention; components, state, directives, and styles can follow the structure of the application.
+`index.html` provides the application root. `src/main.ts` mounts the `App` component from `src/app.ts`. Try editing its template and saving the file.
 
-Start the development server with the command for the selected package manager:
+If you skipped automatic setup, open the project directory, install dependencies, and start the development server.
 
 :::CodeGroup{label="Run the project"}
 
 ```bash title="npm"
+npm install
 npm run dev
 ```
 
 ```bash title="pnpm"
+pnpm install
 pnpm dev
 ```
 
 ```bash title="Bun"
+bun install
 bun run dev
 ```
 
 :::
 
-Use the matching `build` command to create production assets and `preview` to inspect them locally. These commands belong to Vite; Nørd itself does not add another build layer.
+Run the starter’s `build` script to create production assets and `preview` to inspect them locally.
 
 ## Next steps
 
-With the project set up, continue with [Templates and components](/templates-and-components). [Reactivity and grains](/reactivity) introduces reactive state, [Directives](/directives) cover element behavior, and [Structs](/structs) handle dynamic regions.
+Continue with [Templates and components](/templates-and-components) to build your first component, then [Reactivity and grains](/reactivity) to add state.

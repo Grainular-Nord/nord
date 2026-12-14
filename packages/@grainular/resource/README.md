@@ -1,13 +1,13 @@
 # @grainular/resource
 
-A reactive, abortable async resource for [Nord](https://docs.nordjs.dev) and [Grains](https://docs.nordjs.dev/grains).
+Manage async data, loading state, and cancellation with [Nørd](https://docs.nordjs.dev) and [Grains](https://docs.nordjs.dev/reactivity).
 
 ## Installation
 
 ```bash
-npm install @grainular/resource
+npm install @grainular/resource @grainular/grains
 # or
-bun add @grainular/resource
+bun add @grainular/resource @grainular/grains
 ```
 
 ## Usage
@@ -19,31 +19,35 @@ import { grain } from '@grainular/grains';
 const userId = grain(1);
 
 const user = resource(
-    ({ abortSignal }) => fetch(`/api/users/${userId()}`, { signal: abortSignal }).then((res) => res.json()),
+    async ({ abortSignal }) => {
+        const response = await fetch(`/api/users/${userId()}`, { signal: abortSignal });
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+        return response.json();
+    },
     [userId], // re-fetches whenever userId changes
 );
 
-user.pending.subscribe((pending) => console.log('loading:', pending));
-user.data.subscribe((data) => console.log('user:', data));
+user.state.subscribe((state) => {
+    if (state === 'idle') console.log(user.data());
+    if (state === 'error') console.error(user.error());
+});
 ```
 
-`resource(fetcher, deps?)` runs `fetcher` once immediately and again whenever any grain in `deps` changes, aborting an in-flight request before starting the next one. It exposes:
+`resource(fetcher, deps?)` starts immediately. When a dependency changes, it aborts the previous request and starts a new one. Pass `abortSignal` to `fetch` so it can cancel the request.
 
-- `state` / `idle` / `pending` / `error` — the current lifecycle as grains (`data` is only valid while `idle`)
-- `data` — the last resolved value
-- `refresh()` — manually re-run the fetcher
+Read `state()` for the current status (`pending`, `idle`, or `error`). The `pending` and `idle` grains expose boolean flags. Read `data()` when idle and `error()` when a request fails.
+
+## Resource methods
+
+- `refresh()` — rerun the fetcher
 - `abort()` — cancel the current request without changing `data`
 - `mutate(next)` — set `data` directly without fetching
 - `destroy()` — unsubscribe from dependencies and abort any in-flight request
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

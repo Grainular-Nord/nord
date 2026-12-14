@@ -1,6 +1,6 @@
 # @grainular/grains
 
-Reactive primitives for [Nord](https://docs.nordjs.dev). Grains are synchronous, subscribable values — the core building block of reactive state in Nord applications.
+Grains are synchronous, subscribable values. Use them on their own or bind them directly to [Nørd](https://docs.nordjs.dev) templates.
 
 ## Installation
 
@@ -15,30 +15,30 @@ bun add @grainular/grains
 ```ts
 import { grain } from '@grainular/grains';
 
-// Create a grain with an initial value
 const count = grain(0);
+const unsubscribe = count.subscribe((value) => console.log(value));
 
-// Subscribe to changes — called whenever the value updates
-count.subscribe((value) => console.log(value));
+count.set(1); // Logs 1
+count.update((n) => n + 1); // Logs 2
+unsubscribe();
 
-// Set a new value, notifying all subscribers
-count.set(1); // Logs: 1
+console.log(count()); // 2
 ```
 
 ## Primitives
 
-`grain` · `readonly` · `derived` · `combined` · `flattened`
+- `grain` creates a writable value.
+- `readonly` exposes a grain without its write methods.
+- `derived` maps a grain to a new value.
+- `combined` reads multiple grains as a tuple.
+- `flattened` follows a grain that holds another grain.
 
-> Full documentation at [docs.nordjs.dev/grains](https://docs.nordjs.dev/grains).
+Read more about [reactivity and grains](https://docs.nordjs.dev/reactivity).
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](./contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. Tests were also largely generated via LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

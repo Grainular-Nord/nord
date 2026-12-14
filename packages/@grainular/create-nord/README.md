@@ -5,25 +5,21 @@ Scaffold a new [Nørd](https://docs.nordjs.dev) application with an interactive 
 ## Usage
 
 ```bash
-npm create nord@latest
+npm create @grainular/nord@latest
 # or
 bunx @grainular/create-nord
 ```
 
-You'll be prompted for a project directory and name, then walked through:
+Choose a project directory and name, then select a template. The Vite templates also offer optional packages and tooling.
 
-- A template: **Nørd Web** (browser, module-based), **Nørd Vite**, or **Nørd Vite + TypeScript**
-- Companion packages (router, forms, silo, portal, resource, custom elements)
-- Additional tooling (Prettier, Oxfmt, Oxlint, Tailwind CSS, Lefthook)
+- **Templates** — Nørd Web (browser modules), Nørd Vite, or Nørd Vite with TypeScript
+- **Packages** — Styled, Router, Forms, Silo, Resource, and Custom Elements
+- **Tooling** — Prettier, Oxfmt, Oxlint, Tailwind CSS, and Lefthook
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

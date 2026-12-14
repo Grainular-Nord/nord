@@ -14,7 +14,7 @@ links:
 
 # Async rendering
 
-Nørd structs can connect promises and suspended work to a local DOM region.
+Use `$await` for a promise, `$suspend` for a component that loads asynchronously, and `$try` for a synchronous render that might throw.
 
 ## `$await`
 
@@ -23,14 +23,17 @@ Pass `$await` a promise and define the fragment for its fulfilled value. The pro
 ```ts
 import { $await, html } from '@grainular/nord';
 
-const user = fetch('/api/user').then((response) => response.json() as Promise<{ name: string }>);
+const user = fetch('/api/user').then((response) => {
+    if (!response.ok) throw new Error('Could not load the profile');
+    return response.json() as Promise<{ name: string }>;
+});
 
-const Profile = () => html` ${$await(user).$then((value) => html`<h1>${value.name}</h1>`)} `;
+const Profile = () => html`${$await(user).$then((value) => html`<h1>${value.name}</h1>`)}`;
 ```
 
 ## Pending content
 
-Use `.$pending` to render while the promise is unresolved. During server rendering, Aurora and Nørd render this pending branch because the server does not wait for browser work.
+Use `.$pending` to render while the promise is unresolved. Include this branch when rendering on the server because `renderToString` reads it synchronously.
 
 ```ts
 $await(user)
@@ -44,7 +47,7 @@ $await(user)
 
 ## Error content
 
-Add `.$catch` to display a local failure state. The callback receives the rejection value as `unknown`.
+Add `.$catch` to display a local failure state. The callback receives the rejection reason.
 
 ```ts
 $await(user)
@@ -57,7 +60,13 @@ $await(user)
 
 `$suspend` is a compact form for components that may return a fragment or a promise of one. It is especially useful for lazy imports.
 
-```ts
+```ts title="settings.ts"
+import { html } from '@grainular/nord';
+
+export const SettingsPanel = () => html`<h2>Settings</h2>`;
+```
+
+```ts title="app.ts"
 import { $suspend, html } from '@grainular/nord';
 
 const Settings = () =>
@@ -69,10 +78,14 @@ const Settings = () =>
 
 ## `$try`
 
-`$try` is a synchronous error boundary for rendering code that might throw. It catches errors raised while its initial fragment is created; it does not catch event-handler errors or later promise rejections.
+`$try` is a synchronous error boundary for rendering code that might throw. It catches errors during initial rendering and hydration. Errors in event handlers and later promise rejections fall outside the boundary.
+
+For example, `toISOString()` throws for an invalid date. Calling `Timestamp(NaN)` renders the fallback.
 
 ```ts
 import { $try, html } from '@grainular/nord';
 
-const SafePreview = () => html` ${$try(() => renderPreview()).$catch(() => html`<p>Preview unavailable.</p>`)} `;
+const Timestamp = (seconds: number) => html`
+    ${$try(() => html`<time>${new Date(seconds * 1000).toISOString()}</time>`).$catch(() => html`<p>Invalid date.</p>`)}
+`;
 ```

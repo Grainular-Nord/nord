@@ -56,7 +56,7 @@ During server rendering, `$tag` renders its children and the snapshots provided 
 
 ## `$unsafeHtml`
 
-`$unsafeHtml` inserts a raw HTML string. It does not sanitize its input, so only use it for markup your application fully controls.
+Use `$unsafeHtml` to insert a string of trusted HTML into a template.
 
 ```ts
 import { $unsafeHtml, html } from '@grainular/nord';
@@ -72,4 +72,4 @@ const Article = () => html`${$unsafeHtml('<p>Trusted <strong>HTML</strong>.</p>'
 
 ## Choosing the right primitive
 
-Use template interpolation for normal content, `$if` and `$each` for control flow, and `$await` for promises. `$render` fits a reactive fragment, `$tag` fits programmatic element creation, and `$unsafeHtml` is the deliberate escape hatch for trusted raw markup.
+For most templates, start with ordinary HTML and interpolate values directly. Use `$render` when an entire fragment changes, `$tag` when the element name varies, and `$unsafeHtml` only for trusted markup.
