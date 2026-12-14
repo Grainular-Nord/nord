@@ -1,6 +1,6 @@
 {
     "name": "@grainular/preprocessor",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Experimental component tag syntax for Nørd, in `.nord` files.",
     "license": "MIT",
     "repository": {
