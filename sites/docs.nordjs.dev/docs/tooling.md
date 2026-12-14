@@ -14,7 +14,7 @@ links:
 
 # Tooling
 
-Nørd does not require a compiler plugin, a custom browser runtime, or proprietary developer tools. Its templates are ordinary tagged template literals and components are ordinary TypeScript functions, so established editor, debugger, and browser tooling remains useful.
+Nørd components are JavaScript or TypeScript functions, and templates are tagged template literals. Use your existing editor, formatter, and browser debugger.
 
 ## Editors
 
@@ -28,7 +28,7 @@ Install [Nørd for VS Code](https://marketplace.visualstudio.com/items?itemName=
 
 ## Formatting
 
-Both [Prettier](https://prettier.io/) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) format Nørd templates. Oxfmt now formats the embedded HTML in tagged templates as well as the surrounding TypeScript, so it is a supported formatter for Nørd projects.
+Choose [Prettier](https://prettier.io/) or [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) in the Vite starter to format your source files and embedded HTML templates.
 
 ## Debugging
 

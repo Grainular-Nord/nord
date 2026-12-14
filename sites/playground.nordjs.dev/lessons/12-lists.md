@@ -16,9 +16,12 @@ links:
 
 # Lists with `$each`
 
-`$each` maps an iterable to independently managed DOM fragments. On its own, `.$as` uses each item's own object reference as its identity — which is the preferred default, since it needs nothing extra and Nørd can tell items apart by the same reference equality your own code already relies on.
+Use `$each(tasks).$as(...)` to render a list of tasks. Each task object is its own key, even when it also has an ID.
 
 ```ts
+import { grain } from '@grainular/grains';
+import { $each, html } from '@grainular/nord';
+
 const tasks = grain([{ id: 'write', title: 'Write the guide' }]);
 
 const TaskList = () => html`
@@ -28,9 +31,9 @@ const TaskList = () => html`
 `;
 ```
 
-Reach for `.$withKey(...)` instead when object identity can't do the job — a list of primitives (which have no identity beyond their value), or a source that rebuilds every item on each update (a `.map()` that returns a new object for every entry, even ones that didn't logically change). A key function gives Nørd something stable to match against when the objects themselves aren't stable.
+To add a task, use `tasks.update((current) => [...current, newTask])`. The new array keeps the existing task objects, so Nørd can reuse their rows.
 
-Set a new array when updating a grain so subscribers receive the change: `tasks.update((current) => [...current, newTask])` — note this only creates a new array and a new item; every _existing_ task keeps its original reference, so identity alone is enough for this list.
+If titles are editable, give each task a title grain and call `task.title.set('Revise the guide')` to update its text directly.
 
 :::Tip{title="Your task"}
 Two things are unfinished in `main.ts`: the `$each` call renders an empty fragment for every item, and `addTask` doesn't add anything. Complete `.$as` so each task shows as an `<li>`, and make `addTask` append a new task to the list.

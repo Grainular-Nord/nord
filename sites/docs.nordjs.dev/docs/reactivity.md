@@ -18,16 +18,18 @@ Nørd updates individual DOM bindings when their subscribed values change. Compo
 
 ## Subscribable values
 
-Nørd does not require a particular state library. A reactive value only needs to be a callable getter with a `subscribe` method that returns an unsubscribe function.
+A subscribable is a function that returns the current value and exposes a `subscribe` method for listening to changes.
 
 ```ts title="subscribable.ts"
 type Subscribable<T> = {
     (): T;
-    subscribe(listener: (value: T) => void): () => void;
+    subscribe: (listener: (value: T) => void) => (() => void) | void;
 };
 ```
 
-Interpolating a subscribable creates a binding at that exact location. When it changes, Nørd updates the corresponding text node or attribute and disposes of the subscription with the owning DOM node.
+Interpolating a subscribable binds it to a text node or attribute. When the value changes, Nørd updates that binding.
+
+Return an unsubscribe function so Nørd can release the listener when the node is removed. The type also accepts `void`, in which case the source must manage the listener’s lifetime.
 
 :::Tip{title="Reactivity is explicit"}
 Nørd does not collect dependencies while a component runs. Pass a subscribable to the DOM location that should update, or use a struct when a value controls a region of DOM.
@@ -50,23 +52,30 @@ Grains are synchronous closures. They hold no global context, can be declared in
 By default, a grain notifies subscribers when its next value is not `Object.is` equal to the current one. Pass a comparison function when a value needs a different update boundary. Return `true` when both values should be treated as equal.
 
 ```ts title="user.ts"
+import { grain } from '@grainular/grains';
+
+const initialUser = { id: 1, name: 'Ada' };
 const user = grain(initialUser, (current, next) => current.id === next.id);
 ```
 
-Use a custom comparison deliberately: it decides whether Nørd receives an update at all.
+This comparison ignores changes to `name` when the ID stays the same. Use it only when the ID alone determines equality.
 
 ## Updating writable grains
 
 Writable grains provide `set` for a replacement value and `update` when the next value depends on the current one.
 
 ```ts title="count.ts"
+import { grain } from '@grainular/grains';
+
+const count = grain(0);
+
 count.set(3);
 count.update((value) => value + 1);
 
 count(); // 4
 ```
 
-Updates notify subscribers synchronously when the value changes according to `Object.is`. There is no implicit batching or scheduled component render.
+Both updates notify subscribers synchronously when the value changes.
 
 ## Readonly state
 
@@ -74,6 +83,8 @@ Updates notify subscribers synchronously when the value changes according to `Ob
 
 ```ts title="session.ts"
 import { grain, readonly } from '@grainular/grains';
+
+type Session = { userId: string };
 
 const session = grain<Session | null>(null);
 
@@ -141,17 +152,18 @@ Neither choice needs a provider or special scope. Pass a grain through props whe
 
 ## Using another reactive source
 
-If another reactive source already has a synchronous getter and subscription API, wrap it with `syncReactive`. The resulting readonly subscribable works anywhere a grain does.
+If another reactive source already has a synchronous getter and subscription API, wrap it with `syncReactive`. The result is a readonly subscribable. In this example, the store exposes the current user’s display name as a string and returns an unsubscribe function from `subscribe`.
 
-```ts title="store.ts"
-import { syncReactive } from '@grainular/nord';
+```ts title="profile.ts"
+import { html, syncReactive } from '@grainular/nord';
+import { store } from './store';
 
 const currentUser = syncReactive({
-    get: () => store.user,
+    get: () => store.displayName,
     subscribe: (notify) => store.subscribe(notify),
 });
 
 const Profile = () => html`<p>${currentUser}</p>`;
 ```
 
-The wrapper subscribes to the external source only while Nørd has active consumers, then releases it automatically. Keep external adaptation at the application boundary; components can remain unaware of the state library behind a subscribable.
+The first subscriber connects to the store. When the last subscriber leaves, `syncReactive` calls the unsubscribe function returned by `store.subscribe`.

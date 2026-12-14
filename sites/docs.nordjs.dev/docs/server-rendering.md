@@ -14,7 +14,7 @@ links:
 
 # Server rendering
 
-Nørd can turn the same component fragments used in the browser into HTML on the server. It does not prescribe a server, router, or deployment model; rendering HTML is a small function call you can use in a static build, an HTTP handler, or a larger application.
+Use the same components in a static build, an HTTP handler, or a browser application. On the server, Nørd turns their fragments into HTML strings.
 
 ## `renderToString`
 
@@ -23,7 +23,7 @@ Nørd can turn the same component fragments used in the browser into HTML on the
 ```ts title="page.ts"
 import { html, renderToString } from '@grainular/nord';
 
-const Page = () => html`<main><h1>Hello from Nørd</h1></main>`;
+export const Page = () => html`<main><h1>Hello from Nørd</h1></main>`;
 
 const page = renderToString(Page);
 // <main><h1>Hello from Nørd</h1></main>
@@ -32,6 +32,9 @@ const page = renderToString(Page);
 Nørd does not add a document shell. Put the result into the HTML document your server or build process already creates.
 
 ```ts title="document.ts"
+import { renderToString } from '@grainular/nord';
+import { Page } from './page';
+
 const document = `<!doctype html>
 <html lang="en">
     <head><title>Example</title></head>
@@ -40,7 +43,7 @@ const document = `<!doctype html>
 ```
 
 :::Caution
-`renderToString` escapes interpolated values during serialization, but cannot guarantee that malicious JavaScript is stripped. If you include user generated values in serialization, make sure to sanitize them accordingly.
+Keep untrusted text in ordinary text interpolations. HTML escaping alone cannot validate URLs or make arbitrary scripts safe. Only pass trusted markup to `$unsafeHtml` and custom snapshot callbacks.
 :::
 
 ## Static generation
@@ -60,7 +63,7 @@ import { Counter } from './counter';
 mount(Counter, { to: document.querySelector('#counter') });
 ```
 
-This is deliberately destructive hydration. Nørd does not walk server-rendered DOM to recover component state; it mounts a live application quickly and swaps its target region once it is ready.
+Mounting replaces the server-rendered nodes inside the target. Any edits a visitor made to those nodes before mounting, such as text entered in a form, are lost.
 
 ## Island architecture
 
@@ -87,12 +90,10 @@ Islands do not need a shared application root. They can communicate through ordi
 
 ## State and serialization
 
-Component state lives in JavaScript closures. It is not serialised into the HTML snapshot and cannot be reconstructed by reading it back from the DOM. A client mount therefore starts with its own state.
+Each client mount creates fresh component state. The HTML snapshot contains the rendered output and leaves JavaScript closures on the server.
 
-For static pages and self-contained islands, this is usually the simplest model. When the browser needs data from the server, provide it explicitly: embed a small JSON payload, fetch an endpoint, or use the page URL and browser storage as appropriate for the application.
+When the client needs server data, pass it explicitly through a suitable channel such as an API endpoint or the page URL.
 
-## When not to hydrate
+## When to mount
 
-Do not mount an application merely because a page was rendered on the server. Static content, navigation links, articles, and ordinary forms already work as HTML. Mount only the controls that need reactive state or browser APIs.
-
-Nørd is particularly effective when server rendering provides the page and small islands add interaction. It is not designed for incremental DOM hydration or for recovering a large application tree from a server snapshot.
+Leave static articles, navigation links, and ordinary HTML forms in place. Mount only the regions that need reactive state or browser APIs.

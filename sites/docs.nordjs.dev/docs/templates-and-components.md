@@ -120,7 +120,9 @@ export const Counter = () => {
     const count = grain(0);
 
     return html`
-        <button aria-label="${count}" ${on('click', () => count.update((value) => value + 1))}>Count: ${count}</button>
+        <button aria-label="Count: ${count}" ${on('click', () => count.update((value) => value + 1))}>
+            Count: ${count}
+        </button>
     `;
 };
 ```
@@ -130,12 +132,13 @@ export const Counter = () => {
 Attribute interpolation works exactly like text interpolation: pass a subscribable directly and Nørd keeps the attribute synchronized. This is often clearer than reaching for a directive.
 
 ```ts title="toggle.ts"
+import { grain } from '@grainular/grains';
+import { html, on } from '@grainular/nord';
+
 const enabled = grain(false);
 
 const Toggle = () => html`
-    <button disabled="${enabled}" aria-pressed="${enabled}" ${on('click', () => enabled.update((value) => !value))}>
-        Toggle
-    </button>
+    <button aria-pressed="${enabled}" ${on('click', () => enabled.update((value) => !value))}>Toggle</button>
 `;
 ```
 
@@ -149,9 +152,11 @@ Grains are the default reactive values in these docs, but Nørd accepts any comp
 
 ## Inline template logic
 
-As templates are evaluated only once, logic executed within template interpolation can be used to render static segments. For example, a static array can be iterated directly inside the template, without the need for `$each`.
+Use ordinary JavaScript for content that stays fixed for the lifetime of a fragment. For example, map a static array to list items.
 
 ```ts
+import { html } from '@grainular/nord';
+
 const List = () => {
     const items = [1, 2, 3];
 
@@ -161,14 +166,10 @@ const List = () => {
 };
 ```
 
-The same is possible for conditional interpolation, or any other JavaScript logic directly in the template.
+For a list that changes, use [`$each`](/structs/lists). For a condition that changes, use [`$if`](/structs/conditional-rendering).
 
-## Familiar patterns that do not apply
+## Common template mistakes
 
-Nørd resembles the platform more than component frameworks with compiler transforms or render loops. Do not carry these patterns across unchanged:
-
-- **Do not interpolate a getter:** `${() => count()}` is not a reactive binding. Interpolate the subscribable itself: `${count}`.
-- **Do not use `onClick`, `@click`, or similar template attributes for events.** They are not event bindings. Use a directive: `${on('click', handler)}`.
-- **Do not interpolate a component function without calling it.** Render `${Counter()}`, not `${Counter}`.
-- **Do not expect a component to run again when state changes.** Components create fragments once; interpolate a subscribable or use a control-flow struct for the part that must update.
-- **Do not use a virtual-DOM mental model.** Nørd updates a bound node directly, and structs own their explicit DOM regions.
+- **Binding a value.** Use `${count}` to subscribe. `${count()}` reads the value once, and `${() => count()}` passes a plain function.
+- **Handling events.** Use `${on('click', handler)}`. Nørd does not treat `onClick` or `@click` as event directives.
+- **Rendering a component.** Call the function with `${Counter()}` to insert its fragment.

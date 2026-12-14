@@ -14,7 +14,7 @@ links:
 
 # Control flow
 
-Nørd structs control regions of the DOM: a conditional branch, a list of items, or the result of an asynchronous operation. They are fragments, so they can appear anywhere a template interpolation can appear.
+Structs control regions of the DOM. Place them between tags to render a conditional branch, a list, or the result of an asynchronous operation.
 
 ## How structs work
 
@@ -24,13 +24,14 @@ This keeps control flow local. A condition does not rerun its parent component; 
 
 ## Built-in structs
 
-Use `$if` and `$switch` for conditional content. `$each` renders collections with keyed reconciliation. `$await`, `$suspend`, and `$try` handle asynchronous or fallible work.
-
-`$render`, `$tag`, and `$unsafeHtml` are lower-level tools for the cases where the normal template syntax is not the right fit.
+- [Conditional rendering](/structs/conditional-rendering) uses `$if` and `$switch` to select a branch.
+- [Lists](/structs/lists) use `$each(items).$as(render)` to track objects by reference. Update grains on each object to edit a row in place.
+- [Async rendering](/structs/async-rendering) covers promises with `$await`, lazy components with `$suspend`, and synchronous errors with `$try`.
+- [Other built-ins](/structs/built-ins) cover reactive fragments, dynamic tags, and trusted HTML.
 
 ## Reactive dependencies
 
-Most control-flow structs accept either a subscribable value or a getter. A subscribable keeps its region updated; a getter is evaluated when the struct mounts and then left alone.
+`$if`, `$switch`, and `$each` accept a subscribable or a getter. A subscribable keeps the region up to date. A plain getter supplies only the initial value.
 
 ```ts
 import { grain } from '@grainular/grains';

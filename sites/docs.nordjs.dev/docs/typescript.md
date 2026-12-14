@@ -14,7 +14,7 @@ links:
 
 # TypeScript
 
-Nørd uses ordinary TypeScript types without requiring a framework-specific compiler. Most templates and components infer their types naturally; name a Nørd type only when it makes a public API clearer.
+TypeScript can infer the return type of most components and templates. Use explicit types to document shared APIs or to access element-specific DOM methods.
 
 ## Component types
 
@@ -25,10 +25,10 @@ import { html, type PureComponent } from '@grainular/nord';
 
 type GreetingProps = { name: string };
 
-export const Greeting: PureComponent<GreetingProps> = ({ name }) => html` <h1>Hej, ${name}!</h1> `;
+export const Greeting: PureComponent<GreetingProps> = ({ name }) => html`<h1>Hej, ${name}!</h1>`;
 ```
 
-`PureComponent` is a convention, not a special runtime type. It accepts no argument for a component without props and one typed props object otherwise.
+`PureComponent` describes a function signature. It takes no arguments for a component without props and one typed object otherwise.
 
 ## Props and children
 
@@ -61,7 +61,7 @@ const withFrame = (content: ComponentFragment): ComponentFragment => html`
 `;
 ```
 
-A fragment is not a virtual DOM node or component instance. It is the value Nørd renders and hydrates, and it can be passed through ordinary TypeScript APIs.
+Pass a fragment to another function just like any other value. Nørd can render it as a string on the server or create live DOM nodes in the browser.
 
 ## Directive types
 

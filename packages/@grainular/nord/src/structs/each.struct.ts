@@ -8,14 +8,13 @@ import { createStruct } from './create-struct';
 
 /**
  * `$each` is a struct for rendering a list of items into the DOM. It accepts
- * either a plain getter function or a `Subscribable` array and re-renders
- * efficiently when the list changes using keyed reconciliation.
+ * a getter or subscribable that returns an array. A subscribable triggers
+ * keyed reconciliation whenever it emits a new array.
  *
  * ```ts
  * const items = grain([{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }]);
  *
  * html`${$each(items)
- *     .$withKey(item => item.id)
  *     .$as(item => html`<p>${item.name}</p>`)
  * }`;
  * ```
@@ -39,25 +38,23 @@ type EachFragment = Fragment & {
 
 type EachStruct<T> = {
     /**
-     * Renders each item using the provided template function, keyed by value
-     * identity. Safe for lists of unique, stable object references. Avoid for
-     * primitives or lists that may contain duplicate values — use `$withKey`
-     * instead.
+     * Renders each item using the item itself as its key. Prefer stable object
+     * references and update editable fields through grains on each object.
+     * Each reference or primitive value must be unique within the list.
      */
     $as: (render: RenderFn<T>) => EachFragment;
 
     /**
      * Provides a key function for stable item identity across reconciliation.
-     * Recommended whenever items are primitives, may appear more than once,
-     * or have unstable object references across updates.
+     * Keys must be unique within the list and stable across updates.
+     * A reused key retains the original row and its bindings.
      *
      * @param {KeyFn<T>} keyFn - A function that returns a unique key for each item.
      */
     $withKey: (keyFn: KeyFn<T>) => {
         /**
          * Renders each item using the provided template function, keyed by
-         * the value returned from `$withKey`. This is the safest way to render
-         * any list and should be preferred in most cases.
+         * the value returned by the key function.
          */
         $as: (render: RenderFn<T>) => EachFragment;
     };
@@ -77,24 +74,15 @@ type EachStruct<T> = {
  *
  * @example
  * ```ts
- * // With key — recommended for most cases
- * const users = grain([{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }]);
+ * const ada = { name: grain('Ada') };
+ * const users = grain([ada, { name: grain('Lin') }]);
  *
- * html`${$each(users)
- *     .$withKey(user => user.id)
+ * html`<ul>${$each(users)
  *     .$as((user) => html`<li>${user.name}</li>`)
  *     .$empty(() => html`<li>No users yet.</li>`)
- * }`;
- * ```
+ * }</ul>`;
  *
- * @example
- * ```ts
- * // Without key — only safe for lists of unique, stable object references
- * const items = grain([{ name: 'Alice' }, { name: 'Bob' }]);
- *
- * html`${$each(items)
- *     .$as((item) => html`<li>${item.name}</li>`)
- * }`;
+ * ada.name.set('Ada Lovelace');
  * ```
  */
 export const $each = <T>(source: (() => readonly T[]) | Subscribable<readonly T[]>): EachStruct<T> => {

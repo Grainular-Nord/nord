@@ -1,13 +1,13 @@
 # @grainular/silo
 
-A store solution for [Grains](https://docs.nordjs.dev/grains) — reactive state with actions, subscriptions, and derived selectors.
+Manage shared state with [Grains](https://docs.nordjs.dev/reactivity), actions, subscriptions, and derived selectors.
 
 ## Installation
 
 ```bash
-npm install @grainular/silo
+npm install @grainular/silo @grainular/grains
 # or
-bun add @grainular/silo
+bun add @grainular/silo @grainular/grains
 ```
 
 ## Usage
@@ -25,27 +25,21 @@ const counterStore = silo<CounterStore>((set) => ({
     increment: () => set({ count: counterStore().count + 1 }),
 }));
 
-// Reading state directly
-console.log(counterStore().count);
-
-// Subscribing to changes
-counterStore.subscribe((state) => console.log(state.count));
-
-// Using a derived selector — only emits when the selected value changes
 const count = counterStore.select((state) => state.count);
-count.subscribe((value) => console.log(value));
+const unsubscribe = count.subscribe((value) => console.log(value));
+
+counterStore().increment(); // Logs 1
+unsubscribe();
 ```
 
-A silo is a callable store: calling it returns the current state synchronously. State is only ever mutated from inside the store, via the `set` function passed into `silo`'s initializer — everything else reads it. There's no type inference; you always define the store's shape explicitly to keep it honest to its contract.
+Call `counterStore()` to read the current state. Define the state and actions in `CounterStore`, then use `set` inside actions to update the store.
+
+`counterStore.subscribe` receives every store update. A selector such as `count` only notifies subscribers when its selected value changes.
 
 ## Contributing
 
-Contributions to Nørd are always welcome! Whether it's bug reports, feature requests, or code contributions, please read our [contribution guidelines](../../../contributing.md) for more information on getting involved.
-
-## Disclaimer on the usage of AI & LLMs
-
-Documentation in this package was evaluated and generated with the assistance of LLMs. All AI-generated content has been reviewed for accuracy.
+Bug reports, documentation fixes, and pull requests are welcome. See the [contributing guide](../../../contributing.md) for setup and testing instructions.
 
 ## License
 
-Nørd & its packages are open-source software licensed under the MIT License.
+[MIT](../../../license.md)

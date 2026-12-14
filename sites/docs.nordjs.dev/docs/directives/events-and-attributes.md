@@ -37,6 +37,8 @@ The handler is an ordinary function. It can read grains, update state, call brow
 Nørd removes an `on` listener when its host element disconnects. You do not need an effect wrapper or separate teardown for normal element listeners.
 
 ```ts title="form.ts"
+import { html, on } from '@grainular/nord';
+
 const Form = () => html`
     <form ${on('submit', (event) => event.preventDefault())}>
         <button>Save</button>
@@ -95,4 +97,4 @@ const value = createDirective<HTMLInputElement>((input) => {
 const Input = () => html`<input ${value} />`;
 ```
 
-This distinction keeps templates honest: attributes describe markup, while directives can use the full DOM API when behavior requires it.
+For example, set an input’s current `value` through its DOM property when you need to replace text the user has edited.

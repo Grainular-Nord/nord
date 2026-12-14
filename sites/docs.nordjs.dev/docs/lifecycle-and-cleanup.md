@@ -24,10 +24,10 @@ Nørd ties registered cleanup to the lifetime of rendered DOM nodes. There is no
 import { mount } from '@grainular/nord';
 import { App } from './app';
 
-mount(App, { to: document.querySelector('#app') });
+const dispose = mount(App, { to: document.querySelector('#app') });
 ```
 
-The target is the application boundary. Nørd observes it for DOM lifetime changes and uses it as the root for registered cleanup.
+The mount target is the root of Nørd’s lifecycle observer. After removing the rendered nodes, call `dispose()` to process pending cleanup and stop observing. Calling it alone leaves the DOM in place.
 
 ## Component evaluation
 
@@ -53,8 +53,7 @@ Put setup that should run once per rendered fragment in the component function. 
 ```ts title="autofocus.ts"
 import { html, mounted } from '@grainular/nord';
 
-const autofocus = mounted((node) => {
-    const input = node as HTMLInputElement;
+const autofocus = mounted<HTMLInputElement>((input) => {
     input.focus();
 
     return () => input.blur();
@@ -86,19 +85,24 @@ The same pattern applies to subscriptions, timers, browser observers, and manual
 
 ## External DOM removal
 
-Cleanup is based on DOM connection, not on which code removed a node. If another library, browser API, or direct `element.remove()` call disconnects a Nørd-managed node, its registered cleanup still runs.
+The observer checks which tracked nodes are still connected after a child-list change. Removing a node inside the target with `element.remove()` triggers the same check as removing it through Nørd.
 
-This makes embedding Nørd in an existing page less fragile: Nørd does not require every removal to pass through a framework-owned renderer.
+Removing the mount target itself changes its parent. Call the disposer after removing the target so cleanup runs even when the observer sees no further changes inside it.
 
 ## Nested applications
 
 Any element can host a Nørd application, including an element rendered by another Nørd application. Each mount renders into its own target and updates its own DOM bindings.
 
 ```ts title="editor.ts"
-const EditorHost = () => html`<div id="editor"></div>`;
+import { html, mount, mounted } from '@grainular/nord';
 
-mount(App, { to: document.querySelector('#app') });
-mount(Editor, { to: document.querySelector('#editor') });
+const Editor = () => html`<textarea aria-label="Editor"></textarea>`;
+
+const EditorHost = () => html` <div ${mounted((host) => mount(Editor, { to: host }))}></div> `;
+
+mount(EditorHost, { to: document.querySelector('#app') });
 ```
+
+The `mounted` callback returns the inner application’s disposer. When the outer application removes the host, its lifecycle observer calls that disposer to clean up the editor.
 
 Nested applications do not need a provider, root context, or special integration layer. Use a shared grain or another ordinary JavaScript value when they should communicate.
