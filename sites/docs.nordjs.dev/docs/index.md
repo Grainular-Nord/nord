@@ -52,15 +52,15 @@ Compare initial creation and updates separately in [JS Benchmarks](https://jsben
 
 ## Ecosystem
 
-This guide covers Nørd and Grains. Install companion packages separately as needed.
+Explore the [Nørd ecosystem](/ecosystem) and install the packages your project needs.
 
-- `@grainular/forms` provides reactive controls, validation, bindings, and error rendering.
-- `@grainular/router` provides client-side routing, navigation, outlets, hooks, and transitions.
-- `@grainular/resource` provides abortable reactive asynchronous resources.
-- `@grainular/silo` provides small selector-based stores.
-- `@grainular/styled` provides scoped component styles.
-- `@grainular/custom-elements` exposes Nørd components as platform custom elements.
-- `@grainular/aurora` builds static documentation and content sites with optional independent islands.
+- [`@grainular/forms`](/ecosystem/forms) provides reactive controls, validation, bindings, and error rendering.
+- [`@grainular/router`](/ecosystem/router) provides client-side routing, navigation, outlets, hooks, and transitions.
+- [`@grainular/resource`](/ecosystem/resource) provides abortable reactive asynchronous resources.
+- [`@grainular/silo`](/ecosystem/silo) provides small selector-based stores.
+- [`@grainular/styled`](/ecosystem/styled) provides scoped component styles.
+- [`@grainular/custom-elements`](/ecosystem/custom-elements) exposes Nørd components as platform custom elements.
+- [`@grainular/aurora`](/ecosystem/aurora) builds static documentation and content sites with optional independent islands.
 
 For internationalization, use the browser’s `Intl` APIs or a library of your choice.
 

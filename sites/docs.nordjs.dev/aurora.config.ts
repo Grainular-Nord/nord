@@ -3,17 +3,92 @@ import analytics from './analytics.txt?raw';
 import './custom.css';
 import { EcosystemPopover } from './src/components/ecosystem-popover';
 
+const packages = [
+    {
+        name: 'Router',
+        href: '/ecosystem/router',
+        description: 'Match URLs and render pages with the browser’s Navigation API.',
+        pages: [
+            { slug: 'routes', label: 'Route parameters and queries' },
+            { slug: 'navigation', label: 'Links and navigation' },
+            { slug: 'hooks', label: 'Hooks and redirects' },
+            { slug: 'loading', label: 'Lazy routes and data' },
+            { slug: 'transitions', label: 'View transitions' },
+        ],
+    },
+    {
+        name: 'Forms',
+        href: '/ecosystem/forms',
+        description: 'Bind inputs, validate fields, and display errors on submission.',
+        pages: [
+            { slug: 'controls', label: 'Controls and bindings' },
+            { slug: 'validation', label: 'Validation and errors' },
+            { slug: 'validators', label: 'Custom validators' },
+            { slug: 'collections', label: 'Lists and multiple selections' },
+            { slug: 'submission', label: 'Submitting and resetting' },
+        ],
+    },
+    {
+        name: 'Resource',
+        href: '/ecosystem/resource',
+        description: 'Fetch data again when its dependencies change and cancel stale requests.',
+        pages: [
+            { slug: 'dependencies', label: 'Dependencies and cancellation' },
+            { slug: 'lifecycle', label: 'Updates and cleanup' },
+        ],
+    },
+    {
+        name: 'Silo',
+        href: '/ecosystem/silo',
+        description: 'Share state through actions and subscribe to selected values.',
+        pages: [
+            { slug: 'selectors', label: 'Selectors and subscriptions' },
+            { slug: 'actions', label: 'Actions and nested state' },
+        ],
+    },
+    {
+        name: 'Styled',
+        href: '/ecosystem/styled',
+        description: 'Scope CSS to a component and reuse its stylesheet across instances.',
+        pages: [
+            { slug: 'scope', label: 'Selector scope' },
+            { slug: 'reuse', label: 'Sharing styles' },
+        ],
+    },
+    {
+        name: 'Custom Elements',
+        href: '/ecosystem/custom-elements',
+        description: 'Expose a Nørd component as an HTML element with attributes and events.',
+        pages: [
+            { slug: 'events', label: 'Attributes and events' },
+            { slug: 'lifecycle', label: 'Shadow DOM and lifecycle' },
+        ],
+    },
+    {
+        name: 'Aurora',
+        href: '/ecosystem/aurora',
+        description: 'Build a static site from Markdown and add interactive Nørd components.',
+        pages: [
+            { slug: 'navigation', label: 'Pages and navigation' },
+            { slug: 'islands', label: 'Interactive islands' },
+        ],
+    },
+];
+
 export default defineConfig({
     content: 'docs/**/*.md',
     navigation: [
         {
+            root: '/',
             label: 'Introduction',
             children: [
                 { path: '/', label: 'Overview' },
                 { path: '/getting-started', label: 'Getting started' },
+                { path: '/ecosystem', label: 'Ecosystem' },
             ],
         },
         {
+            root: '/',
             label: 'Core concepts',
             children: [
                 { path: '/templates-and-components', label: 'Templates and components' },
@@ -23,6 +98,7 @@ export default defineConfig({
             ],
         },
         {
+            root: '/',
             label: 'Directives',
             children: [
                 { path: '/directives', label: 'Overview' },
@@ -33,6 +109,7 @@ export default defineConfig({
             ],
         },
         {
+            root: '/',
             label: 'Control flow',
             children: [
                 { path: '/structs', label: 'Overview' },
@@ -44,6 +121,7 @@ export default defineConfig({
             ],
         },
         {
+            root: '/',
             label: 'Resources',
             children: [
                 { path: '/server-rendering', label: 'Server rendering' },
@@ -51,6 +129,31 @@ export default defineConfig({
                 { path: '/api-reference', label: 'API reference' },
             ],
         },
+        {
+            root: '/ecosystem',
+            label: 'Ecosystem',
+            children: [
+                { path: '/ecosystem', label: 'Overview' },
+                ...packages.map(({ name, href }) => ({ path: href, label: name })),
+            ],
+        },
+        {
+            root: '/ecosystem',
+            label: 'Nørd',
+            children: [
+                { path: '/', label: 'Guide' },
+                { path: '/api-reference', label: 'API reference' },
+            ],
+        },
+        ...packages.map(({ name, href, pages }) => ({
+            root: href,
+            label: name,
+            children: [
+                { path: href, label: 'Getting started' },
+                ...pages.map(({ slug, label }) => ({ path: href + '/' + slug, label })),
+                { path: '/ecosystem', label: 'All packages' },
+            ],
+        })),
     ],
     search: true,
     page: {
@@ -59,51 +162,13 @@ export default defineConfig({
         head: '<link rel="icon" type="image/svg+xml" href="/nord-logo.svg" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" /><link rel="manifest" href="/site.webmanifest" /><meta name="generator" content="Aurora" />',
     },
     site: {
-        url: 'https://nordjs.dev',
+        url: 'https://docs.nordjs.dev',
         title: 'Nørd',
         description: 'Build apps, not bundles.',
         image: '/og-image.png',
         logo: '/nord-logo.svg',
         navigation: [
-            EcosystemPopover({
-                items: [
-                    {
-                        name: 'Aurora',
-                        description: 'Static documentation and content sites with independent interactive islands.',
-                        href: 'https://aurora.nordjs.dev',
-                    },
-                    {
-                        name: 'Router',
-                        description: 'Client-side routes, navigation, outlets, hooks, and transitions.',
-                        href: 'https://github.com/Grainular-Nord/nord/tree/main/packages/%40grainular/router',
-                    },
-                    {
-                        name: 'Forms',
-                        description: 'Reactive controls, validation, bindings, and error rendering.',
-                        href: 'https://github.com/Grainular-Nord/nord/tree/main/packages/%40grainular/forms',
-                    },
-                    {
-                        name: 'Resource',
-                        description: 'Abortable reactive resources for asynchronous data and dependencies.',
-                        href: 'https://github.com/Grainular-Nord/nord/tree/main/packages/%40grainular/resource',
-                    },
-                    {
-                        name: 'Silo',
-                        description: 'Small stores with readonly state and focused reactive selectors.',
-                        href: 'https://github.com/Grainular-Nord/nord/tree/main/packages/%40grainular/silo',
-                    },
-                    {
-                        name: 'Styled',
-                        description: 'Scoped component styles that stay close to their implementation.',
-                        href: 'https://github.com/Grainular-Nord/nord/tree/main/packages/%40grainular/styled',
-                    },
-                    {
-                        name: 'Custom Elements',
-                        description: 'Expose Nørd components as platform-native custom elements.',
-                        href: 'https://github.com/Grainular-Nord/nord/tree/main/packages/%40grainular/custom-elements',
-                    },
-                ],
-            }),
+            EcosystemPopover({ items: packages }),
             { text: 'Playground', link: 'https://playground.nordjs.dev' },
             { text: 'Guide', link: '/getting-started' },
             { text: 'API', link: '/api-reference' },
