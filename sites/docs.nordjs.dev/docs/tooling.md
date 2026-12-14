@@ -50,3 +50,9 @@ export const Counter = () => {
 ```
 
 When a problem involves state updates, start by placing a breakpoint where the value changes or where its callback runs. When it involves rendering, inspect the resulting DOM in the Elements panel. This is usually more direct than switching to framework-specific tools.
+
+## Experimental preprocessor
+
+[`@grainular/preprocessor`](https://github.com/Grainular-Nord/nord/tree/main/packages/@grainular/preprocessor) is an experiment with writing components as tags, such as `<Card title="Hi" />`, in `.nord` files. It is not needed to use Nørd, is not recommended for production, and can change or be removed in any release.
+
+It requires a release candidate of TypeScript 7.1 and some additional setup, which its README describes.

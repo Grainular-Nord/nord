@@ -1,0 +1,21 @@
+import { html } from '@grainular/nord';
+import { Badge, Card, Logo } from './components.nord';
+
+export const view = () =>
+    html`<p>nø ✨</p>
+        <Card count=${1}>a</Card>
+        <Card title="a" count="1">a</Card>
+        <Card title="a" colour="red">a</Card>
+        <Logo size="1" />
+        <Card />
+        <Badge label=${2} />
+        <Missing />`;
+
+export const wrong: number = 'after the template';
+
+// Outside of component tags `html` keeps its own types
+export const loose = html`<p>${() => 1}</p>`;
+
+// Takes a value, but a tag passes a props object
+const Double = (value: number) => html`${value * 2}`;
+export const doubled = html`<Double value=${1} />`;

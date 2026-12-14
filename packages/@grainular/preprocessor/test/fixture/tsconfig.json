@@ -1,0 +1,6 @@
+{
+    "extends": "@repository/config/base.json",
+    "compilerOptions": { "types": [], "noUnusedLocals": true },
+    "contentMappers": [{ "package": "@grainular/preprocessor", "extensions": [".nord"] }],
+    "include": ["*.nord"]
+}

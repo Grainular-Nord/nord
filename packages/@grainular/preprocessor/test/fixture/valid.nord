@@ -1,0 +1,11 @@
+import { html, renderToString } from '@grainular/nord';
+import { Badge, Card, Logo } from './components.nord';
+
+export const render = () =>
+    renderToString(
+        () =>
+            html`<main>
+                <Card title="Tom &amp; Jerry" count=${2}><Logo /><Badge format=${(label: string) => label} /></Card>
+                <Card title="Empty">${null}</Card>
+            </main>`,
+    );
