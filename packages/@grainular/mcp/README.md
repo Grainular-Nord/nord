@@ -31,7 +31,7 @@ Add the server to your MCP client's configuration:
 | `get_doc`     | Read a documentation page, or list all pages                         |
 | `get_api`     | Get signatures and doc comments of an installed `@grainular` package |
 
-The documentation is bundled with the package, so it reflects the release of `@grainular/mcp` you run. `get_api` always reads the installed package.
+The documentation covers Nørd and its ecosystem packages. It is bundled with the package, so it reflects the release of `@grainular/mcp` you run. `get_api` always reads the installed package.
 
 ## License
 

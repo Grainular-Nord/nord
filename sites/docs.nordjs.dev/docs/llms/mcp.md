@@ -11,7 +11,7 @@ links:
 
 # MCP server
 
-`@grainular/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server for Nørd. It lets AI agents search this documentation and read the API signatures of the packages installed in your project, instead of guessing from what they know about other frameworks.
+`@grainular/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server for Nørd. It lets AI agents search this documentation, including the [ecosystem guides](/ecosystem), and read the API signatures of the packages installed in your project, instead of guessing from what they know about other frameworks.
 
 The server runs on your machine over stdio. The documentation ships with the package, and none of your code is sent anywhere by the server. It requires Node.js 20 or newer.
 

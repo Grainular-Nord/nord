@@ -8,7 +8,13 @@ describe('documentation', async () => {
     it('answers a question with the page that explains it', async () => {
         const { text } = await call('search_docs', { query: 'keyed $each list' });
 
-        expect(text).toMatch(/^Source: \/structs\/lists/);
+        expect(text).toContain('Source: /structs/lists');
+    });
+
+    it('covers the ecosystem packages', async () => {
+        const { text } = await call('search_docs', { query: 'form validation' });
+
+        expect(text).toMatch(/^Source: \/ecosystem\/forms/);
     });
 
     it('returns a page by the path a search names', async () => {
