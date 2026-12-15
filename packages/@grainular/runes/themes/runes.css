@@ -4,6 +4,7 @@
         :scope {
             --runes-font: ui-sans-serif, system-ui, sans-serif;
             --runes-control-height: 2.625rem;
+            --runes-pill-padding: 0.25em 0.8em;
             --runes-radius: 0.625rem;
             --runes-background: light-dark(#f6f5fb, #14121d);
             --runes-surface: light-dark(white, #211e2c);
@@ -13,7 +14,7 @@
             --runes-text-muted: light-dark(#645e76, #bab3cf);
             --runes-accent: light-dark(#6041cd, #bba5ff);
         }
-        [data-rune][data-style='solid'] {
+        :is([data-rune='button'], [data-rune='icon-button'])[data-style='solid'] {
             box-shadow:
                 inset 0 1px #ffffff38,
                 0 2px 4px #25145826;

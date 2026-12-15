@@ -12,8 +12,45 @@
             color-scheme: dark;
         }
 
-        :is([data-rune='button'], [data-rune='icon-button']) {
+        :is([data-rune='button'], [data-rune='icon-button'], [data-rune='pill']) {
             --tone: var(--runes-accent);
+            &[data-variant='danger'] {
+                --tone: light-dark(#b7213b, #ff92a4);
+            }
+            &[data-variant='neutral'] {
+                --tone: var(--runes-text);
+            }
+        }
+        [data-rune='pill'] {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35em;
+            vertical-align: middle;
+            box-sizing: border-box;
+            max-inline-size: 100%;
+            overflow-wrap: anywhere;
+            padding: var(--runes-pill-padding);
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font: 600 0.8125rem/1.35 var(--runes-font);
+            color: var(--tone);
+            background: color-mix(in srgb, var(--tone) 10%, transparent);
+            &[data-size='sm'] {
+                font-size: 0.75rem;
+            }
+            &[data-size='lg'] {
+                font-size: 0.9375rem;
+            }
+            &[data-style='solid'] {
+                color: var(--runes-background);
+                background: var(--tone);
+            }
+            &[data-style='outline'] {
+                background: transparent;
+                border-color: color-mix(in srgb, var(--tone) 48%, transparent);
+            }
+        }
+        :is([data-rune='button'], [data-rune='icon-button']) {
             --height: var(--runes-control-height);
             display: inline-flex;
             box-sizing: border-box;
@@ -37,12 +74,6 @@
             &[data-size='lg'] {
                 --height: calc(var(--runes-control-height) + 0.5rem);
                 font-size: 1rem;
-            }
-            &[data-variant='danger'] {
-                --tone: light-dark(#b7213b, #ff92a4);
-            }
-            &[data-variant='neutral'] {
-                --tone: var(--runes-text);
             }
             &[data-style='outline'],
             &[data-style='ghost'] {

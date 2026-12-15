@@ -4,6 +4,7 @@
         :scope {
             --runes-font: Inter, ui-sans-serif, system-ui, sans-serif;
             --runes-control-height: 2.25rem;
+            --runes-pill-padding: 0.125em 0.65em;
             --runes-radius: 2px;
             --runes-background: light-dark(oklch(0.967 0.003 250), oklch(0.135 0.008 250));
             --runes-surface: light-dark(oklch(0.985 0.002 250), oklch(0.165 0.009 250));
