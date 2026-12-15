@@ -132,4 +132,29 @@ describe('[Nørd Runtime] Attribute bindings', () => {
             document.querySelector('#app > div')?.getAttribute('title'),
         );
     });
+
+    test.each([null, undefined])('should render a nullish attribute-position interpolation as nothing: %s', (empty) => {
+        const App = () => html`<details ${empty}><summary>A</summary></details>`;
+
+        expect(renderToString(App)).toBe('<details ><summary>A</summary></details>');
+
+        const container = document.createElement('div');
+        mount(App, { to: container });
+
+        expect(container.innerHTML).toBe('<details><summary>A</summary></details>');
+        expect((container.firstElementChild as HTMLDetailsElement).open).toBe(false);
+        expect(container.innerHTML).not.toContain('nø-');
+    });
+
+    test('should keep later fragments aligned after a nullish attribute-position interpolation', () => {
+        const title = grain('first');
+        const App = () => html`<details ${null}><summary>${title}</summary></details>`;
+
+        mount(App, { to: document.querySelector('#app') });
+
+        const summary = document.querySelector('#app summary');
+        expect(summary?.textContent).toBe('first');
+        title.set('second');
+        expect(summary?.textContent).toBe('second');
+    });
 });
