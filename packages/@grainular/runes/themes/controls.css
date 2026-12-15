@@ -1,4 +1,11 @@
 @layer runes {
+    [data-rune='button-group'] {
+        display: inline-flex;
+        &[data-orientation='vertical'] {
+            flex-direction: column;
+        }
+    }
+
     [data-rune='visually-hidden'] {
         position: absolute;
         inline-size: 1px;
@@ -289,6 +296,39 @@
         [data-rune='button'][data-shape='icon'] {
             width: var(--height);
             padding: 0;
+        }
+        [data-rune='button-group'] {
+            > [data-rune='button']:focus-visible {
+                z-index: 1;
+            }
+
+            &[data-orientation='horizontal'] {
+                > [data-rune='button']:not(:first-child) {
+                    border-start-start-radius: 0;
+                    border-end-start-radius: 0;
+                }
+                > [data-rune='button']:not(:last-child) {
+                    border-start-end-radius: 0;
+                    border-end-end-radius: 0;
+                }
+                > [data-rune='button'][data-style='outline'] + [data-rune='button'][data-style='outline'] {
+                    margin-inline-start: -1px;
+                }
+            }
+
+            &[data-orientation='vertical'] {
+                > [data-rune='button']:not(:first-child) {
+                    border-start-start-radius: 0;
+                    border-start-end-radius: 0;
+                }
+                > [data-rune='button']:not(:last-child) {
+                    border-end-start-radius: 0;
+                    border-end-end-radius: 0;
+                }
+                > [data-rune='button'][data-style='outline'] + [data-rune='button'][data-style='outline'] {
+                    margin-block-start: -1px;
+                }
+            }
         }
         [data-rune='popover'] {
             box-sizing: border-box;

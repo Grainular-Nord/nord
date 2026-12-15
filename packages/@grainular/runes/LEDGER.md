@@ -5,7 +5,7 @@
 ## Suggested first uses
 
 1. Use `Tabs` for Preview and Code. Preserve edited props, the selected syntax and focus when switching panels.
-2. Use `ButtonGroup` for Reset, Copy link and Fullscreen. Keep each action independently focusable.
+2. Use `ButtonGroup` for joined actions such as choosing an export format. Keep each action independently focusable.
 3. Use `Link` for documentation navigation. Preserve native anchor behavior and identify the current page.
 
 ## Deferred domains
@@ -41,18 +41,18 @@ A primitive represents one control or visual element. It can enhance native HTML
 
 A composable assembles elements into a reusable interface. Allow callers to supply the parts they need. The individual controls retain their own behavior.
 
-| Component   | Status   | Parts and responsibility                                                            |
-| ----------- | -------- | ----------------------------------------------------------------------------------- |
-| ButtonGroup | Next     | Arrange related buttons while keeping each in the normal tab order                  |
-| Details     | Proposed | Pair a native `summary` trigger with collapsible content inside `details`           |
-| Card        | Proposed | Compose a heading, body, optional media and footer actions                          |
-| Empty       | Proposed | Compose empty-state content and an optional next action                             |
-| Item        | Proposed | Compose a row with optional media, description, and actions                         |
-| Callout     | Proposed | Present a titled note, warning or error with optional actions                       |
-| Avatar      | Proposed | Pair an image with initials or an icon fallback                                     |
-| Breadcrumbs | Proposed | Render ordered navigation links and identify the current page                       |
-| Pagination  | Proposed | Compose page links and previous and next controls from caller-supplied destinations |
-| Table       | Proposed | Compose a caption, headers, rows and cells using native table semantics             |
+| Component                                                    | Status      | Parts and responsibility                                                            |
+| ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
+| [ButtonGroup](src/composables/button-groups/button-group.md) | Implemented | Join related buttons while keeping each in the normal tab order                     |
+| Details                                                      | Proposed    | Pair a native `summary` trigger with collapsible content inside `details`           |
+| Card                                                         | Proposed    | Compose a heading, body, optional media and footer actions                          |
+| Empty                                                        | Proposed    | Compose empty-state content and an optional next action                             |
+| Item                                                         | Proposed    | Compose a row with optional media, description, and actions                         |
+| Callout                                                      | Proposed    | Present a titled note, warning or error with optional actions                       |
+| Avatar                                                       | Proposed    | Pair an image with initials or an icon fallback                                     |
+| Breadcrumbs                                                  | Proposed    | Render ordered navigation links and identify the current page                       |
+| Pagination                                                   | Proposed    | Compose page links and previous and next controls from caller-supplied destinations |
+| Table                                                        | Proposed    | Compose a caption, headers, rows and cells using native table semantics             |
 
 ## Interactables
 

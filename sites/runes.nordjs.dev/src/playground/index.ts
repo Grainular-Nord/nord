@@ -25,7 +25,7 @@ export default function Playground({ name, playground }: { name: string; playgro
     const tags = grain(prefersTags());
     const status = grain('');
     const output = derived(combined([props, tags, theme]), ([values, useTags, selected]) =>
-        source(name, preview.example(values).props, useTags, selected),
+        source(name, preview.example(values).props, useTags, selected, playground.children),
     );
 
     const form = () =>

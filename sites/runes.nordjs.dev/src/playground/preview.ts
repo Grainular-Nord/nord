@@ -1,9 +1,10 @@
-import type { ComponentFragment } from '@grainular/nord';
+import { html, type ComponentFragment } from '@grainular/nord';
 import * as Runes from '@grainular/runes';
-import type { Fields, Values } from './examples';
+import type { ChildExample, Fields, Values } from './examples';
 
 export type PlaygroundConfig = {
     fields: Fields;
+    children?: ChildExample[];
     props?: Values;
     groups?: Record<string, string[]>;
     gallery?: Values;
@@ -31,10 +32,17 @@ function validField(field: Fields[string], fields: Fields) {
     );
 }
 
-export function previewFor(name: string, { fields, gallery, props, groups, icon }: PlaygroundConfig) {
+function resolveComponent(name: string) {
     const component = Runes[name as keyof typeof Runes] as (props: Record<string, unknown>) => ComponentFragment;
     if (!Object.hasOwn(Runes, name) || !/^[A-Z]/.test(name) || typeof component !== 'function')
         throw new Error('Missing Runes component export: ' + name);
+
+    return component;
+}
+
+export function previewFor(name: string, { fields, gallery, props, groups, icon, children }: PlaygroundConfig) {
+    const component = resolveComponent(name);
+    const childExamples = children?.map(({ component, props }) => ({ render: resolveComponent(component), props }));
 
     if (!fields || typeof fields !== 'object' || Array.isArray(fields))
         throw new Error(name + ' requires playground.fields');
@@ -62,7 +70,15 @@ export function previewFor(name: string, { fields, gallery, props, groups, icon 
             args[group] = Object.fromEntries(keys.map((key) => [key, args[key]]));
             for (const key of keys) delete args[key];
         }
-        return { props: args, render: () => component(args) };
+        return {
+            props: args,
+            render: () =>
+                component(
+                    childExamples?.length
+                        ? { ...args, children: html`${childExamples.map(({ render, props }) => render(props))}` }
+                        : args,
+                ),
+        };
     }
     return { fields, gallery, example };
 }

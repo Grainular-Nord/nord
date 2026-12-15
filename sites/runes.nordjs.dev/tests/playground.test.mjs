@@ -83,6 +83,7 @@ for (const { name, slug } of componentPages()) {
         for (const query of [
             new URLSearchParams(),
             new URLSearchParams({ indeterminate: 'true' }),
+            new URLSearchParams({ orientation: 'vertical' }),
             new URLSearchParams({
                 children: text,
                 trigger: text,
@@ -95,8 +96,8 @@ for (const { name, slug } of componentPages()) {
         ]) {
             const example = preview.example(readValues(preview.fields, query));
             const expected = renderToString(example.render).trim();
-            const ts = source(name, example.props, false, 'headless');
-            const tags = source(name, example.props, true, 'headless');
+            const ts = source(name, example.props, false, 'headless', config.children);
+            const tags = source(name, example.props, true, 'headless', config.children);
             const compiled = transform(tags, { filename: 'example.nord' }).code;
             assert.equal(await renderExample(ts), expected);
             assert.equal(await renderExample(compiled), expected);

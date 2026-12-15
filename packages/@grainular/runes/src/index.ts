@@ -42,3 +42,7 @@ export type { AspectRatioOptions, AspectRatioProps, Ratio } from './primitives/a
 
 export { VisuallyHidden } from './core/accessibility/visually-hidden.component';
 export { visuallyHidden } from './core/accessibility/visually-hidden.directive';
+
+export { ButtonGroup } from './composables/button-groups/button-group.component';
+export { buttonGroup } from './composables/button-groups/button-group.directive';
+export type { ButtonGroupOptions, ButtonGroupProps } from './composables/button-groups/button-group.types';
