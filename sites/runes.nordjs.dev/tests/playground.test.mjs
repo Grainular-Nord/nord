@@ -29,10 +29,9 @@ test('Markdown alone defines a page and duplicate routes fail discovery', (t) =>
         mkdirSync(domain, { recursive: true });
         writeFileSync(join(domain, 'test-label.md'), '## Usage');
     }
-    add('core');
     add('primitives');
     assert.deepEqual(componentPages(root), [{ name: 'TestLabel', category: 'Primitives', slug: 'test-label' }]);
-    add('composables');
+    add('core');
     assert.throws(() => componentPages(root), /Duplicate Runes component slug: test-label/);
 });
 

@@ -39,3 +39,6 @@ export type { ScrollAreaOptions, ScrollAreaProps } from './primitives/scroll-are
 export { AspectRatio } from './primitives/aspect-ratios/aspect-ratio.component';
 export { aspectRatio } from './primitives/aspect-ratios/aspect-ratio.directive';
 export type { AspectRatioOptions, AspectRatioProps, Ratio } from './primitives/aspect-ratios/aspect-ratio.types';
+
+export { VisuallyHidden } from './core/accessibility/visually-hidden.component';
+export { visuallyHidden } from './core/accessibility/visually-hidden.directive';

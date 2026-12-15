@@ -31,6 +31,12 @@ A primitive represents one control or visual element. It can enhance native HTML
 | [ScrollArea](src/primitives/scroll-areas/scroll-area.md)    | Implemented | Native scrolling along a configurable axis                                                                 |
 | [AspectRatio](src/primitives/aspect-ratios/aspect-ratio.md) | Implemented | Preferred proportions for a container or media frame                                                       |
 
+## Helpers
+
+| Component                                                   | Status      | Role                                                                  |
+| ----------------------------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| [VisuallyHidden](src/core/accessibility/visually-hidden.md) | Implemented | Hide text visually while keeping it available to assistive technology |
+
 ## Composables
 
 A composable assembles elements into a reusable interface. Allow callers to supply the parts they need. The individual controls retain their own behavior.

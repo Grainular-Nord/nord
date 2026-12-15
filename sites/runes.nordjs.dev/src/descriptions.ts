@@ -12,8 +12,9 @@ const markdown = import.meta.glob<string>('../../../packages/@grainular/runes/sr
     import: 'default',
 });
 export function guideFor(category: string, slug: string) {
+    const directory = category === 'Helpers' ? 'core' : category.toLowerCase();
     const matches = Object.keys(descriptions).filter(
-        (path) => path.includes('/src/' + category.toLowerCase() + '/') && path.endsWith('/' + slug + '.md'),
+        (path) => path.includes('/src/' + directory + '/') && path.endsWith('/' + slug + '.md'),
     );
     const [path] = matches;
     if (!path || matches.length !== 1)

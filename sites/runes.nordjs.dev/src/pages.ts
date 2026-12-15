@@ -1,7 +1,7 @@
 import { globSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-const categories = ['primitives', 'composables', 'interactables'];
+const categories = ['primitives', 'core', 'composables', 'interactables'];
 const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
 export function componentPages(root = join(process.cwd(), '../../packages/@grainular/runes/src')) {
@@ -12,7 +12,11 @@ export function componentPages(root = join(process.cwd(), '../../packages/@grain
                 const slug = basename(file, '.md');
                 if (seen.has(slug)) throw new Error('Duplicate Runes component slug: ' + slug);
                 seen.add(slug);
-                return { slug, name: slug.split('-').map(capitalize).join(''), category: capitalize(category) };
+                return {
+                    slug,
+                    name: slug.split('-').map(capitalize).join(''),
+                    category: category === 'core' ? 'Helpers' : capitalize(category),
+                };
             })
             .sort((a, b) => a.name.localeCompare(b.name)),
     );
