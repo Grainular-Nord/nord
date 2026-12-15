@@ -71,6 +71,29 @@
                 border-color: color-mix(in srgb, var(--tone) 48%, transparent);
             }
         }
+        [data-rune='kbd'] {
+            display: inline-block;
+            box-sizing: border-box;
+            min-inline-size: 1.75em;
+            max-inline-size: 100%;
+            padding: 0.125em 0.45em;
+            border: 1px solid var(--runes-border);
+            border-block-end-width: 2px;
+            border-radius: min(var(--runes-radius), 0.35em);
+            background: var(--runes-surface);
+            color: var(--runes-text);
+            font:
+                500 0.8125rem/1.35 ui-monospace,
+                monospace;
+            text-align: center;
+            overflow-wrap: anywhere;
+            &[data-size='sm'] {
+                font-size: 0.75rem;
+            }
+            &[data-size='lg'] {
+                font-size: 0.9375rem;
+            }
+        }
         [data-rune='link'] {
             color: var(--tone);
             text-decoration: underline;

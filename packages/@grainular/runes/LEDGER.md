@@ -23,7 +23,7 @@ A primitive represents one control or visual element. It can enhance native HTML
 | [Link](src/primitives/links/link.md)            | Implemented | `a` with a real destination and `aria-current`, usable with any router, with `link()` for existing anchors |
 | [Badge](src/primitives/badges/badge.md)         | Implemented | `span` for a category, status or count; `shape: 'pill'` rounds it, with `badge()` for existing markup      |
 | Indicator                                       | Proposed    | Show presence or activity with a dot and a text alternative, such as “Online”                              |
-| Kbd                                             | Proposed    | Display a key or shortcut in a native `kbd` element, such as ⌘K for search                                 |
+| [Kbd](src/primitives/keyboard/kbd.md)           | Implemented | Display a key or shortcut in a native `kbd` element, such as ⌘K for search                                 |
 | [Spinner](src/primitives/spinners/spinner.md)   | Implemented | `span` with `role="status"` and a hidden text label for work in progress                                   |
 | [Progress](src/primitives/progress/progress.md) | Implemented | `progress` with determinate and indeterminate states                                                       |
 | Separator                                       | Proposed    | `hr` for a thematic break                                                                                  |

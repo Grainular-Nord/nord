@@ -252,3 +252,7 @@
         }
     }
 }
+/* Keep Aurora's prose styling out of the native keyboard preview. */
+.lab-canvas[data-runes-theme='headless'] kbd {
+    all: revert;
+}
