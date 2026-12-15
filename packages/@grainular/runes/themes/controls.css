@@ -71,6 +71,23 @@
                 border-color: color-mix(in srgb, var(--tone) 48%, transparent);
             }
         }
+        [data-rune='separator'] {
+            box-sizing: border-box;
+            margin: 0;
+            background: none;
+            border: 0;
+            border-block-start: 1px solid var(--runes-border);
+            inline-size: 100%;
+            block-size: 0;
+            &[aria-orientation='vertical'] {
+                align-self: stretch;
+                inline-size: 0;
+                block-size: auto;
+                min-block-size: 1em;
+                border-block-start: 0;
+                border-inline-start: 1px solid var(--runes-border);
+            }
+        }
         [data-rune='kbd'] {
             display: inline-block;
             box-sizing: border-box;

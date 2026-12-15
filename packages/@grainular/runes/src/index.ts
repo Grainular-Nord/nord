@@ -17,6 +17,10 @@ export { Progress } from './primitives/progress/progress.component';
 export { progress } from './primitives/progress/progress.directive';
 export type { ProgressOptions, ProgressProps } from './primitives/progress/progress.types';
 
+export { Separator } from './primitives/separators/separator.component';
+export { separator } from './primitives/separators/separator.directive';
+export type { SeparatorOptions, SeparatorProps } from './primitives/separators/separator.types';
+
 export { Badge, type BadgeProps } from './primitives/badges/badge.component';
 export { badge } from './primitives/badges/badge.directive';
 export type { BadgeOptions } from './primitives/badges/badge.types';

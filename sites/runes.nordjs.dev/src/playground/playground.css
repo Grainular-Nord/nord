@@ -252,7 +252,10 @@
         }
     }
 }
-/* Keep Aurora's prose styling out of the native keyboard preview. */
-.lab-canvas[data-runes-theme='headless'] kbd {
+/* Keep Aurora's prose styling out of native previews. */
+.lab-canvas[data-runes-theme='headless'] :is(kbd, hr) {
     all: revert;
+}
+.lab-canvas[data-runes-theme='headless'] hr {
+    inline-size: 100%;
 }
