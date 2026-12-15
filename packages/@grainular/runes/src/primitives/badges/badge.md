@@ -1,6 +1,13 @@
 ---
 title: Badge
 description: Label an item with a category, status or count.
+playground:
+    fields:
+        children: { label: Label, initial: Draft }
+        variant: { label: Variant, initial: neutral, options: [primary, neutral, danger, success, warning] }
+        style: { label: Style, initial: soft, options: [soft, solid, outline] }
+        size: { label: Size, initial: md, options: [sm, md, lg] }
+        shape: { label: Shape, initial: default, options: [default, pill] }
 ---
 
 ## Usage

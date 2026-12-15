@@ -11,7 +11,8 @@
   },
   "devDependencies": {
     "@grainular/preprocessor": "*",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "yaml": "^2.9.0"
   },
   "dependencies": {
     "@grainular/aurora": "*",

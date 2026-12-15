@@ -1,6 +1,11 @@
 ---
 title: Spinner
 description: Show that work is in progress.
+playground:
+    fields:
+        label: { label: Label, initial: Saving changes }
+        variant: { label: Variant, initial: primary, options: [primary, neutral, danger, success, warning] }
+        size: { label: Size, initial: md, options: [sm, md, lg] }
 ---
 
 ## Usage

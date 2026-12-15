@@ -1,6 +1,16 @@
 ---
 title: Popover
 description: Connect a native popover to its trigger.
+playground:
+    props: { id: revision-help }
+    groups: { appearance: [variant, style, size] }
+    gallery: { trigger: Info }
+    fields:
+        trigger: { label: Trigger, initial: About revisions }
+        children: { label: Content, initial: Saving creates a new revision. }
+        variant: { label: Variant, initial: primary, options: [primary, neutral, danger, success, warning] }
+        style: { label: Style, initial: solid, options: [solid, outline, ghost] }
+        size: { label: Size, initial: md, options: [sm, md, lg] }
 ---
 
 ## Usage

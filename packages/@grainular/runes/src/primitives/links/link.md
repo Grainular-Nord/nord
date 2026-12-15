@@ -1,6 +1,14 @@
 ---
 title: Link
 description: Navigate to a destination with a native anchor.
+playground:
+    props: { href: /getting-started }
+    gallery: { children: Docs }
+    fields:
+        children: { label: Label, initial: Getting started }
+        variant: { label: Variant, initial: primary, options: [primary, neutral, danger, success, warning] }
+        underline: { label: Underline, initial: always, options: [always, hover] }
+        current: { label: Current page, initial: false, checked: page }
 ---
 
 ## Usage

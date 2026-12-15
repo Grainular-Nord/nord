@@ -1,7 +1,7 @@
 import { derived, grain } from '@grainular/grains';
 import { html, on, $render } from '@grainular/nord';
 import { Button } from '@grainular/runes';
-import { previewFor } from './preview';
+import { previewFor, type PlaygroundConfig } from './preview';
 import { environment, readValues, source, type Values } from './examples';
 
 const labels: Record<string, string> = { sm: 'Small', md: 'Medium', lg: 'Large' };
@@ -14,8 +14,8 @@ const prefersTags = () => {
     }
 };
 
-export default function Playground({ name, slug }: { name: string; slug: string }) {
-    const preview = previewFor(slug)!;
+export default function Playground({ name, playground }: { name: string; playground: PlaygroundConfig }) {
+    const preview = previewFor(name, playground);
     const query = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
     const props = grain(readValues(preview.fields, query));
     const settings = grain(readValues(environment, query));

@@ -1,10 +1,12 @@
-import { globSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderToString } from '@grainular/nord';
 import { transform } from '@grainular/preprocessor';
+import { parse } from 'yaml';
+import { previewFor } from '../src/playground/preview.ts';
 import { componentPages } from '../src/pages.ts';
 import { source, readValues, environment } from '../src/playground/examples.ts';
 
@@ -33,13 +35,37 @@ test('Markdown alone defines a page and duplicate routes fail discovery', (t) =>
     assert.throws(() => componentPages(root), /Duplicate Runes component slug: test-label/);
 });
 
-const pages = componentPages();
-for (const file of globSync('*.preview.ts', { cwd: 'src/playground' })) {
-    const slug = file.slice(0, -'.preview.ts'.length);
-    const page = pages.find((item) => item.slug === slug);
-    assert.ok(page, 'Missing Markdown for ' + file);
-    const { name } = page;
-    const { default: preview } = await import('../src/playground/' + slug + '.preview.ts');
+function configFor(slug) {
+    const [file] = globSync('../../packages/@grainular/runes/src/*/*/' + slug + '.md');
+    const frontmatter = readFileSync(file, 'utf8').split(/^---\s*$/m)[1];
+    return parse(frontmatter)?.playground;
+}
+
+test('invalid playground definitions identify the component and field', () => {
+    assert.throws(() => previewFor('UnknownRune', { fields: {} }), /Missing Runes component export: UnknownRune/);
+    const size = { label: 'Size', initial: 'xl', options: ['sm', 'md'] };
+    assert.throws(() => previewFor('Spinner', { fields: { size } }), /Spinner: invalid playground field size/);
+});
+
+test('the guide controls icon labels, optional link attributes and grouped popover props', () => {
+    const button = previewFor('Button', configFor('button'));
+    const icon = button.example({ ...readValues(button.fields), shape: 'icon', children: '  ' });
+    assert.equal(icon.props.label, 'Save changes');
+    assert.equal(icon.props.children, '✓');
+    const link = previewFor('Link', configFor('link'));
+    assert.equal(link.example({ current: true }).props.current, 'page');
+    assert.ok(!('current' in link.example({ current: false }).props));
+    const popover = previewFor('Popover', configFor('popover'));
+    const { props } = popover.example(readValues(popover.fields), 'gallery-id');
+    assert.equal(props.id, 'gallery-id');
+    assert.equal(props.appearance.variant, 'primary');
+    assert.ok(!('variant' in props));
+});
+
+for (const { name, slug } of componentPages()) {
+    const config = configFor(slug);
+    if (!config) continue;
+    const preview = previewFor(name, config);
     test(name + ' renders identically in both syntaxes and the preview', async () => {
         const text = 'Save "${amount}" & <more> `';
         for (const query of [

@@ -1,8 +1,9 @@
 import type { AuroraPageMeta } from '@grainular/aurora';
 import type { ComponentFragment } from '@grainular/nord';
+import type { PlaygroundConfig } from './playground/preview';
 
-// Aurora compiles these modules on the server with the same Markdown pipeline as the guides.
-type Guide = { meta: AuroraPageMeta; content: () => ComponentFragment };
+// Aurora exposes custom frontmatter on the compiled Markdown module.
+type Guide = { meta: AuroraPageMeta & { playground?: PlaygroundConfig }; content: () => ComponentFragment };
 const descriptions = import.meta.glob<Guide>('../../../packages/@grainular/runes/src/*/*/*.md', { eager: true });
 
 const markdown = import.meta.glob<string>('../../../packages/@grainular/runes/src/*/*/*.md', {

@@ -1,6 +1,16 @@
 ---
 title: Button
 description: Render a button or style an existing element.
+playground:
+    icon: '✓'
+    gallery: { children: Save }
+    fields:
+        children: { label: Label, initial: Save changes }
+        shape: { label: Shape, initial: default, options: [default, icon] }
+        variant: { label: Variant, initial: primary, options: [primary, neutral, danger, success, warning] }
+        style: { label: Style, initial: solid, options: [solid, outline, ghost] }
+        size: { label: Size, initial: md, options: [sm, md, lg] }
+        disabled: { label: Disabled, initial: false }
 ---
 
 ## Usage

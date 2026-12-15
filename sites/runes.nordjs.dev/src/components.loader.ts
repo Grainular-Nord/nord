@@ -9,7 +9,7 @@ const load: AuroraContentLoader = async () =>
         return {
             slug,
             meta: { title: meta.title, description: meta.description },
-            data: { component: { name, slug, category }, documentation: markdown },
+            data: { component: { name, slug, category, playground: meta.playground }, documentation: markdown },
         };
     });
 export default load;

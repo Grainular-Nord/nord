@@ -1,15 +1,16 @@
 import { html } from '@grainular/nord';
-import { previewFor } from './playground/preview';
+import { previewFor, galleryRows } from './playground/preview';
 import { currentComponent } from './guide';
 import { readValues } from './playground/examples';
 
 export default () => {
-    const preview = previewFor(currentComponent().slug);
-    if (!preview) return html``;
-    const { fields, example, gallery } = preview;
+    const { name, playground } = currentComponent();
+    if (!playground) return html``;
+    const { fields, example, gallery } = previewFor(name, playground);
     const defaults = readValues(fields);
     const variants = fields.variant?.options ?? [];
-    const rows = fields.style ? 'style' : fields.underline ? 'underline' : 'size';
+    const rows = galleryRows(playground);
+    if (!rows) return html``;
     const styles = fields[rows]?.options ?? [];
     return html`<div class="component-gallery" data-runes-theme="runes">
         <table aria-label="Styles and variants">

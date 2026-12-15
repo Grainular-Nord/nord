@@ -1,44 +1,10 @@
-import type { ComponentFragment } from '@grainular/nord';
-
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
-    | { label: string; initial: boolean; options?: never };
-type Fields = Record<string, Field>;
+    | { label: string; initial: boolean; checked?: string; options?: never };
+export type Fields = Record<string, Field>;
 export type Values = Record<string, string | boolean>;
-type Value<F extends Field> = F extends { options: readonly (infer T)[] }
-    ? T
-    : F['initial'] extends boolean
-      ? boolean
-      : string;
 type Props = Record<string, unknown>;
 
-export type Preview = {
-    fields: Fields;
-    gallery: Values;
-    example(values: Values, id?: string): { props: Props; render: () => ComponentFragment };
-};
-
-export function definePreview<const F extends Fields, P extends object>(
-    fields: F,
-    props: (values: { [K in keyof F]: Value<F[K]> }, id: string) => P,
-    component: (props: P) => ComponentFragment,
-    gallery: Values = {},
-): Preview {
-    return {
-        gallery,
-        fields,
-        example(values: Values, id = 'revision-help') {
-            const args = props(values as { [K in keyof F]: Value<F[K]> }, id);
-            return { props: args as Props, render: () => component(args) };
-        },
-    };
-}
-
-export const appearance = {
-    variant: { label: 'Variant', initial: 'primary', options: ['primary', 'neutral', 'danger', 'success', 'warning'] },
-    style: { label: 'Style', initial: 'solid', options: ['solid', 'outline', 'ghost'] },
-    size: { label: 'Size', initial: 'md', options: ['sm', 'md', 'lg'] },
-} as const;
 export const environment = {
     theme: { label: 'Theme', initial: 'runes', options: ['runes', 'aurora', 'headless'] },
     mode: { label: 'Appearance', initial: 'system', options: ['system', 'light', 'dark'] },
@@ -57,18 +23,11 @@ export function readValues(fields: Fields, query = new URLSearchParams()): Value
 }
 
 // Both syntaxes serialize the same props passed to the live component.
-// Only trusted, static icon fragments become markup. Use interpolation for anything that could alter a template or its markup.
 export function source(name: string, props: Props, tags: boolean, theme: string) {
     const imports = [`import { ${name} } from '@grainular/runes';`];
     if (tags) imports.unshift("import { html } from '@grainular/nord';");
     if (theme !== 'headless') imports.push(`import '@grainular/runes/themes/${theme}.css';`);
-    const args = Object.entries(props).map(([key, value]) => {
-        const expression =
-            typeof value === 'object' && value !== null && 'render' in value && typeof value.render === 'function'
-                ? 'html`' + value.render() + '`'
-                : JSON.stringify(value);
-        return [key, expression] as const;
-    });
+    const args = Object.entries(props).map(([key, value]) => [key, JSON.stringify(value)] as const);
     let body: string;
     if (tags) {
         const plain = (value: unknown): value is string =>

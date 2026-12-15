@@ -4,17 +4,17 @@ import { html } from '@grainular/nord';
 import { guideFor } from '../descriptions';
 import { currentComponent } from '../guide';
 import Playground from '../playground';
-import { previewFor } from '../playground/preview';
+import { galleryRows } from '../playground/preview';
 
 export default (props: AuroraLayoutProps) => {
-    const { name, slug, category } = currentComponent();
+    const { name, slug, category, playground } = currentComponent();
     const guide = guideFor(category, slug);
-    const preview = previewFor(slug);
+    const gallery = playground && galleryRows(playground);
     return Docs({
         ...props,
         meta: {
             ...props.meta,
-            headings: [...(guide.meta.headings ?? []), ...(preview ? (props.meta.headings ?? []) : [])],
+            headings: [...(guide.meta.headings ?? []), ...(gallery ? (props.meta.headings ?? []) : [])],
         },
         content: html`<div class="component-guide" data-aurora-content>
             <div class="component-heading">
@@ -22,8 +22,8 @@ export default (props: AuroraLayoutProps) => {
                 <h1>${props.meta.title}</h1>
                 <p>${props.meta.description}</p>
             </div>
-            ${preview ? renderComponentHost({ name: 'Playground', client: true }, Playground, { name, slug }) : null}
-            ${guide.content()} ${preview ? props.content : null}
+            ${playground ? renderComponentHost({ name: 'Playground', client: true }, Playground, { name, playground }) : null}
+            ${guide.content()} ${gallery ? props.content : null}
         </div>`,
     });
 };
