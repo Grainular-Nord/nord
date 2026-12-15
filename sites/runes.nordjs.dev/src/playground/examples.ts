@@ -29,36 +29,42 @@ export function readValues(fields: Fields, query = new URLSearchParams()): Value
 }
 
 // Both syntaxes serialize the same props passed to the live component.
+const plain = (value: unknown): value is string =>
+    typeof value === 'string' && /^[a-zA-Z0-9 .,!?:_-]+$/.test(value) && value.trim() === value;
+
+function tag(name: string, props: Props, nested: ChildExample[] = [], depth = 1): string {
+    const pad = '    '.repeat(depth);
+    const attributes = Object.entries(props)
+        .filter(([key]) => key !== 'children')
+        .map(([key, value]) => key + '=' + (plain(value) ? JSON.stringify(value) : '${' + JSON.stringify(value) + '}'));
+    const open = attributes.length ? `<${name}\n${pad}    ${attributes.join('\n' + pad + '    ')}\n${pad}` : `<${name}`;
+    if (nested.length) {
+        const parts = nested.map((child) => pad + '    ' + tag(child.component, child.props, [], depth + 1));
+        return `${open}>\n${parts.join('\n')}\n${pad}</${name}>`;
+    }
+    if (props.children === undefined) return open + '/>';
+    const children = plain(props.children) ? props.children : '${' + JSON.stringify(props.children) + '}';
+    return `${open}>${children}</${name}>`;
+}
+
 export function source(name: string, props: Props, tags: boolean, theme: string, childExamples: ChildExample[] = []) {
     const components = new Set([name, ...childExamples.map(({ component }) => component)]);
     const imports = [`import { ${[...components].join(', ')} } from '@grainular/runes';`];
-    if (tags || childExamples.length) imports.unshift("import { html } from '@grainular/nord';");
+    if (tags) imports.unshift("import { html } from '@grainular/nord';");
     if (theme !== 'headless') imports.push(`import '@grainular/runes/themes/${theme}.css';`);
-    const childCalls = childExamples.map(({ component, props }) => `        ${component}(${JSON.stringify(props)}),`);
-    const composition = childCalls.length ? 'html`${[\n' + childCalls.join('\n') + '\n    ]}`' : undefined;
-    const args = Object.entries(props)
-        .filter(([key]) => key !== 'children' || !composition)
-        .map(([key, value]) => [key, JSON.stringify(value)] as const);
     let body: string;
     if (tags) {
-        const plain = (value: unknown): value is string =>
-            typeof value === 'string' && /^[a-zA-Z0-9 .,!?:_-]+$/.test(value) && value.trim() === value;
-        const attributes = args
-            .filter(([key]) => key !== 'children')
-            .map(([key, expression]) => {
-                return key + '=' + (plain(props[key]) ? expression : '${' + expression + '}');
-            });
-        const opening = '<' + name + '\n        ' + attributes.join('\n        ');
-        const children = composition
-            ? '${' + composition + '}'
-            : plain(props.children)
-              ? props.children
-              : '${' + JSON.stringify(props.children) + '}';
-        const end =
-            props.children === undefined && !composition ? '\n    />' : '\n    >' + children + '</' + name + '>';
-        body = 'html`\n    ' + opening + end + '\n`';
+        body = 'html`\n    ' + tag(name, props, childExamples) + '\n`';
     } else {
-        if (composition) args.push(['children', composition]);
+        const args = Object.entries(props)
+            .filter(([key]) => key !== 'children' || !childExamples.length)
+            .map(([key, value]) => [key, JSON.stringify(value)] as const);
+        if (childExamples.length) {
+            const calls = childExamples.map(
+                ({ component, props }) => `        ${component}(${JSON.stringify(props)}),`,
+            );
+            args.push(['children', '[\n' + calls.join('\n') + '\n    ]']);
+        }
         body = name + '({\n' + args.map(([key, value]) => '    ' + key + ': ' + value + ',').join('\n') + '\n})';
     }
     return imports.join('\n') + '\n\nexport const Example = () => ' + body + ';';

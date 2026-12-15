@@ -47,6 +47,11 @@ export { ButtonGroup } from './composables/button-groups/button-group.component'
 export { buttonGroup } from './composables/button-groups/button-group.directive';
 export type { ButtonGroupOptions, ButtonGroupProps } from './composables/button-groups/button-group.types';
 
-export { Details } from './composables/details/details.component';
+export { Details, DetailsSummary, DetailsContent } from './composables/details/details.component';
 export { details } from './composables/details/details.directive';
-export type { DetailsOptions, DetailsProps } from './composables/details/details.types';
+export type {
+    DetailsContentProps,
+    DetailsOptions,
+    DetailsProps,
+    DetailsSummaryProps,
+} from './composables/details/details.types';

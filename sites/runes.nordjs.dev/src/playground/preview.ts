@@ -1,4 +1,4 @@
-import { html, type ComponentFragment } from '@grainular/nord';
+import type { ComponentFragment } from '@grainular/nord';
 import * as Runes from '@grainular/runes';
 import type { ChildExample, Fields, Values } from './examples';
 
@@ -75,7 +75,7 @@ export function previewFor(name: string, { fields, gallery, props, groups, icon,
             render: () =>
                 component(
                     childExamples?.length
-                        ? { ...args, children: html`${childExamples.map(({ render, props }) => render(props))}` }
+                        ? { ...args, children: childExamples.map(({ render, props }) => render(props)) }
                         : args,
                 ),
         };

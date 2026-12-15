@@ -17,16 +17,15 @@ playground:
 Use `ButtonGroup` for related actions that belong together visually. Pass `Button` components or elements styled with `button()` as direct children. The themes join their edges and keep the outer corners rounded. Each control keeps its own behavior, accessible name, disabled state, and place in the tab order.
 
 ```ts
-import { html } from '@grainular/nord';
 import { Button, ButtonGroup } from '@grainular/runes';
 
 export const ExportActions = (downloadCsv: () => void, downloadJson: () => void) =>
     ButtonGroup({
         label: 'Export formats',
-        children: html`
-            ${Button({ children: 'CSV', style: 'outline', onClick: downloadCsv })}
-            ${Button({ children: 'JSON', style: 'outline', onClick: downloadJson })}
-        `,
+        children: [
+            Button({ children: 'CSV', style: 'outline', onClick: downloadCsv }),
+            Button({ children: 'JSON', style: 'outline', onClick: downloadJson }),
+        ],
     });
 ```
 
