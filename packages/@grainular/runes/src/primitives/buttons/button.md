@@ -20,6 +20,25 @@ export const Submit = () =>
 
 Pass a string or a Nørd fragment as `children`. Use `onClick` for an event handler. Both `disabled` and `pressed` accept booleans or reactive values. Only set `pressed` for toggle buttons.
 
+## Icon shape
+
+Choose `shape: 'icon'` for a square button with no horizontal padding. Both APIs require a `label` for this shape. Use a short action name, such as “Close panel”. The label becomes the button's accessible name and can be reactive.
+
+```ts
+import { html } from '@grainular/nord';
+import { Button } from '@grainular/runes';
+
+export const Close = (dismiss: () => void) =>
+    Button({
+        shape: 'icon',
+        label: 'Close panel',
+        children: html`<span aria-hidden="true">×</span>`,
+        variant: 'neutral',
+        style: 'ghost',
+        onClick: dismiss,
+    });
+```
+
 ## Appearance
 
 | Option  | Values                   | Default |
@@ -27,10 +46,11 @@ Pass a string or a Nørd fragment as `children`. Use `onClick` for an event hand
 | variant | primary, neutral, danger | primary |
 | style   | solid, outline, ghost    | solid   |
 | size    | sm, md, lg               | md      |
+| shape   | default, icon            | default |
 
 ## Directive
 
-`button()` writes `data-rune="button"`, `data-variant`, `data-style` and `data-size`. It leaves the element's type and behavior to you.
+`button()` writes `data-rune="button"`, `data-variant`, `data-style` `data-size` and `data-shape`. Pass `label` to set `aria-label`. It leaves the element's type and behavior to you.
 
 ```ts
 import { html } from '@grainular/nord';
@@ -39,6 +59,15 @@ import { button } from '@grainular/runes';
 export const Reset = () => html`
     <button type="reset" ${button({ variant: 'danger', style: 'outline' })}>Reset</button>
 `;
+```
+
+For an icon link, keep the destination on the anchor and supply the label through the directive.
+
+```ts
+import { html } from '@grainular/nord';
+import { button } from '@grainular/runes';
+
+export const Back = () => html` <a href="/" ${button({ shape: 'icon', label: 'Back to home' })}>←</a> `;
 ```
 
 [Compare the themes](/themes)

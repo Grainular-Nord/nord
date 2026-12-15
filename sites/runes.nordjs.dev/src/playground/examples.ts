@@ -1,5 +1,5 @@
-import { html, type ComponentFragment } from '@grainular/nord';
-import { Button, IconButton, Pill, Tag, Popover, type ButtonOptions } from '@grainular/runes';
+import type { ComponentFragment } from '@grainular/nord';
+import { Button, Pill, Tag, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -49,23 +49,15 @@ export const previews = {
         'Primitives',
         {
             children: { label: 'Label', initial: 'Save changes' },
+            shape: { label: 'Shape', initial: 'default', options: ['default', 'icon'] },
             ...appearance,
             disabled,
         },
-        (values) => values,
+        ({ shape, children, ...options }) =>
+            shape === 'icon'
+                ? { ...options, shape, label: children.trim() || 'Save changes', children: '✓' }
+                : { ...options, children },
         Button,
-    ),
-    IconButton: definePreview(
-        'Primitives',
-        {
-            label: { label: 'Accessible name', initial: 'Favorite' },
-            ...appearance,
-            variant: { ...appearance.variant, initial: 'neutral' },
-            style: { ...appearance.style, initial: 'ghost' },
-            disabled,
-        },
-        (values) => ({ ...values, icon: html`<span aria-hidden="true">★</span>` }),
-        IconButton,
     ),
     Pill: definePreview('Primitives', displayFields('Draft', 'soft'), (values) => values, Pill),
     Tag: definePreview('Primitives', displayFields('CSS', 'outline'), (values) => values, Tag),
@@ -103,7 +95,7 @@ export function readValues(fields: Fields, query = new URLSearchParams()): Value
 // Only trusted, static icon fragments become markup. Use interpolation for anything that could alter a template or its markup.
 export function source(name: Name, props: Props, tags: boolean, theme: string) {
     const imports = [`import { ${name} } from '@grainular/runes';`];
-    if (tags || props.icon) imports.unshift("import { html } from '@grainular/nord';");
+    if (tags) imports.unshift("import { html } from '@grainular/nord';");
     if (theme !== 'headless') imports.push(`import '@grainular/runes/themes/${theme}.css';`);
     const args = Object.entries(props).map(([key, value]) => {
         const expression =

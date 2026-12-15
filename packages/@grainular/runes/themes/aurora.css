@@ -15,7 +15,7 @@
             --runes-text-muted: light-dark(oklch(0.5 0.014 250), oklch(0.7 0.012 250));
             --runes-accent: light-dark(oklch(0.51 0.19 255), oklch(0.76 0.13 255));
         }
-        [data-rune='icon-button'][data-style='ghost'][data-variant='neutral'] {
+        [data-rune='button'][data-shape='icon'][data-style='ghost'][data-variant='neutral'] {
             color: var(--runes-text-muted);
             &:hover:enabled {
                 background: var(--runes-overlay);

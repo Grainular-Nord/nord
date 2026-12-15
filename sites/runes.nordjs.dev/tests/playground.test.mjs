@@ -24,6 +24,7 @@ for (const [name, preview] of Object.entries(previews)) {
                 trigger: text,
                 label: text,
                 disabled: 'true',
+                shape: 'icon',
                 variant: 'danger',
                 size: 'lg',
             }),

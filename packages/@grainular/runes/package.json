@@ -29,7 +29,7 @@
         "dev": "tsdown --watch",
         "build": "tsdown",
         "prepublishOnly": "tsdown",
-        "test": "vitest run"
+        "test": "tsc --noEmit && vitest run"
     },
     "sideEffects": [
         "**/*.css"

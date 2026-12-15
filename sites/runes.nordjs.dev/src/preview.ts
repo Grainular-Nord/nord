@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { Button, IconButton, button, createPopover } from '@grainular/runes';
+import { Button, button, createPopover } from '@grainular/runes';
 
 const Preview = () => {
     const theme = grain('runes');
@@ -42,7 +42,7 @@ const Preview = () => {
                         <p>Change the theme in the preview to restyle the same controls.</p>
                         <button type="button" ${button({ size: 'sm' })} ${info.close()}>Close</button>
                     </div>
-                    ${IconButton({ label: 'Toggle favorite', icon: html`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9Z" /></svg>`, pressed: favorite, onClick: () => favorite.update((value) => !value) })}
+                    ${Button({ shape: 'icon', variant: 'neutral', style: 'ghost', label: 'Toggle favorite', children: html`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9Z" /></svg>`, pressed: favorite, onClick: () => favorite.update((value) => !value) })}
                 </div>
             </article>
         </section>

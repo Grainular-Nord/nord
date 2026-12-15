@@ -1,8 +1,11 @@
-import type { PropsWithChildren } from '@grainular/nord';
-import type { Action } from './button.types';
-import { renderButton } from './render-button.helper';
+import { attr, html, on } from '@grainular/nord';
 import { button } from './button.directive';
+import type { ButtonProps } from './button.types';
 
-export type ButtonProps = PropsWithChildren<Action>;
-
-export const Button = (props: ButtonProps) => renderButton(props, button(props), props.children);
+export const Button = (props: ButtonProps) => {
+    const { type = 'button', disabled, pressed, onClick, children } = props;
+    const events = onClick ? on('click', onClick) : attr({});
+    return html`<button ${attr({ type, disabled, 'aria-pressed': pressed })} ${button(props)} ${events}>
+        ${children}
+    </button>`;
+};

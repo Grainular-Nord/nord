@@ -24,7 +24,6 @@ export default () => {
                                 const values: Record<string, string | boolean> = { ...defaults, style, variant };
                                 if (name === 'Button') values.children = 'Save';
                                 if (name === 'Popover') values.trigger = 'Info';
-                                if (name === 'IconButton') values.label = variant + ' favorite';
                                 return html`<td>${example(values, 'gallery-' + style + '-' + variant).render()}</td>`;
                             })}
                         </tr>`,

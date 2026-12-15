@@ -15,7 +15,7 @@
             --runes-text-muted: light-dark(#645e76, #bab3cf);
             --runes-accent: light-dark(#6041cd, #bba5ff);
         }
-        :is([data-rune='button'], [data-rune='icon-button'])[data-style='solid'] {
+        [data-rune='button'][data-style='solid'] {
             box-shadow:
                 inset 0 1px #ffffff38,
                 0 2px 4px #25145826;
