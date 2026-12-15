@@ -6,6 +6,9 @@ export { Link } from './primitives/links/link.component';
 export { link } from './primitives/links/link.directive';
 export type { LinkOptions, LinkProps } from './primitives/links/link.types';
 
+export { Spinner } from './primitives/spinners/spinner.component';
+export type { SpinnerProps } from './primitives/spinners/spinner.types';
+
 export { Badge, type BadgeProps } from './primitives/badges/badge.component';
 export { badge } from './primitives/badges/badge.directive';
 export type { BadgeOptions } from './primitives/badges/badge.types';

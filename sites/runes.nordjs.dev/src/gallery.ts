@@ -6,13 +6,13 @@ export default () => {
     const { fields, example, name } = currentComponent();
     const defaults = readValues(fields);
     const variants = fields.variant?.options ?? [];
-    const rows = fields.style ? 'style' : 'underline';
+    const rows = fields.style ? 'style' : fields.underline ? 'underline' : 'size';
     const styles = fields[rows]?.options ?? [];
     return html`<div class="component-gallery" data-runes-theme="runes">
         <table aria-label="Styles and variants">
             <thead>
                 <tr>
-                    <th scope="col">${rows === 'style' ? 'Style' : 'Underline'}</th>
+                    <th scope="col">${rows[0]!.toUpperCase() + rows.slice(1)}</th>
                     ${variants.map((variant) => html`<th scope="col">${variant}</th>`)}
                 </tr>
             </thead>

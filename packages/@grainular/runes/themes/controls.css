@@ -12,7 +12,7 @@
             color-scheme: dark;
         }
 
-        :is([data-rune='button'], [data-rune='badge'], [data-rune='link']) {
+        :is([data-rune='button'], [data-rune='badge'], [data-rune='link'], [data-rune='spinner']) {
             --tone: var(--runes-accent);
             &[data-variant='danger'] {
                 --tone: light-dark(#b7213b, #ff92a4);
@@ -86,6 +86,38 @@
                 font-weight: 650;
             }
         }
+        [data-rune='spinner'] {
+            --size: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            &[data-size='sm'] {
+                --size: 1rem;
+            }
+            &[data-size='lg'] {
+                --size: 1.75rem;
+            }
+            & [data-part='ring'] {
+                box-sizing: border-box;
+                inline-size: var(--size);
+                block-size: var(--size);
+                border: 2px solid color-mix(in srgb, var(--tone) 24%, transparent);
+                border-top-color: var(--tone);
+                border-radius: 50%;
+                animation: runes-spin 0.8s linear infinite;
+                @media (prefers-reduced-motion: reduce) {
+                    animation-duration: 3s;
+                }
+            }
+            & [data-part='label'] {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
         [data-rune='button'] {
             --height: var(--runes-control-height);
             display: inline-flex;
@@ -154,5 +186,10 @@
             padding: 1rem;
             font: 400 0.9375rem/1.5 var(--runes-font);
         }
+    }
+}
+@keyframes runes-spin {
+    to {
+        transform: rotate(360deg);
     }
 }

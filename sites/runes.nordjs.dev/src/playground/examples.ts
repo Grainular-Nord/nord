@@ -1,5 +1,5 @@
 import type { ComponentFragment } from '@grainular/nord';
-import { Button, Badge, Link, Popover, type ButtonOptions } from '@grainular/runes';
+import { Button, Badge, Link, Spinner, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -73,6 +73,16 @@ export const previews = {
             ...(current ? { current: 'page' as const } : {}),
         }),
         Link,
+    ),
+    Spinner: definePreview(
+        'Primitives',
+        {
+            label: { label: 'Label', initial: 'Saving changes' },
+            variant: appearance.variant,
+            size: appearance.size,
+        },
+        (values) => values,
+        Spinner,
     ),
     Badge: definePreview('Primitives', badgeFields, (values) => values, Badge),
     Popover: definePreview(
