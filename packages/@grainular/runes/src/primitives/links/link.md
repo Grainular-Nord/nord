@@ -5,7 +5,7 @@ description: Navigate to a destination with a native anchor.
 
 ## Usage
 
-Use `Link` for navigation. It renders a native `a` with a real `href`, so it works with any router and without JavaScript. For an action that does not navigate, use a [Button](/button).
+Use `Link` for navigation. It renders a native `a` with a real `href`, so it works with any router and without JavaScript. For an action that does not navigate, use a [Button](/button). For a call to action that navigates, apply `button()` to an anchor instead, as shown under [Button](/button).
 
 ```ts
 import { Link } from '@grainular/runes';

@@ -61,6 +61,17 @@ export const Reset = () => html`
 `;
 ```
 
+## Button-styled link
+
+When a call to action navigates, apply `button()` to a native `a` so it keeps its destination. Use [Link](/link) for text inside a sentence, and `Button` for an action that does not navigate.
+
+```ts
+import { html } from '@grainular/nord';
+import { button } from '@grainular/runes';
+
+export const GetStarted = () => html` <a href="/getting-started" ${button({ size: 'lg' })}>Get started</a> `;
+```
+
 For an icon link, keep the destination on the anchor and supply the label through the directive.
 
 ```ts
