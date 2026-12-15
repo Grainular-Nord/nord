@@ -1,0 +1,22 @@
+{
+  "name": "runes.nordjs.dev",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "docs:dev": "aurora dev",
+    "docs:build": "tsc && aurora build",
+    "docs:preview": "aurora preview"
+  },
+  "devDependencies": {
+    "@grainular/preprocessor": "*",
+    "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "@grainular/aurora": "*",
+    "@grainular/grains": "*",
+    "@grainular/nord": "*",
+    "@grainular/runes": "*"
+  }
+}
