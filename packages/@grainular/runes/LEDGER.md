@@ -48,7 +48,7 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | [Card](src/composables/cards/card.md)                        | Implemented | Named `media`, `header`, `footer` slots around the body; empty slots render nothing |
 | Empty                                                        | Proposed    | Compose empty-state content and an optional next action                             |
 | Item                                                         | Proposed    | Compose a row with optional media, description, and actions                         |
-| Callout                                                      | Proposed    | Present a titled note, warning or error with optional actions                       |
+| [Callout](src/composables/callouts/callout.md)               | Implemented | Toned message with `icon`, `title` and `actions` slots; announced only when asked   |
 | Avatar                                                       | Proposed    | Pair an image with initials or an icon fallback                                     |
 | Breadcrumbs                                                  | Proposed    | Render ordered navigation links and identify the current page                       |
 | Pagination                                                   | Proposed    | Compose page links and previous and next controls from caller-supplied destinations |

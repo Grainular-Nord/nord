@@ -48,7 +48,8 @@
             [data-rune='badge'],
             [data-rune='link'],
             [data-rune='spinner'],
-            [data-rune='progress']
+            [data-rune='progress'],
+            [data-rune='callout']
         ) {
             --tone: var(--runes-accent);
             &[data-variant='danger'] {
@@ -115,6 +116,55 @@
             padding: var(--runes-panel-padding, 1rem);
             &[data-padding='none'] {
                 padding: 0;
+            }
+        }
+        [data-rune='callout'] {
+            box-sizing: border-box;
+            display: flex;
+            gap: 0.75rem;
+            min-inline-size: 0;
+            padding: 0.875rem 1rem;
+            border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--runes-border));
+            border-inline-start: 3px solid var(--tone);
+            border-radius: var(--runes-radius);
+            background: color-mix(in srgb, var(--tone) 7%, var(--runes-surface));
+            color: var(--runes-text);
+            > [data-part='icon'] {
+                flex: none;
+                display: inline-flex;
+                color: var(--tone);
+                & svg {
+                    inline-size: 1.15em;
+                    block-size: 1.15em;
+                }
+            }
+            > [data-part='body'] {
+                display: grid;
+                gap: 0.25rem;
+                flex: 1;
+                min-inline-size: 0;
+            }
+            [data-part='title'] {
+                font-weight: 600;
+                & :is(h1, h2, h3, h4, h5, h6) {
+                    margin: 0;
+                    font: inherit;
+                }
+            }
+            [data-part='content'] {
+                color: var(--runes-text-muted);
+                & > :first-child {
+                    margin-block-start: 0;
+                }
+                & > :last-child {
+                    margin-block-end: 0;
+                }
+            }
+            [data-part='actions'] {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-block-start: 0.5rem;
             }
         }
         [data-rune='card'] {

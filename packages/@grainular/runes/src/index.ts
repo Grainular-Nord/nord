@@ -54,3 +54,7 @@ export type { DetailsOptions, DetailsProps } from './composables/details/details
 export { Card } from './composables/cards/card.component';
 export { card } from './composables/cards/card.directive';
 export type { CardOptions, CardProps } from './composables/cards/card.types';
+
+export { Callout } from './composables/callouts/callout.component';
+export { callout } from './composables/callouts/callout.directive';
+export type { CalloutAnnounce, CalloutOptions, CalloutProps } from './composables/callouts/callout.types';
