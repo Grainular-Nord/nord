@@ -2,6 +2,10 @@ export { Button } from './primitives/buttons/button.component';
 export { button } from './primitives/buttons/button.directive';
 export type { ButtonOptions, ButtonProps } from './primitives/buttons/button.types';
 
+export { Link } from './primitives/links/link.component';
+export { link } from './primitives/links/link.directive';
+export type { LinkOptions, LinkProps } from './primitives/links/link.types';
+
 export { Badge, type BadgeProps } from './primitives/badges/badge.component';
 export { badge } from './primitives/badges/badge.directive';
 export type { BadgeOptions } from './primitives/badges/badge.types';

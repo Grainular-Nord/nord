@@ -6,12 +6,13 @@ export default () => {
     const { fields, example, name } = currentComponent();
     const defaults = readValues(fields);
     const variants = fields.variant?.options ?? [];
-    const styles = fields.style?.options ?? [];
+    const rows = fields.style ? 'style' : 'underline';
+    const styles = fields[rows]?.options ?? [];
     return html`<div class="component-gallery" data-runes-theme="runes">
         <table aria-label="Styles and variants">
             <thead>
                 <tr>
-                    <th scope="col">Style</th>
+                    <th scope="col">${rows === 'style' ? 'Style' : 'Underline'}</th>
                     ${variants.map((variant) => html`<th scope="col">${variant}</th>`)}
                 </tr>
             </thead>
@@ -21,8 +22,13 @@ export default () => {
                         html`<tr>
                             <th scope="row">${style}</th>
                             ${variants.map((variant) => {
-                                const values: Record<string, string | boolean> = { ...defaults, style, variant };
+                                const values: Record<string, string | boolean> = {
+                                    ...defaults,
+                                    [rows]: style,
+                                    variant,
+                                };
                                 if (name === 'Button') values.children = 'Save';
+                                if (name === 'Link') values.children = 'Docs';
                                 if (name === 'Popover') values.trigger = 'Info';
                                 return html`<td>${example(values, 'gallery-' + style + '-' + variant).render()}</td>`;
                             })}
