@@ -1,0 +1,143 @@
+:root {
+    --aurora-accent: light-dark(#6746d4, #baa5ff);
+}
+html:has(.runes-home) .aurora-header {
+    justify-content: flex-end;
+}
+html:has(.runes-home) .aurora-search {
+    display: none;
+}
+.runes-brand {
+    position: fixed;
+    top: 0.75rem;
+    left: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    color: inherit;
+    text-decoration: none;
+    z-index: 30;
+}
+.runes-home {
+    width: min(68rem, 100% - 3rem);
+    margin: auto;
+}
+.runes-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: 6rem;
+    min-height: calc(100svh - var(--aurora-header-height));
+    & h1 {
+        font-size: clamp(4.5rem, 10vw, 8rem);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        margin: 0.7rem 0 1.5rem;
+    }
+    & p {
+        font-size: 1.25rem;
+        line-height: 1.6;
+        color: var(--aurora-text-muted);
+        max-width: 36ch;
+        margin: 0 0 2rem;
+    }
+}
+.runes-intro,
+.runes-demo section {
+    color-scheme: inherit;
+}
+.runes-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--aurora-accent);
+    font: 600 0.85rem var(--aurora-font-mono);
+}
+.runes-row,
+.runes-demo article > div {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+.runes-demo {
+    min-width: 0;
+    border-radius: 1.1rem;
+    background: var(--aurora-surface);
+    border: 1px solid var(--aurora-border);
+    box-shadow: 0 24px 80px -32px #5632ad40;
+    overflow: hidden;
+    & label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 1rem 1.35rem;
+        border-bottom: 1px solid var(--aurora-border);
+    }
+    & select {
+        padding: 0.4rem 0.7rem;
+        border: 1px solid var(--aurora-border);
+        background: var(--aurora-overlay);
+        border-radius: 0.5rem;
+    }
+    & section {
+        padding: clamp(0.8rem, 2vw, 1.5rem);
+        background: var(--runes-background);
+        color: var(--runes-text);
+    }
+    & section[data-runes-theme='headless'] {
+        background: Canvas;
+        color: CanvasText;
+    }
+    & article {
+        background: var(--runes-surface);
+        border: 1px solid var(--runes-border);
+        padding: 1.15rem;
+        border-radius: var(--runes-radius);
+    }
+    & h3 {
+        font-size: 0.875rem;
+        letter-spacing: normal;
+        color: var(--runes-text-muted);
+        font-weight: 550;
+        margin: 1.6rem 0 0.6rem;
+    }
+    & h3:first-child {
+        margin-top: 0;
+    }
+    & article > div {
+        min-height: 3.2rem;
+    }
+    & button[aria-pressed='true'] svg {
+        fill: currentColor;
+    }
+    & [popover] p {
+        font: inherit;
+        margin: 1rem 0;
+    }
+}
+@media (width < 56rem) {
+    .runes-intro {
+        grid-template-columns: 1fr;
+        padding-block: 5rem 3rem;
+    }
+    .runes-home {
+        max-width: 32rem;
+    }
+}
+@media (width < 34rem) {
+    .runes-brand {
+        left: 0.75rem;
+        font-size: 0;
+    }
+    .runes-home {
+        width: calc(100% - 2rem);
+    }
+}
+.aurora-markdown .runes-demo {
+    margin-block: 1.5rem;
+}

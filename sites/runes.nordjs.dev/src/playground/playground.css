@@ -1,0 +1,65 @@
+.component-heading {
+    margin-bottom: 1.75rem;
+    & h1 {
+        margin: 0.3rem 0 0.65rem;
+    }
+    & p {
+        margin: 0;
+    }
+}
+.component-guide > [data-aurora-content] > h2:first-child {
+    margin-block-start: var(--aurora-flow-space);
+}
+.component-gallery {
+    color-scheme: inherit;
+    container-type: inline-size;
+    overflow-x: auto;
+    & table {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        background: var(--aurora-surface);
+        border-radius: 0.65rem;
+        overflow: hidden;
+    }
+    & :is(th, td) {
+        min-inline-size: 0;
+        text-align: center;
+        vertical-align: middle;
+        padding: 0.9rem 0.35rem;
+        border-inline: 0;
+    }
+    & th {
+        text-transform: capitalize;
+        color: var(--aurora-text-muted);
+        font-weight: 550;
+    }
+    & th:first-child {
+        width: 18%;
+        text-align: left;
+        padding-left: 1rem;
+    }
+    & tbody th {
+        background: none;
+    }
+    & tbody tr:last-child th {
+        border-bottom: 0;
+    }
+    @container (width < 32rem) {
+        & table {
+            font-size: 0.77rem;
+        }
+        & th:first-child {
+            padding-left: 0.4rem;
+            width: 21%;
+        }
+        & :is(th, td) {
+            padding: 0.65rem 0.1rem;
+        }
+        & button[data-rune='button'] {
+            padding-inline: 0.4rem;
+            font-size: 0.8rem;
+            max-width: 100%;
+        }
+    }
+}
