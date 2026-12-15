@@ -1,5 +1,5 @@
 import { html, type ComponentFragment } from '@grainular/nord';
-import { Button, IconButton, Pill, Popover, type ButtonOptions } from '@grainular/runes';
+import { Button, IconButton, Pill, Tag, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -36,6 +36,14 @@ const appearance = {
 } as const;
 const disabled = { label: 'Disabled', initial: false } as const;
 
+const displayFields = (label: string, style: 'soft' | 'outline') =>
+    ({
+        children: { label: 'Label', initial: label },
+        variant: { ...appearance.variant, initial: 'neutral' },
+        style: { label: 'Style', initial: style, options: ['soft', 'solid', 'outline'] },
+        size: appearance.size,
+    }) as const;
+
 export const previews = {
     Button: definePreview(
         'Primitives',
@@ -59,17 +67,8 @@ export const previews = {
         (values) => ({ ...values, icon: html`<span aria-hidden="true">★</span>` }),
         IconButton,
     ),
-    Pill: definePreview(
-        'Primitives',
-        {
-            children: { label: 'Label', initial: 'Draft' },
-            variant: { ...appearance.variant, initial: 'neutral' },
-            style: { label: 'Style', initial: 'soft', options: ['soft', 'solid', 'outline'] },
-            size: appearance.size,
-        },
-        (values) => values,
-        Pill,
-    ),
+    Pill: definePreview('Primitives', displayFields('Draft', 'soft'), (values) => values, Pill),
+    Tag: definePreview('Primitives', displayFields('CSS', 'outline'), (values) => values, Tag),
     Popover: definePreview(
         'Interactables',
         {

@@ -23,7 +23,7 @@ A primitive represents one control or visual element. It can enhance native HTML
 | [IconButton](src/primitives/buttons/icon-button.md) | Implemented | `button` with an accessible name and icon, plus `iconButton()`                    |
 | Link                                                | Next        | `a` with a real destination, usable with any router                               |
 | [Pill](src/primitives/pills/pill.md)                | Implemented | `span` for a short status, with `pill()` for existing markup                      |
-| Tag                                                 | Proposed    | Identify a category or topic, such as “TypeScript” or “Accessibility”             |
+| [Tag](src/primitives/tags/tag.md)                   | Implemented | `span` for a category or topic, with `tag()` for existing markup                  |
 | Badge                                               | Proposed    | Attach a count or marker to another element, such as an unread count beside Inbox |
 | Indicator                                           | Proposed    | Show presence or activity with a dot and a text alternative, such as “Online”     |
 | Kbd                                                 | Proposed    | Display a key or shortcut in a native `kbd` element, such as ⌘K for search        |

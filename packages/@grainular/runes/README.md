@@ -34,11 +34,11 @@ export const Actions = () => {
 
 `Button` and `IconButton` default to `type="button"`. Supply a label and an icon fragment to `IconButton`. The lowercase directives only set appearance attributes, leaving native semantics and event handlers to the caller.
 
-| Attribute      | Options                                               |
-| -------------- | ----------------------------------------------------- |
-| `data-rune`    | `button`, `icon-button`, `pill`, `popover`            |
-| `data-variant` | `primary`, `neutral`, `danger`                        |
-| `data-style`   | `solid`, `outline`, `ghost` (buttons), `soft` (pills) |
-| `data-size`    | `sm`, `md`, `lg`                                      |
+| Attribute      | Options                                                        |
+| -------------- | -------------------------------------------------------------- |
+| `data-rune`    | `button`, `icon-button`, `pill`, `tag`, `popover`              |
+| `data-variant` | `primary`, `neutral`, `danger`                                 |
+| `data-style`   | `solid`, `outline`, `ghost` (buttons), `soft` (pills and tags) |
+| `data-size`    | `sm`, `md`, `lg`                                               |
 
 For a ready-made trigger and panel use `Popover({ id, trigger, children })`. Both APIs use the browser's native Popover API, including dismissal and Escape handling. Supply a unique, stable ID for each instance. Static HTML retains this behavior without client JavaScript.
