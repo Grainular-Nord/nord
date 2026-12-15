@@ -12,7 +12,7 @@
             color-scheme: dark;
         }
 
-        :is([data-rune='button'], [data-rune='icon-button'], [data-rune='pill']) {
+        :is([data-rune='button'], [data-rune='icon-button'], [data-rune='pill'], [data-rune='tag']) {
             --tone: var(--runes-accent);
             &[data-variant='danger'] {
                 --tone: light-dark(#b7213b, #ff92a4);
@@ -22,6 +22,14 @@
             }
         }
         [data-rune='pill'] {
+            padding: var(--runes-pill-padding);
+            border-radius: 999px;
+        }
+        [data-rune='tag'] {
+            padding: var(--runes-tag-padding);
+            border-radius: min(var(--runes-radius), 0.4em);
+        }
+        :is([data-rune='pill'], [data-rune='tag']) {
             display: inline-flex;
             align-items: center;
             gap: 0.35em;
@@ -29,9 +37,7 @@
             box-sizing: border-box;
             max-inline-size: 100%;
             overflow-wrap: anywhere;
-            padding: var(--runes-pill-padding);
             border: 1px solid transparent;
-            border-radius: 999px;
             font: 600 0.8125rem/1.35 var(--runes-font);
             color: var(--tone);
             background: color-mix(in srgb, var(--tone) 10%, transparent);

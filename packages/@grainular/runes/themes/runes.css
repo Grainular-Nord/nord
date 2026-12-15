@@ -5,6 +5,7 @@
             --runes-font: ui-sans-serif, system-ui, sans-serif;
             --runes-control-height: 2.625rem;
             --runes-pill-padding: 0.25em 0.8em;
+            --runes-tag-padding: 0.2em 0.55em;
             --runes-radius: 0.625rem;
             --runes-background: light-dark(#f6f5fb, #14121d);
             --runes-surface: light-dark(white, #211e2c);
