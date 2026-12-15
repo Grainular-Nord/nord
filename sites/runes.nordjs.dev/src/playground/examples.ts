@@ -1,5 +1,5 @@
 import { html, type ComponentFragment } from '@grainular/nord';
-import { Button, IconButton, Popover, type ButtonOptions } from '@grainular/runes';
+import { Button, IconButton, Pill, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -58,6 +58,17 @@ export const previews = {
         },
         (values) => ({ ...values, icon: html`<span aria-hidden="true">★</span>` }),
         IconButton,
+    ),
+    Pill: definePreview(
+        'Primitives',
+        {
+            children: { label: 'Label', initial: 'Draft' },
+            variant: { ...appearance.variant, initial: 'neutral' },
+            style: { label: 'Style', initial: 'soft', options: ['soft', 'solid', 'outline'] },
+            size: appearance.size,
+        },
+        (values) => values,
+        Pill,
     ),
     Popover: definePreview(
         'Interactables',
