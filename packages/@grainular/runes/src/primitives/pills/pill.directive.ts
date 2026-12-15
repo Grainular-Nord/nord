@@ -1,4 +1,4 @@
 import { variants } from '../../core/variants.helper';
-import type { PillVariants } from './pill.types';
+import type { DisplayVariants } from '../../core/tokens.types';
 
-export const pill = variants<PillVariants>('pill', { variant: 'neutral', style: 'soft', size: 'md' });
+export const pill = variants<DisplayVariants>('pill', { variant: 'neutral', style: 'soft', size: 'md' });
