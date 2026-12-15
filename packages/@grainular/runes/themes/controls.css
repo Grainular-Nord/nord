@@ -1,4 +1,16 @@
 @layer runes {
+    [data-rune='scroll-area'] {
+        min-inline-size: 0;
+        min-block-size: 0;
+        overflow: auto;
+        &[data-axis='x'] {
+            overflow-y: hidden;
+        }
+        &[data-axis='y'] {
+            overflow-x: hidden;
+        }
+    }
+
     @scope (:root:not([data-runes-theme]), [data-runes-theme='runes'], [data-runes-theme='aurora']) to ([data-runes-theme]) {
         :scope {
             color-scheme: light dark;
@@ -70,6 +82,9 @@
                 background: transparent;
                 border-color: color-mix(in srgb, var(--tone) 48%, transparent);
             }
+        }
+        [data-rune='scroll-area'] {
+            scrollbar-color: var(--runes-text-muted) transparent;
         }
         [data-rune='panel'] {
             box-sizing: border-box;

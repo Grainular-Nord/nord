@@ -17,17 +17,18 @@
 
 A primitive represents one control or visual element. It can enhance native HTML or give a small piece of information a consistent appearance. Offer a directive when consumers benefit from applying the same styling to their own markup.
 
-| Component                                           | Status      | Role and examples                                                                                          |
-| --------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| [Button](src/primitives/buttons/button.md)          | Implemented | `button` for actions, with `button()` for appearance                                                       |
-| [Link](src/primitives/links/link.md)                | Implemented | `a` with a real destination and `aria-current`, usable with any router, with `link()` for existing anchors |
-| [Badge](src/primitives/badges/badge.md)             | Implemented | `span` for a category, status or count; `shape: 'pill'` rounds it, with `badge()` for existing markup      |
-| Indicator                                           | Deferred    | Show presence or activity with a dot and a text alternative, such as “Online”                              |
-| [Kbd](src/primitives/keyboard/kbd.md)               | Implemented | Display a key or shortcut in a native `kbd` element, such as ⌘K for search                                 |
-| [Spinner](src/primitives/spinners/spinner.md)       | Implemented | `span` with `role="status"` and a hidden text label for work in progress                                   |
-| [Progress](src/primitives/progress/progress.md)     | Implemented | `progress` with determinate and indeterminate states                                                       |
-| [Separator](src/primitives/separators/separator.md) | Implemented | `hr` for a thematic break                                                                                  |
-| [Panel](src/primitives/panels/panel.md)             | Implemented | Neutral surface with optional padding                                                                      |
+| Component                                                | Status      | Role and examples                                                                                          |
+| -------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| [Button](src/primitives/buttons/button.md)               | Implemented | `button` for actions, with `button()` for appearance                                                       |
+| [Link](src/primitives/links/link.md)                     | Implemented | `a` with a real destination and `aria-current`, usable with any router, with `link()` for existing anchors |
+| [Badge](src/primitives/badges/badge.md)                  | Implemented | `span` for a category, status or count; `shape: 'pill'` rounds it, with `badge()` for existing markup      |
+| Indicator                                                | Deferred    | Show presence or activity with a dot and a text alternative, such as “Online”                              |
+| [Kbd](src/primitives/keyboard/kbd.md)                    | Implemented | Display a key or shortcut in a native `kbd` element, such as ⌘K for search                                 |
+| [Spinner](src/primitives/spinners/spinner.md)            | Implemented | `span` with `role="status"` and a hidden text label for work in progress                                   |
+| [Progress](src/primitives/progress/progress.md)          | Implemented | `progress` with determinate and indeterminate states                                                       |
+| [Separator](src/primitives/separators/separator.md)      | Implemented | `hr` for a thematic break                                                                                  |
+| [Panel](src/primitives/panels/panel.md)                  | Implemented | Neutral surface with optional padding                                                                      |
+| [ScrollArea](src/primitives/scroll-areas/scroll-area.md) | Implemented | Native scrolling along a configurable axis                                                                 |
 
 ## Composables
 
@@ -38,6 +39,8 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | ButtonGroup | Next     | Arrange related buttons while keeping each in the normal tab order                  |
 | Details     | Proposed | Pair a native `summary` trigger with collapsible content inside `details`           |
 | Card        | Proposed | Compose a heading, body, optional media and footer actions                          |
+| Empty       | Proposed | Compose empty-state content and an optional next action                             |
+| Item        | Proposed | Compose a row with optional media, description, and actions                         |
 | Callout     | Proposed | Present a titled note, warning or error with optional actions                       |
 | Avatar      | Proposed | Pair an image with initials or an icon fallback                                     |
 | Breadcrumbs | Proposed | Render ordered navigation links and identify the current page                       |

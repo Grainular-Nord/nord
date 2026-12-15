@@ -80,6 +80,13 @@
         background-color: var(--runes-surface);
         background-image: radial-gradient(var(--runes-border) 0.85px, transparent 1px);
         background-size: 16px 16px;
+        & [data-rune='scroll-area'] {
+            inline-size: min(100%, 16rem);
+            block-size: 5rem;
+            &[data-axis='x'] {
+                white-space: nowrap;
+            }
+        }
         & button {
             max-width: 100%;
             overflow-wrap: anywhere;

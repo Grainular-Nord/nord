@@ -31,3 +31,7 @@ export { createPopover } from './interactables/popover/popover.factory';
 export { Panel } from './primitives/panels/panel.component';
 export { panel } from './primitives/panels/panel.directive';
 export type { PanelOptions, PanelProps } from './primitives/panels/panel.types';
+
+export { ScrollArea } from './primitives/scroll-areas/scroll-area.component';
+export { scrollArea } from './primitives/scroll-areas/scroll-area.directive';
+export type { ScrollAreaOptions, ScrollAreaProps } from './primitives/scroll-areas/scroll-area.types';
