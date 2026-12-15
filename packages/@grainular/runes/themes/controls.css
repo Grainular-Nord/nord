@@ -1,0 +1,91 @@
+@layer runes {
+    @scope (:root:not([data-runes-theme]), [data-runes-theme='runes'], [data-runes-theme='aurora']) to ([data-runes-theme]) {
+        :scope {
+            color-scheme: light dark;
+        }
+        :scope[data-theme='light'],
+        [data-theme='light'] {
+            color-scheme: light;
+        }
+        :scope[data-theme='dark'],
+        [data-theme='dark'] {
+            color-scheme: dark;
+        }
+
+        :is([data-rune='button'], [data-rune='icon-button']) {
+            --tone: var(--runes-accent);
+            --height: var(--runes-control-height);
+            display: inline-flex;
+            box-sizing: border-box;
+            justify-content: center;
+            align-items: center;
+            vertical-align: middle;
+            gap: 0.45rem;
+            padding: 0 calc(var(--height) * 0.4);
+            min-height: var(--height);
+            border: 1px solid transparent;
+            border-radius: var(--runes-radius);
+            font: 550 0.875rem/1.3 var(--runes-font);
+            cursor: pointer;
+            text-decoration: none;
+            background: var(--tone);
+            color: var(--runes-background);
+            &[data-size='sm'] {
+                --height: calc(var(--runes-control-height) - 0.5rem);
+                font-size: 0.8125rem;
+            }
+            &[data-size='lg'] {
+                --height: calc(var(--runes-control-height) + 0.5rem);
+                font-size: 1rem;
+            }
+            &[data-variant='danger'] {
+                --tone: light-dark(#b7213b, #ff92a4);
+            }
+            &[data-variant='neutral'] {
+                --tone: var(--runes-text);
+            }
+            &[data-style='outline'],
+            &[data-style='ghost'] {
+                background: transparent;
+                color: var(--tone);
+            }
+            &[data-style='outline'] {
+                border-color: color-mix(in srgb, var(--tone) 40%, var(--runes-border));
+            }
+            &:hover:enabled,
+            &:any-link:hover {
+                background: color-mix(in srgb, var(--tone) 10%, transparent);
+                &[data-style='solid'] {
+                    background: color-mix(in srgb, var(--tone) 89%, var(--runes-text));
+                }
+            }
+            &:focus-visible {
+                outline: 2px solid var(--runes-accent);
+                outline-offset: 3px;
+            }
+            &:disabled {
+                opacity: 0.48;
+                cursor: not-allowed;
+            }
+            & svg {
+                width: 1.15em;
+                height: 1.15em;
+            }
+        }
+        [data-rune='icon-button'] {
+            width: var(--height);
+            padding: 0;
+        }
+        [data-rune='popover'] {
+            box-sizing: border-box;
+            max-width: min(24rem, 90vw);
+            max-height: 80dvh;
+            background: var(--runes-overlay);
+            color: var(--runes-text);
+            border: 1px solid var(--runes-border);
+            border-radius: var(--runes-radius);
+            padding: 1rem;
+            font: 400 0.9375rem/1.5 var(--runes-font);
+        }
+    }
+}
