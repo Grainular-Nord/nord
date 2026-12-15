@@ -13,10 +13,8 @@ The manual site deployment workflow publishes `dist/` to the dedicated directory
 
 ## Component pages
 
-Each component has a Markdown description next to its implementation in `packages/@grainular/runes/src/<category>/<domain>/`. Use the kebab-case component name, for example `primitives/buttons/button.md` for `Button`. Set `title` and `description` in frontmatter and begin the body with a level-two heading. Keep component-specific explanations, examples and accessibility notes there.
+Each component has a Markdown description next to its implementation in `packages/@grainular/runes/src/<category>/<domain>/`, for example `primitives/buttons/button.md`. Set `title` and `description` in frontmatter and begin the body with a level-two heading. Aurora's loader and sidebar both discover Markdown through `src/pages.ts`. The filename determines the route and component name (`icon-button.md` becomes `/icon-button` and `IconButton`). Slugs must be unique across categories.
 
-Register the preview in `src/playground/examples.ts`. The catalog derives each slug and sidebar group from the preview registry. Aurora expands `docs/[...]/index.md` through `src/components.loader.ts` at build time. The layout merges the description headings with the shared gallery heading. The gallery reads its columns and rows from the variant and style controls.
+To add interactive controls, create `src/playground/<slug>.preview.ts` in this site. Export a default `definePreview` with the fields, a function mapping them to props, and the component. An optional fourth argument supplies shorter labels for the gallery. See `button.preview.ts` for an example. Vite discovers these files automatically. A guide without a preview renders as documentation alone.
 
-Define the editable fields and map them to the component's props once. The same props drive the live preview, TypeScript example and experimental component tags. Open **Code** and use the syntax selector to switch. The selection stays in this browser when local storage is available. The selector only changes generated examples. Handwritten Markdown code fences remain unchanged.
-
-Run `npm test --workspace runes.nordjs.dev` after building the workspace packages. The tests compile the generated tags with the Nørd preprocessor and compare rendered HTML with TypeScript and the live example. The preprocessor runs only in tests.
+The site imports `@grainular/runes` by name. Rebuild the package after changing its implementation.

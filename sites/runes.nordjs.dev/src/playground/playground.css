@@ -190,11 +190,13 @@
     margin-block-start: var(--aurora-flow-space);
 }
 .component-gallery {
+    position: relative;
     container-type: inline-size;
     overflow-x: auto;
     & table {
         display: table;
         width: 100%;
+        min-width: 34rem;
         table-layout: fixed;
         background: var(--aurora-surface);
         border-radius: 0.65rem;

@@ -1,7 +1,8 @@
 import { derived, grain } from '@grainular/grains';
 import { html, on, $render } from '@grainular/nord';
 import { Button } from '@grainular/runes';
-import { previews, environment, readValues, source, type Name, type Values } from './examples';
+import { previewFor } from './preview';
+import { environment, readValues, source, type Values } from './examples';
 
 const labels: Record<string, string> = { sm: 'Small', md: 'Medium', lg: 'Large' };
 const syntaxKey = 'runes.example.syntax';
@@ -13,8 +14,8 @@ const prefersTags = () => {
     }
 };
 
-export default function Playground({ name }: { name: Name }) {
-    const preview = previews[name];
+export default function Playground({ name, slug }: { name: string; slug: string }) {
+    const preview = previewFor(slug)!;
     const query = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
     const props = grain(readValues(preview.fields, query));
     const settings = grain(readValues(environment, query));

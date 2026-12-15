@@ -1,4 +1,4 @@
-import { navigation } from './src/catalog';
+import { navigation } from './src/pages';
 import { defineConfig } from '@grainular/aurora';
 import '@grainular/runes/themes/aurora.css';
 import '@grainular/runes/themes/runes.css';
@@ -15,7 +15,7 @@ export default defineConfig({
                 { path: '/themes', label: 'Themes' },
             ],
         },
-        ...navigation,
+        ...navigation(),
     ],
     components: [
         { name: 'StyleGallery', client: false, component: () => import('./src/gallery') },
@@ -24,8 +24,8 @@ export default defineConfig({
         { name: 'Playground', client: true, component: () => import('./src/playground') },
     ],
     layouts: [
-        { name: 'component', layout: () => import('./src/component') },
-        { name: 'landing', layout: () => import('./src/landing') },
+        { name: 'component', layout: () => import('./src/layouts/component') },
+        { name: 'landing', layout: () => import('./src/layouts/landing') },
     ],
     search: true,
     page: { language: 'en', themeColor: '#171717', head: '<link rel="icon" href="/rune.svg" type="image/svg+xml" />' },

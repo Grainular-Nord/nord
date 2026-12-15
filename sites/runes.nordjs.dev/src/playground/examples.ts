@@ -1,5 +1,4 @@
 import type { ComponentFragment } from '@grainular/nord';
-import { Button, Badge, Link, Spinner, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -11,17 +10,23 @@ type Value<F extends Field> = F extends { options: readonly (infer T)[] }
     : F['initial'] extends boolean
       ? boolean
       : string;
-type Props = Record<string, string | boolean | ComponentFragment | ButtonOptions>;
+type Props = Record<string, unknown>;
 
-function definePreview<const F extends Fields, P extends object>(
-    category: 'Primitives' | 'Interactables',
+export type Preview = {
+    fields: Fields;
+    gallery: Values;
+    example(values: Values, id?: string): { props: Props; render: () => ComponentFragment };
+};
+
+export function definePreview<const F extends Fields, P extends object>(
     fields: F,
     props: (values: { [K in keyof F]: Value<F[K]> }, id: string) => P,
     component: (props: P) => ComponentFragment,
-) {
+    gallery: Values = {},
+): Preview {
     return {
-        category,
-        fields: fields as Fields,
+        gallery,
+        fields,
         example(values: Values, id = 'revision-help') {
             const args = props(values as { [K in keyof F]: Value<F[K]> }, id);
             return { props: args as Props, render: () => component(args) };
@@ -29,75 +34,11 @@ function definePreview<const F extends Fields, P extends object>(
     };
 }
 
-const appearance = {
+export const appearance = {
     variant: { label: 'Variant', initial: 'primary', options: ['primary', 'neutral', 'danger', 'success', 'warning'] },
     style: { label: 'Style', initial: 'solid', options: ['solid', 'outline', 'ghost'] },
     size: { label: 'Size', initial: 'md', options: ['sm', 'md', 'lg'] },
 } as const;
-const disabled = { label: 'Disabled', initial: false } as const;
-
-const badgeFields = {
-    children: { label: 'Label', initial: 'Draft' },
-    variant: { ...appearance.variant, initial: 'neutral' },
-    style: { label: 'Style', initial: 'soft', options: ['soft', 'solid', 'outline'] },
-    size: appearance.size,
-    shape: { label: 'Shape', initial: 'default', options: ['default', 'pill'] },
-} as const;
-
-export const previews = {
-    Button: definePreview(
-        'Primitives',
-        {
-            children: { label: 'Label', initial: 'Save changes' },
-            shape: { label: 'Shape', initial: 'default', options: ['default', 'icon'] },
-            ...appearance,
-            disabled,
-        },
-        ({ shape, children, ...options }) =>
-            shape === 'icon'
-                ? { ...options, shape, label: children.trim() || 'Save changes', children: '✓' }
-                : { ...options, children },
-        Button,
-    ),
-    Link: definePreview(
-        'Primitives',
-        {
-            children: { label: 'Label', initial: 'Getting started' },
-            variant: appearance.variant,
-            underline: { label: 'Underline', initial: 'always', options: ['always', 'hover'] },
-            current: { label: 'Current page', initial: false },
-        },
-        ({ current, ...values }) => ({
-            ...values,
-            href: '#getting-started',
-            ...(current ? { current: 'page' as const } : {}),
-        }),
-        Link,
-    ),
-    Spinner: definePreview(
-        'Primitives',
-        {
-            label: { label: 'Label', initial: 'Saving changes' },
-            variant: appearance.variant,
-            size: appearance.size,
-        },
-        (values) => values,
-        Spinner,
-    ),
-    Badge: definePreview('Primitives', badgeFields, (values) => values, Badge),
-    Popover: definePreview(
-        'Interactables',
-        {
-            trigger: { label: 'Trigger', initial: 'About revisions' },
-            children: { label: 'Content', initial: 'Saving creates a new revision.' },
-            ...appearance,
-        },
-        ({ trigger, children, ...appearance }, id) => ({ id, trigger, children, appearance }),
-        Popover,
-    ),
-};
-
-export type Name = keyof typeof previews;
 export const environment = {
     theme: { label: 'Theme', initial: 'runes', options: ['runes', 'aurora', 'headless'] },
     mode: { label: 'Appearance', initial: 'system', options: ['system', 'light', 'dark'] },
@@ -117,13 +58,15 @@ export function readValues(fields: Fields, query = new URLSearchParams()): Value
 
 // Both syntaxes serialize the same props passed to the live component.
 // Only trusted, static icon fragments become markup. Use interpolation for anything that could alter a template or its markup.
-export function source(name: Name, props: Props, tags: boolean, theme: string) {
+export function source(name: string, props: Props, tags: boolean, theme: string) {
     const imports = [`import { ${name} } from '@grainular/runes';`];
     if (tags) imports.unshift("import { html } from '@grainular/nord';");
     if (theme !== 'headless') imports.push(`import '@grainular/runes/themes/${theme}.css';`);
     const args = Object.entries(props).map(([key, value]) => {
         const expression =
-            typeof value === 'object' && 'render' in value ? 'html`' + value.render() + '`' : JSON.stringify(value);
+            typeof value === 'object' && value !== null && 'render' in value && typeof value.render === 'function'
+                ? 'html`' + value.render() + '`'
+                : JSON.stringify(value);
         return [key, expression] as const;
     });
     let body: string;

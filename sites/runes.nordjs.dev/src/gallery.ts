@@ -1,9 +1,12 @@
 import { html } from '@grainular/nord';
+import { previewFor } from './playground/preview';
 import { currentComponent } from './guide';
 import { readValues } from './playground/examples';
 
 export default () => {
-    const { fields, example, name } = currentComponent();
+    const preview = previewFor(currentComponent().slug);
+    if (!preview) return html``;
+    const { fields, example, gallery } = preview;
     const defaults = readValues(fields);
     const variants = fields.variant?.options ?? [];
     const rows = fields.style ? 'style' : fields.underline ? 'underline' : 'size';
@@ -24,12 +27,10 @@ export default () => {
                             ${variants.map((variant) => {
                                 const values: Record<string, string | boolean> = {
                                     ...defaults,
+                                    ...gallery,
                                     [rows]: style,
                                     variant,
                                 };
-                                if (name === 'Button') values.children = 'Save';
-                                if (name === 'Link') values.children = 'Docs';
-                                if (name === 'Popover') values.trigger = 'Info';
                                 return html`<td>${example(values, 'gallery-' + style + '-' + variant).render()}</td>`;
                             })}
                         </tr>`,
