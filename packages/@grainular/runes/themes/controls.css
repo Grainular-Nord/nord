@@ -71,6 +71,18 @@
                 border-color: color-mix(in srgb, var(--tone) 48%, transparent);
             }
         }
+        [data-rune='panel'] {
+            box-sizing: border-box;
+            min-inline-size: 0;
+            border: 1px solid var(--runes-border);
+            border-radius: var(--runes-radius);
+            background: var(--runes-surface);
+            color: var(--runes-text);
+            padding: var(--runes-panel-padding, 1rem);
+            &[data-padding='none'] {
+                padding: 0;
+            }
+        }
         [data-rune='separator'] {
             box-sizing: border-box;
             margin: 0;

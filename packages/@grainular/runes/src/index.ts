@@ -27,3 +27,7 @@ export type { BadgeOptions } from './primitives/badges/badge.types';
 
 export { Popover, type PopoverProps } from './interactables/popover/popover.component';
 export { createPopover } from './interactables/popover/popover.factory';
+
+export { Panel } from './primitives/panels/panel.component';
+export { panel } from './primitives/panels/panel.directive';
+export type { PanelOptions, PanelProps } from './primitives/panels/panel.types';
