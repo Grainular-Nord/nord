@@ -35,11 +35,29 @@ export default function Playground({ name, playground }: { name: string; playgro
         html`${Object.entries(fields).map(([key, field]) => {
             const update = (event: Event) => {
                 const input = event.currentTarget as HTMLInputElement;
-                const value = input.type === 'checkbox' ? input.checked : input.value;
+                const value =
+                    input.type === 'checkbox'
+                        ? input.checked
+                        : input.type === 'range'
+                          ? input.valueAsNumber
+                          : input.value;
                 values.update((previous) => ({ ...previous, [key]: value }));
                 refresh();
             };
             const value = values()[key];
+            if ('min' in field)
+                return html`<label class="lab-range"
+                    >${field.label}
+                    <input
+                        type="range"
+                        name="${key}"
+                        min="${field.min}"
+                        max="${field.max}"
+                        value="${value}"
+                        ${on('input', update)}
+                    />
+                    <span>${derived(values, (current) => String(current[key]))}</span>
+                </label>`;
             if (typeof value === 'boolean')
                 return html`<label class="check"
                     >${field.label} <input type="checkbox" name="${key}" checked="${value}" ${on('change', update)}

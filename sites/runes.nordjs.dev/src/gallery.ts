@@ -26,7 +26,7 @@ export default () => {
                         html`<tr>
                             <th scope="row">${style}</th>
                             ${variants.map((variant) => {
-                                const values: Record<string, string | boolean> = {
+                                const values = {
                                     ...defaults,
                                     ...gallery,
                                     [rows]: style,

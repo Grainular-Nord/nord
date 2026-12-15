@@ -15,6 +15,22 @@ export function galleryRows({ fields }: PlaygroundConfig) {
     return ['style', 'underline', 'size'].find((key) => fields[key]?.options);
 }
 
+function validField(field: Fields[string], fields: Fields) {
+    if (!field?.label) return false;
+    if ('min' in field) {
+        const { min, initial, max } = field;
+        return [min, initial, max].every(Number.isInteger) && min <= initial && initial <= max;
+    }
+    if (typeof field.initial === 'boolean')
+        return !('omit' in field) || (typeof field.omit === 'string' && Object.hasOwn(fields, field.omit));
+    if (typeof field.initial !== 'string') return false;
+    const { options } = field;
+    return (
+        options === undefined ||
+        (Array.isArray(options) && options.every((item) => typeof item === 'string') && options.includes(field.initial))
+    );
+}
+
 export function previewFor(name: string, { fields, gallery, props, groups, icon }: PlaygroundConfig) {
     const component = Runes[name as keyof typeof Runes] as (props: Record<string, unknown>) => ComponentFragment;
     if (!Object.hasOwn(Runes, name) || !/^[A-Z]/.test(name) || typeof component !== 'function')
@@ -23,22 +39,17 @@ export function previewFor(name: string, { fields, gallery, props, groups, icon 
     if (!fields || typeof fields !== 'object' || Array.isArray(fields))
         throw new Error(name + ' requires playground.fields');
     for (const [key, field] of Object.entries(fields)) {
-        if (
-            !field?.label ||
-            !['string', 'boolean'].includes(typeof field.initial) ||
-            (field.options !== undefined &&
-                (!Array.isArray(field.options) ||
-                    !field.options.every((value) => typeof value === 'string') ||
-                    !field.options.includes(field.initial)))
-        )
-            throw new Error(name + ': invalid playground field ' + key);
+        if (!validField(field, fields)) throw new Error(name + ': invalid playground field ' + key);
     }
 
     function example(values: Values, id?: string) {
         const args: Record<string, unknown> = { ...props, ...values };
         if (id && props?.id) args.id = id;
         for (const [key, field] of Object.entries(fields)) {
-            if ('checked' in field) {
+            if ('omit' in field && field.omit) {
+                delete args[key];
+                if (values[key]) delete args[field.omit];
+            } else if ('checked' in field) {
                 if (values[key]) args[key] = field.checked;
                 else delete args[key];
             }

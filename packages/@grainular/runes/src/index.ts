@@ -9,6 +9,10 @@ export type { LinkOptions, LinkProps } from './primitives/links/link.types';
 export { Spinner } from './primitives/spinners/spinner.component';
 export type { SpinnerProps } from './primitives/spinners/spinner.types';
 
+export { Progress } from './primitives/progress/progress.component';
+export { progress } from './primitives/progress/progress.directive';
+export type { ProgressOptions, ProgressProps } from './primitives/progress/progress.types';
+
 export { Badge, type BadgeProps } from './primitives/badges/badge.component';
 export { badge } from './primitives/badges/badge.directive';
 export type { BadgeOptions } from './primitives/badges/badge.types';

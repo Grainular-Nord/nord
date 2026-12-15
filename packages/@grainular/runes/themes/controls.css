@@ -12,7 +12,13 @@
             color-scheme: dark;
         }
 
-        :is([data-rune='button'], [data-rune='badge'], [data-rune='link'], [data-rune='spinner']) {
+        :is(
+            [data-rune='button'],
+            [data-rune='badge'],
+            [data-rune='link'],
+            [data-rune='spinner'],
+            [data-rune='progress']
+        ) {
             --tone: var(--runes-accent);
             &[data-variant='danger'] {
                 --tone: light-dark(#b7213b, #ff92a4);
@@ -84,6 +90,44 @@
             }
             &[aria-current='page'] {
                 font-weight: 650;
+            }
+        }
+        progress[data-rune='progress'] {
+            inline-size: 16rem;
+            max-inline-size: 100%;
+            block-size: 0.5rem;
+            vertical-align: middle;
+            accent-color: var(--tone);
+            &[data-size='sm'] {
+                block-size: 0.25rem;
+            }
+            &[data-size='lg'] {
+                block-size: 0.75rem;
+            }
+            @media (forced-colors: none) {
+                appearance: none;
+                border: 0;
+                border-radius: 999px;
+                overflow: hidden;
+                background: var(--runes-border);
+                &::-webkit-progress-bar {
+                    background: transparent;
+                }
+                &::-webkit-progress-value {
+                    background: var(--tone);
+                }
+                &::-moz-progress-bar {
+                    background: var(--tone);
+                }
+                &:indeterminate {
+                    background: linear-gradient(var(--tone) 0 0) center / 35% 100% no-repeat var(--runes-border);
+                    &::-moz-progress-bar {
+                        background: transparent;
+                    }
+                    @media (prefers-reduced-motion: no-preference) {
+                        animation: runes-progress 1.2s ease-in-out infinite alternate;
+                    }
+                }
             }
         }
         [data-rune='spinner'] {
@@ -191,5 +235,13 @@
 @keyframes runes-spin {
     to {
         transform: rotate(360deg);
+    }
+}
+@keyframes runes-progress {
+    from {
+        background-position-x: 0%;
+    }
+    to {
+        background-position-x: 100%;
     }
 }

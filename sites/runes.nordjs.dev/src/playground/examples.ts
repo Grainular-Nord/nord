@@ -1,8 +1,9 @@
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
-    | { label: string; initial: boolean; checked?: string; options?: never };
+    | { label: string; initial: boolean; checked?: string; omit?: string; options?: never }
+    | { label: string; initial: number; min: number; max: number; options?: never };
 export type Fields = Record<string, Field>;
-export type Values = Record<string, string | boolean>;
+export type Values = Record<string, string | boolean | number>;
 type Props = Record<string, unknown>;
 
 export const environment = {
@@ -16,6 +17,15 @@ export function readValues(fields: Fields, query = new URLSearchParams()): Value
             const raw = query.get(key);
             if (raw === null) return [key, field.initial];
             if (typeof field.initial === 'boolean') return [key, raw === 'true'];
+            if ('min' in field) {
+                const number = Number(raw);
+                return [
+                    key,
+                    raw.trim() && Number.isInteger(number) && number >= field.min && number <= field.max
+                        ? number
+                        : field.initial,
+                ];
+            }
             if ('options' in field && field.options && !field.options.includes(raw)) return [key, field.initial];
             return [key, raw.slice(0, 120)];
         }),

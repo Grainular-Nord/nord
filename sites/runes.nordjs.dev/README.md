@@ -26,7 +26,7 @@ playground:
         disabled: { label: Disabled, initial: false }
 ```
 
-Fields map directly to props. A boolean creates a checkbox, a list of options creates a select, and other strings create text inputs. Set `checked` on a checkbox to pass a specific value when selected and omit the prop otherwise. Use `props` for fixed values and `groups` to nest fields under a prop, as in `popover.md`. The `icon` setting supplies the glyph for icon shape and turns the text into its accessible label.
+Fields map directly to props. A boolean creates a checkbox, a list of options creates a select, and other strings create text inputs. An integer with `min` and `max` creates a slider. A checkbox with `omit: value` removes the `value` prop when checked and keeps the slider position for later. Set `checked` on a checkbox to pass a specific value when selected and omit the prop otherwise. Use `props` for fixed values and `groups` to nest fields under a prop, as in `popover.md`. The `icon` setting supplies the glyph for icon shape and turns the text into its accessible label.
 
 The gallery pairs `variant` with `style`, `underline` or `size` when available. Set `gallery` to override field defaults in the table.
 

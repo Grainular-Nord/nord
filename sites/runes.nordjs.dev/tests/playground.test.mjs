@@ -62,6 +62,18 @@ test('the guide controls icon labels, optional link attributes and grouped popov
     assert.ok(!('variant' in props));
 });
 
+test('progress links preserve zero, reject invalid values and omit the value when indeterminate', () => {
+    const preview = previewFor('Progress', configFor('progress'));
+    const props = (query) => preview.example(readValues(preview.fields, new URLSearchParams(query))).props;
+    assert.equal(props('value=0').value, 0);
+    assert.equal(props('value=100').value, 100);
+    for (const value of ['-1', '101', 'NaN', '']) assert.equal(props('value=' + value).value, 65);
+    const unknown = props('value=42&indeterminate=true');
+    assert.ok(!('value' in unknown));
+    assert.ok(!('indeterminate' in unknown));
+    assert.equal(unknown.max, 100);
+});
+
 for (const { name, slug } of componentPages()) {
     const config = configFor(slug);
     if (!config) continue;
@@ -70,6 +82,7 @@ for (const { name, slug } of componentPages()) {
         const text = 'Save "${amount}" & <more> `';
         for (const query of [
             new URLSearchParams(),
+            new URLSearchParams({ indeterminate: 'true' }),
             new URLSearchParams({
                 children: text,
                 trigger: text,

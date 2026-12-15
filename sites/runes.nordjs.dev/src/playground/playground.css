@@ -122,6 +122,15 @@
         background: var(--aurora-overlay);
         font: inherit;
     }
+    & .lab-range {
+        grid-template-columns: auto 1fr 3ch;
+        font-variant-numeric: tabular-nums;
+        & input {
+            width: 100%;
+            padding: 0;
+            accent-color: var(--runes-accent);
+        }
+    }
     & input[type='checkbox'] {
         margin: 0;
         justify-self: end;
