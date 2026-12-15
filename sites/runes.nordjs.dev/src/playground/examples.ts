@@ -1,5 +1,5 @@
 import type { ComponentFragment } from '@grainular/nord';
-import { Button, Pill, Tag, Popover, type ButtonOptions } from '@grainular/runes';
+import { Button, Pill, Tag, Badge, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -61,6 +61,7 @@ export const previews = {
     ),
     Pill: definePreview('Primitives', displayFields('Draft', 'soft'), (values) => values, Pill),
     Tag: definePreview('Primitives', displayFields('CSS', 'outline'), (values) => values, Tag),
+    Badge: definePreview('Primitives', displayFields('3', 'outline'), (values) => values, Badge),
     Popover: definePreview(
         'Interactables',
         {

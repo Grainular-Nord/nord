@@ -10,5 +10,9 @@ export { Tag, type TagProps } from './primitives/tags/tag.component';
 export { tag } from './primitives/tags/tag.directive';
 export type { TagOptions } from './primitives/tags/tag.types';
 
+export { Badge, type BadgeProps } from './primitives/badges/badge.component';
+export { badge } from './primitives/badges/badge.directive';
+export type { BadgeOptions } from './primitives/badges/badge.types';
+
 export { Popover, type PopoverProps } from './interactables/popover/popover.component';
 export { createPopover } from './interactables/popover/popover.factory';

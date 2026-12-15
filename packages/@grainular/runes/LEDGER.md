@@ -17,18 +17,18 @@
 
 A primitive represents one control or visual element. It can enhance native HTML or give a small piece of information a consistent appearance. Offer a directive when consumers benefit from applying the same styling to their own markup.
 
-| Component                                  | Status      | Role and examples                                                                 |
-| ------------------------------------------ | ----------- | --------------------------------------------------------------------------------- |
-| [Button](src/primitives/buttons/button.md) | Implemented | `button` for actions, with `button()` for appearance                              |
-| Link                                       | Next        | `a` with a real destination, usable with any router                               |
-| [Pill](src/primitives/pills/pill.md)       | Implemented | `span` for a short status, with `pill()` for existing markup                      |
-| [Tag](src/primitives/tags/tag.md)          | Implemented | `span` for a category or topic, with `tag()` for existing markup                  |
-| Badge                                      | Proposed    | Attach a count or marker to another element, such as an unread count beside Inbox |
-| Indicator                                  | Proposed    | Show presence or activity with a dot and a text alternative, such as “Online”     |
-| Kbd                                        | Proposed    | Display a key or shortcut in a native `kbd` element, such as ⌘K for search        |
-| Spinner                                    | Proposed    | Indicate ongoing work, such as a save in progress                                 |
-| Progress                                   | Proposed    | `progress` with determinate and indeterminate states                              |
-| Separator                                  | Proposed    | `hr` for a thematic break                                                         |
+| Component                                  | Status      | Role and examples                                                             |
+| ------------------------------------------ | ----------- | ----------------------------------------------------------------------------- |
+| [Button](src/primitives/buttons/button.md) | Implemented | `button` for actions, with `button()` for appearance                          |
+| Link                                       | Next        | `a` with a real destination, usable with any router                           |
+| [Pill](src/primitives/pills/pill.md)       | Implemented | `span` for a short status, with `pill()` for existing markup                  |
+| [Tag](src/primitives/tags/tag.md)          | Implemented | `span` for a category or topic, with `tag()` for existing markup              |
+| [Badge](src/primitives/badges/badge.md)    | Implemented | Display a count or marker alongside another element                           |
+| Indicator                                  | Proposed    | Show presence or activity with a dot and a text alternative, such as “Online” |
+| Kbd                                        | Proposed    | Display a key or shortcut in a native `kbd` element, such as ⌘K for search    |
+| Spinner                                    | Proposed    | Indicate ongoing work, such as a save in progress                             |
+| Progress                                   | Proposed    | `progress` with determinate and indeterminate states                          |
+| Separator                                  | Proposed    | `hr` for a thematic break                                                     |
 
 ## Composables
 
