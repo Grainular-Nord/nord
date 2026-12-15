@@ -158,7 +158,7 @@ export type AuroraConfig = {
     components?: AuroraComponentDefinition[];
     /** Additional or replacement layouts selectable from Markdown frontmatter. */
     layouts?: AuroraLayoutDefinition[];
-    /** Overrides for the header and footer rendered around every page. */
+    /** Site-wide slots include header, headerActions and footer. */
     slots?: AuroraSlots;
     /** Generates the search index and renders the built-in search island on the `docs` layout. Off by default. */
     search?: boolean;

@@ -21,7 +21,7 @@ export const App = ({ content, lastUpdated, layouts, meta, slots }: AppProps) =>
         <div class="aurora-app">
             <a class="aurora-skip-link" href="#aurora-main-content">Skip to main content</a>
             <div class="aurora-background" aria-hidden="true"></div>
-            ${slots?.header?.({}) ?? Header()}
+            ${slots?.header?.({}) ?? Header({ actions: slots?.headerActions?.({}) })}
             <button
                 class="aurora-navigation-backdrop"
                 type="button"

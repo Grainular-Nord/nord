@@ -126,6 +126,19 @@ layouts: [
 
 ## Header and footer
 
+Use `slots.headerActions` to insert a control before the built-in appearance toggle on every page. This slot belongs to the default header. A custom `slots.header` takes over the entire header.
+
+```ts
+export default defineConfig({
+    slots: {
+        headerActions: {
+            client: true,
+            component: () => import('./src/components/theme-picker'),
+        },
+    },
+});
+```
+
 The header and footer are not part of any layout — they wrap every page, regardless of which layout it selects — so they are overridden through a top-level `slots` field instead of a layout's own `slots`.
 
 ```ts title="aurora.config.ts"
