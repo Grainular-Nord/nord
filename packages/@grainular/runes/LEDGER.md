@@ -44,7 +44,7 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | Component                                                    | Status      | Parts and responsibility                                                            |
 | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
 | [ButtonGroup](src/composables/button-groups/button-group.md) | Implemented | Join related buttons while keeping each in the normal tab order                     |
-| Details                                                      | Proposed    | Pair a native `summary` trigger with collapsible content inside `details`           |
+| [Details](src/composables/details/details.md)                | Implemented | Pair a native `summary` trigger with collapsible content inside `details`           |
 | Card                                                         | Proposed    | Compose a heading, body, optional media and footer actions                          |
 | Empty                                                        | Proposed    | Compose empty-state content and an optional next action                             |
 | Item                                                         | Proposed    | Compose a row with optional media, description, and actions                         |

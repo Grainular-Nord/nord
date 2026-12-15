@@ -46,3 +46,7 @@ export { visuallyHidden } from './core/accessibility/visually-hidden.directive';
 export { ButtonGroup } from './composables/button-groups/button-group.component';
 export { buttonGroup } from './composables/button-groups/button-group.directive';
 export type { ButtonGroupOptions, ButtonGroupProps } from './composables/button-groups/button-group.types';
+
+export { Details } from './composables/details/details.component';
+export { details } from './composables/details/details.directive';
+export type { DetailsOptions, DetailsProps } from './composables/details/details.types';
