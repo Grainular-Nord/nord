@@ -2,16 +2,13 @@
 import { grain } from '@grainular/grains';
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Details, DetailsContent, DetailsSummary, details } from '../../src';
+import { Details, details } from '../../src';
 import { render } from '../helpers/render';
 
-const parts = (summary = 'Shipping', content = 'Two days') => [
-    DetailsSummary({ children: summary }),
-    DetailsContent({ children: content }),
-];
+const slots = { summary: 'Shipping', children: 'Two days' };
 
-it('renders a native disclosure from its parts', () => {
-    const host = render(() => Details({ children: parts() }));
+it('renders a native disclosure with summary and content slots', () => {
+    const host = render(() => Details(slots));
     const element = host.querySelector('details')!;
     expect(element.getAttribute('data-rune')).toBe('details');
     expect(element.getAttribute('data-style')).toBe('outline');
@@ -21,22 +18,20 @@ it('renders a native disclosure from its parts', () => {
     expect(element.querySelector('[data-part="content"]')?.textContent).toBe('Two days');
 });
 
-it('accepts markup in the summary', () => {
+it('accepts markup and lists of fragments in both slots', () => {
     const host = render(() =>
         Details({
-            children: html`${DetailsSummary({ children: html`<b>Bold</b>` })}${DetailsContent({ children: 'x' })}`,
+            summary: [html`<b>Bold</b>`, html` text`],
+            children: [html`<p>One</p>`, html`<p>Two</p>`],
         }),
     );
     expect(host.querySelector('summary > b')?.textContent).toBe('Bold');
+    expect([...host.querySelectorAll('[data-part="content"] p')].map((p) => p.textContent)).toEqual(['One', 'Two']);
 });
 
 it('supports an initial open state and exclusive groups', () => {
     const host = render(
-        () =>
-            html`${Details({ open: true, name: 'faq', children: parts('A') })}${Details({
-                name: 'faq',
-                children: parts('B'),
-            })}`,
+        () => html`${Details({ ...slots, open: true, name: 'faq' })}${Details({ ...slots, name: 'faq' })}`,
     );
     const [first, second] = [...host.querySelectorAll('details')];
     expect(first!.hasAttribute('open')).toBe(true);
@@ -50,7 +45,7 @@ it('updates open and style in place for both APIs', () => {
     const host = document.createElement('div');
     const dispose = mount(
         () =>
-            html`${Details({ open, style, children: parts() })}
+            html`${Details({ ...slots, open, style })}
                 <details ${details({ open, style })}><summary>B</summary></details>`,
         { to: host },
     );
@@ -68,7 +63,7 @@ it('updates open and style in place for both APIs', () => {
 it('reports toggles through onToggle', () => {
     const calls: boolean[] = [];
     const host = document.createElement('div');
-    const dispose = mount(() => Details({ children: parts(), onToggle: (open) => calls.push(open) }), { to: host });
+    const dispose = mount(() => Details({ ...slots, onToggle: (open) => calls.push(open) }), { to: host });
     const element = host.querySelector('details')!;
     element.open = true;
     element.dispatchEvent(new Event('toggle'));
@@ -81,7 +76,7 @@ it('reports toggles through onToggle', () => {
 
 it('renders no stray output when onToggle is omitted', () => {
     const host = document.createElement('div');
-    const dispose = mount(() => Details({ open: false, children: parts() }), { to: host });
+    const dispose = mount(() => Details({ ...slots, open: false }), { to: host });
     const element = host.querySelector('details')!;
     expect(element.getAttributeNames().sort()).toEqual(['data-rune', 'data-style']);
     expect(host.innerHTML).not.toMatch(/&gt;/);

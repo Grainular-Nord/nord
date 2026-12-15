@@ -117,6 +117,52 @@
                 padding: 0;
             }
         }
+        [data-rune='card'] {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            min-inline-size: 0;
+            overflow: hidden;
+            border: 1px solid var(--runes-border);
+            border-radius: var(--runes-radius);
+            background: var(--runes-surface);
+            color: var(--runes-text);
+            > [data-part='media'] {
+                display: block;
+                & > img,
+                & > video {
+                    display: block;
+                    inline-size: 100%;
+                    block-size: auto;
+                }
+            }
+            > [data-part='header'] {
+                padding: 1rem 1rem 0;
+                font-weight: 600;
+                & :is(h1, h2, h3, h4, h5, h6) {
+                    margin: 0;
+                    font: inherit;
+                }
+            }
+            > [data-part='content'] {
+                padding: 1rem;
+                flex: 1;
+                color: var(--runes-text-muted);
+            }
+            > [data-part='header'] + [data-part='content'] {
+                padding-block-start: 0.5rem;
+            }
+            > [data-part='footer'] {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0 1rem 1rem;
+            }
+            > :not([data-part='content']) + [data-part='footer'] {
+                padding-block-start: 1rem;
+            }
+        }
         [data-rune='details'] {
             box-sizing: border-box;
             min-inline-size: 0;

@@ -3,30 +3,38 @@ title: Details
 description: Show and hide related content with a native disclosure.
 playground:
     fields:
+        summary: { label: Summary, initial: Shipping and returns }
+        children: { label: Content, initial: Orders ship within two business days. Returns are free for 30 days. }
         style: { label: Style, initial: outline, options: [outline, ghost] }
         open: { label: Open, initial: false }
-    children:
-        - component: DetailsSummary
-          props: { children: Shipping and returns }
-        - component: DetailsContent
-          props: { children: Orders ship within two business days. Returns are free for 30 days. }
 ---
 
 ## Usage
 
 Use `Details` for secondary content that people can skip, such as an FAQ answer or advanced options. It renders a native `details` element, so the browser handles toggling, the keyboard and the expanded state without any script, even in static HTML.
 
-Compose it from its parts. Put `DetailsSummary` first, because the browser uses the first `summary` as the toggle. Put everything else in `DetailsContent`. Both parts take any markup, so the summary can hold an icon or a `Badge`.
+`summary` is the always-visible label and `children` is the hidden content. Both take text, a fragment or a list of fragments, so the summary can hold an icon or a `Badge`.
 
 ```ts
-import { Details, DetailsContent, DetailsSummary } from '@grainular/runes';
+import { Details } from '@grainular/runes';
 
 export const Shipping = () =>
     Details({
-        children: [
-            DetailsSummary({ children: 'Shipping and returns' }),
-            DetailsContent({ children: 'Orders ship within two business days. Returns are free for 30 days.' }),
-        ],
+        summary: 'Shipping and returns',
+        children: 'Orders ship within two business days. Returns are free for 30 days.',
+    });
+```
+
+Pass a list of fragments as `children` for richer content.
+
+```ts
+import { html } from '@grainular/nord';
+import { Badge, Details } from '@grainular/runes';
+
+export const Release = () =>
+    Details({
+        summary: [html`Release notes `, Badge({ children: 'New', variant: 'success', size: 'sm' })],
+        children: [html`<p>Fixed a focus bug in the date picker.</p>`, html`<p>Faster first paint.</p>`],
     });
 ```
 
@@ -34,19 +42,12 @@ The summary is the only visible label while the content is hidden, so make it de
 
 ```ts
 import { grain } from '@grainular/grains';
-import { Details, DetailsContent, DetailsSummary } from '@grainular/runes';
+import { Details } from '@grainular/runes';
 
 const open = grain(false);
 
 export const Advanced = () =>
-    Details({
-        open,
-        onToggle: open.set,
-        children: [
-            DetailsSummary({ children: 'Advanced options' }),
-            DetailsContent({ children: 'Retry limit, timeouts.' }),
-        ],
-    });
+    Details({ summary: 'Advanced options', open, onToggle: open.set, children: 'Retry limit, timeouts.' });
 ```
 
 Use `style: 'ghost'` to drop the border, for example inside a `Panel`.
@@ -57,23 +58,11 @@ Give several `Details` the same `name` and the browser keeps one open at a time,
 
 ```ts
 import { html } from '@grainular/nord';
-import { Details, DetailsContent, DetailsSummary } from '@grainular/runes';
+import { Details } from '@grainular/runes';
 
 export const Faq = () => html`
-    ${Details({
-        name: 'faq',
-        children: [
-            DetailsSummary({ children: 'Can I change my plan?' }),
-            DetailsContent({ children: 'Yes, at any time.' }),
-        ],
-    })}
-    ${Details({
-        name: 'faq',
-        children: [
-            DetailsSummary({ children: 'Do you offer refunds?' }),
-            DetailsContent({ children: 'Within 30 days.' }),
-        ],
-    })}
+    ${Details({ name: 'faq', summary: 'Can I change my plan?', children: 'Yes, at any time.' })}
+    ${Details({ name: 'faq', summary: 'Do you offer refunds?', children: 'Within 30 days.' })}
 `;
 ```
 
