@@ -15,16 +15,22 @@
 
 ## Primitives
 
-A primitive enhances one native element. Provide a ready-made component and a directive for consumers who own the markup. Preserve native form and keyboard behavior.
+A primitive represents one control or visual element. It can enhance native HTML or give a small piece of information a consistent appearance. Offer a directive when consumers benefit from applying the same styling to their own markup.
 
-| Component                                           | Status      | Native element and scope                                             |
-| --------------------------------------------------- | ----------- | -------------------------------------------------------------------- |
-| [Button](src/primitives/buttons/button.md)          | Implemented | `button` for actions, with `button()` for appearance                 |
-| [IconButton](src/primitives/buttons/icon-button.md) | Implemented | `button` with an accessible name and icon, plus `iconButton()`       |
-| Link                                                | Next        | `a` with a real destination, usable with any router                  |
-| Progress                                            | Proposed    | `progress` with determinate and indeterminate states                 |
-| Separator                                           | Proposed    | `hr` for a thematic break                                            |
-| Details                                             | Proposed    | `details` with a native `summary` trigger for independent disclosure |
+| Component                                           | Status      | Role and examples                                                                 |
+| --------------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| [Button](src/primitives/buttons/button.md)          | Implemented | `button` for actions, with `button()` for appearance                              |
+| [IconButton](src/primitives/buttons/icon-button.md) | Implemented | `button` with an accessible name and icon, plus `iconButton()`                    |
+| Link                                                | Next        | `a` with a real destination, usable with any router                               |
+| Pill                                                | Proposed    | Show a short state in a rounded label, such as “Draft” or “Published”             |
+| Tag                                                 | Proposed    | Identify a category or topic, such as “TypeScript” or “Accessibility”             |
+| Badge                                               | Proposed    | Attach a count or marker to another element, such as an unread count beside Inbox |
+| Indicator                                           | Proposed    | Show presence or activity with a dot and a text alternative, such as “Online”     |
+| Kbd                                                 | Proposed    | Display a key or shortcut in a native `kbd` element, such as ⌘K for search        |
+| Spinner                                             | Proposed    | Indicate ongoing work, such as a save in progress                                 |
+| Skeleton                                            | Proposed    | Reserve space for a single loading placeholder, such as a line of text            |
+| Progress                                            | Proposed    | `progress` with determinate and indeterminate states                              |
+| Separator                                           | Proposed    | `hr` for a thematic break                                                         |
 
 ## Composables
 
@@ -33,10 +39,10 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | Component   | Status   | Parts and responsibility                                                            |
 | ----------- | -------- | ----------------------------------------------------------------------------------- |
 | ButtonGroup | Next     | Arrange related buttons while keeping each in the normal tab order                  |
+| Details     | Proposed | Pair a native `summary` trigger with collapsible content inside `details`           |
 | Card        | Proposed | Compose a heading, body, optional media and footer actions                          |
 | Callout     | Proposed | Present a titled note, warning or error with optional actions                       |
 | Avatar      | Proposed | Pair an image with initials or an icon fallback                                     |
-| Badge       | Proposed | Pair a short status label with an optional icon                                     |
 | Breadcrumbs | Proposed | Render ordered navigation links and identify the current page                       |
 | Pagination  | Proposed | Compose page links and previous and next controls from caller-supplied destinations |
 | Table       | Proposed | Compose a caption, headers, rows and cells using native table semantics             |
@@ -59,6 +65,8 @@ An interactable coordinates state, focus or keyboard behavior across elements. P
 
 ## Scope decisions
 
+- Keep display primitives passive. A removable tag composes `Tag` and `IconButton`. Selectable tags can use `ToggleGroup`.
+- Use `Details` for one independent disclosure and `Accordion` when several disclosures need coordinated behavior.
 - Keep layout and selection separate. A `ButtonGroup` can contain independent actions. A `ToggleGroup` owns selection.
 - Keep generic bindings and variant utilities in `src/core`. Keep domain-specific helpers beside the components that use them.
 - Keep full interfaces such as a login form or a settings panel as copyable documentation examples.
