@@ -13,7 +13,7 @@ The manual site deployment workflow publishes `dist/` to the dedicated directory
 
 ## Component pages
 
-Each component has a Markdown description next to its implementation in `packages/@grainular/runes/src/<category>/<domain>/`. Use the kebab-case component name, for example `primitives/buttons/icon-button.md` for `IconButton`. Set `title` and `description` in frontmatter and begin the body with a level-two heading. Keep component-specific explanations, examples and accessibility notes there.
+Each component has a Markdown description next to its implementation in `packages/@grainular/runes/src/<category>/<domain>/`. Use the kebab-case component name, for example `primitives/buttons/button.md` for `Button`. Set `title` and `description` in frontmatter and begin the body with a level-two heading. Keep component-specific explanations, examples and accessibility notes there.
 
 Register the preview in `src/playground/examples.ts`. The catalog derives each slug and sidebar group from the preview registry. Aurora expands `docs/[...]/index.md` through `src/components.loader.ts` at build time. The layout merges the description headings with the shared gallery heading. The gallery reads its columns and rows from the variant and style controls.
 

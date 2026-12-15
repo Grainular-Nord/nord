@@ -32,11 +32,12 @@ export const Actions = () => {
 };
 ```
 
-`Button` and `IconButton` default to `type="button"`. Supply a label and an icon fragment to `IconButton`. The lowercase directives only set appearance attributes, leaving native semantics and event handlers to the caller.
+`Button` defaults to `type="button"`. Both `Button` and `button()` require a `label` when `shape` is `'icon'`. The label becomes `aria-label`. Pass the icon as the button's children.
 
 | Attribute      | Options                                                        |
 | -------------- | -------------------------------------------------------------- |
-| `data-rune`    | `button`, `icon-button`, `pill`, `tag`, `popover`              |
+| `data-rune`    | `button`, `pill`, `tag`, `popover`                             |
+| `data-shape`   | `default`, `icon` (buttons)                                    |
 | `data-variant` | `primary`, `neutral`, `danger`                                 |
 | `data-style`   | `solid`, `outline`, `ghost` (buttons), `soft` (pills and tags) |
 | `data-size`    | `sm`, `md`, `lg`                                               |
