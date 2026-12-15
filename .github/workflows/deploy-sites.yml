@@ -13,6 +13,7 @@ on:
                     - nord
                     - docs
                     - aurora
+                    - runes
                     - playground
 
 permissions:
@@ -77,6 +78,11 @@ jobs:
             - uses: actions/upload-artifact@v7
               if: github.event_name == 'workflow_dispatch'
               with:
+                  name: runes.nordjs.dev
+                  path: sites/runes.nordjs.dev/dist
+            - uses: actions/upload-artifact@v7
+              if: github.event_name == 'workflow_dispatch'
+              with:
                   name: playground.nordjs.dev
                   path: sites/playground.nordjs.dev/dist
 
@@ -95,10 +101,12 @@ jobs:
                   printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
                   chmod 600 ~/.ssh/known_hosts
             - name: Validate deployment paths
+              id: paths
               env:
                   SITE: ${{ inputs.site }}
                   NORD_PATH: ${{ secrets.UPCLOUD_NORD_PATH }}
                   DOCS_PATH: ${{ secrets.UPCLOUD_DOCS_PATH }}
+                  RUNES_PATH: ${{ secrets.UPCLOUD_RUNES_PATH }}
                   AURORA_PATH: ${{ secrets.UPCLOUD_AURORA_PATH }}
                   PLAYGROUND_PATH: ${{ secrets.UPCLOUD_PLAYGROUND_PATH }}
               run: |
@@ -109,6 +117,11 @@ jobs:
                           exit 1
                       fi
                   }
+
+                  if [ "$SITE" = runes ] || { [ "$SITE" = all ] && [ -n "$RUNES_PATH" ]; }; then
+                      validate_path runes "$RUNES_PATH"
+                      echo "runes=true" >> "$GITHUB_OUTPUT"
+                  fi
 
                   case "$SITE" in
                       all)
@@ -138,6 +151,11 @@ jobs:
                   name: aurora.nordjs.dev
                   path: dist/aurora.nordjs.dev
             - uses: actions/download-artifact@v8
+              if: steps.paths.outputs.runes == 'true'
+              with:
+                  name: runes.nordjs.dev
+                  path: dist/runes.nordjs.dev
+            - uses: actions/download-artifact@v8
               if: inputs.site == 'all' || inputs.site == 'playground'
               with:
                   name: playground.nordjs.dev
@@ -163,6 +181,13 @@ jobs:
                   DEPLOY_USER: ${{ secrets.UPCLOUD_USER }}
                   DEPLOY_PATH: ${{ secrets.UPCLOUD_AURORA_PATH }}
               run: rsync -az --delete dist/aurora.nordjs.dev/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+            - name: Deploy runes.nordjs.dev
+              if: steps.paths.outputs.runes == 'true'
+              env:
+                  DEPLOY_HOST: ${{ secrets.UPCLOUD_HOST }}
+                  DEPLOY_USER: ${{ secrets.UPCLOUD_USER }}
+                  DEPLOY_PATH: ${{ secrets.UPCLOUD_RUNES_PATH }}
+              run: rsync -az --delete dist/runes.nordjs.dev/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
             - name: Deploy playground.nordjs.dev
               if: inputs.site == 'all' || inputs.site == 'playground'
               env:
