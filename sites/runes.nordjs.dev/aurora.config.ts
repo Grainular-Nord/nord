@@ -28,7 +28,7 @@ export default defineConfig({
         { name: 'landing', layout: () => import('./src/landing') },
     ],
     search: true,
-    page: { language: 'en', themeColor: '#6947df', head: '<link rel="icon" href="/rune.svg" type="image/svg+xml" />' },
+    page: { language: 'en', themeColor: '#171717', head: '<link rel="icon" href="/rune.svg" type="image/svg+xml" />' },
     site: {
         title: 'Runes',
         url: 'https://runes.nordjs.dev',

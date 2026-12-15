@@ -9,7 +9,6 @@
 }
 .runes-lab {
     container-type: inline-size;
-    color-scheme: inherit;
     background: var(--aurora-surface);
     border: 1px solid var(--aurora-border);
     border-radius: 0.85rem;
@@ -191,7 +190,6 @@
     margin-block-start: var(--aurora-flow-space);
 }
 .component-gallery {
-    color-scheme: inherit;
     container-type: inline-size;
     overflow-x: auto;
     & table {

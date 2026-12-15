@@ -1,5 +1,14 @@
 :root {
-    --aurora-accent: light-dark(#6746d4, #baa5ff);
+    --aurora-accent: var(--runes-accent);
+    --aurora-background: var(--runes-background);
+    --aurora-surface: var(--runes-surface);
+    --aurora-overlay: var(--runes-overlay);
+    --aurora-text: var(--runes-text);
+    --aurora-text-muted: var(--runes-text-muted);
+    --aurora-border: var(--runes-border);
+}
+.aurora-background {
+    background: none;
 }
 html:has(.runes-home) .aurora-header {
     justify-content: flex-end;
@@ -45,9 +54,12 @@ html:has(.runes-home) .aurora-search {
         margin: 0 0 2rem;
     }
 }
-.runes-intro,
-.runes-demo section {
-    color-scheme: inherit;
+/* Follow the docs preference in nested theme scopes. The playground canvas has its own selector. */
+html[data-theme='light'] :is(.runes-intro, .runes-demo section, .runes-lab, .component-gallery) {
+    color-scheme: light;
+}
+html[data-theme='dark'] :is(.runes-intro, .runes-demo section, .runes-lab, .component-gallery) {
+    color-scheme: dark;
 }
 .runes-kicker {
     text-transform: uppercase;
@@ -64,10 +76,9 @@ html:has(.runes-home) .aurora-search {
 }
 .runes-demo {
     min-width: 0;
-    border-radius: 1.1rem;
+    border-radius: 0.75rem;
     background: var(--aurora-surface);
     border: 1px solid var(--aurora-border);
-    box-shadow: 0 24px 80px -32px #5632ad40;
     overflow: hidden;
     & label {
         display: flex;
