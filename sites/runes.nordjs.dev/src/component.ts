@@ -1,11 +1,12 @@
 import type { AuroraLayoutProps } from '@grainular/aurora';
-import { Docs } from '@grainular/aurora/runtime';
+import { Docs, renderComponentHost } from '@grainular/aurora/runtime';
 import { html } from '@grainular/nord';
 import { guideFor } from './descriptions';
 import { currentComponent } from './guide';
+import Playground from './playground';
 
 export default (props: AuroraLayoutProps) => {
-    const { slug, category } = currentComponent();
+    const { name, slug, category } = currentComponent();
     const guide = guideFor(category, slug);
     return Docs({
         ...props,
@@ -16,7 +17,8 @@ export default (props: AuroraLayoutProps) => {
                 <h1>${props.meta.title}</h1>
                 <p>${props.meta.description}</p>
             </div>
-            ${guide.content()} ${props.content}
+            ${renderComponentHost({ name: 'Playground', client: true }, Playground, { name })} ${guide.content()}
+            ${props.content}
         </div>`,
     });
 };

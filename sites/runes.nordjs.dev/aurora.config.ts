@@ -21,6 +21,7 @@ export default defineConfig({
         { name: 'StyleGallery', client: false, component: () => import('./src/gallery') },
         { name: 'Hero', client: false, component: () => import('./src/hero') },
         { name: 'Preview', client: true, component: () => import('./src/preview') },
+        { name: 'Playground', client: true, component: () => import('./src/playground') },
     ],
     layouts: [
         { name: 'component', layout: () => import('./src/component') },
