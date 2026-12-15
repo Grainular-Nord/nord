@@ -80,6 +80,14 @@
         background-color: var(--runes-surface);
         background-image: radial-gradient(var(--runes-border) 0.85px, transparent 1px);
         background-size: 16px 16px;
+        & [data-rune='aspect-ratio'] {
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            inline-size: min(100%, 12rem);
+            border: 1px dashed currentcolor;
+            overflow-wrap: anywhere;
+        }
         & [data-rune='scroll-area'] {
             inline-size: min(100%, 16rem);
             block-size: 5rem;

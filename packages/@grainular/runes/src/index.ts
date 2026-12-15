@@ -35,3 +35,7 @@ export type { PanelOptions, PanelProps } from './primitives/panels/panel.types';
 export { ScrollArea } from './primitives/scroll-areas/scroll-area.component';
 export { scrollArea } from './primitives/scroll-areas/scroll-area.directive';
 export type { ScrollAreaOptions, ScrollAreaProps } from './primitives/scroll-areas/scroll-area.types';
+
+export { AspectRatio } from './primitives/aspect-ratios/aspect-ratio.component';
+export { aspectRatio } from './primitives/aspect-ratios/aspect-ratio.directive';
+export type { AspectRatioOptions, AspectRatioProps, Ratio } from './primitives/aspect-ratios/aspect-ratio.types';
