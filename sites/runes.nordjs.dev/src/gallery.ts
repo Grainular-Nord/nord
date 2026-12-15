@@ -1,3 +1,4 @@
+import { theme } from './theme';
 import { html } from '@grainular/nord';
 import { previewFor, galleryRows } from './playground/preview';
 import { currentComponent } from './guide';
@@ -12,7 +13,7 @@ export default () => {
     const rows = galleryRows(playground);
     if (!rows) return html``;
     const styles = fields[rows]?.options ?? [];
-    return html`<div class="component-gallery" data-runes-theme="runes">
+    return html`<div class="component-gallery" data-runes-theme="${theme}">
         <table aria-label="Styles and variants">
             <thead>
                 <tr>

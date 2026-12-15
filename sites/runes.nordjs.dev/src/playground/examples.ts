@@ -6,11 +6,6 @@ export type Fields = Record<string, Field>;
 export type Values = Record<string, string | boolean | number>;
 type Props = Record<string, unknown>;
 
-export const environment = {
-    theme: { label: 'Theme', initial: 'runes', options: ['runes', 'aurora', 'headless'] },
-    mode: { label: 'Appearance', initial: 'system', options: ['system', 'light', 'dark'] },
-} as const;
-
 export function readValues(fields: Fields, query = new URLSearchParams()): Values {
     return Object.fromEntries(
         Object.entries(fields).map(([key, field]) => {

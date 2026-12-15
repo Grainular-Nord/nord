@@ -8,7 +8,8 @@ import { transform } from '@grainular/preprocessor';
 import { parse } from 'yaml';
 import { previewFor } from '../src/playground/preview.ts';
 import { componentPages } from '../src/pages.ts';
-import { source, readValues, environment } from '../src/playground/examples.ts';
+import { resolveTheme } from '../src/theme.ts';
+import { source, readValues } from '../src/playground/examples.ts';
 
 async function renderExample(code) {
     // Resolve workspace imports before loading an in-memory example module.
@@ -103,9 +104,9 @@ for (const { name, slug } of componentPages()) {
         }
     });
 }
-test('shared URLs only set supported fields and valid theme values', () => {
-    assert.deepEqual(readValues(environment, new URLSearchParams('theme=unknown&mode=dark&other=1')), {
-        theme: 'runes',
-        mode: 'dark',
-    });
+test('shared themes override the saved preference only for supported themes', () => {
+    assert.equal(resolveTheme('headless', 'aurora'), 'headless');
+    assert.equal(resolveTheme('unknown', 'aurora'), 'aurora');
+    assert.equal(resolveTheme(null, 'aurora'), 'aurora');
+    assert.equal(resolveTheme(null, 'unknown'), 'runes');
 });

@@ -1,8 +1,10 @@
-import { derived, grain } from '@grainular/grains';
+import { theme } from '../theme';
+import { appearance } from './appearance';
+import { combined, derived, grain } from '@grainular/grains';
 import { html, on, $render } from '@grainular/nord';
 import { Button } from '@grainular/runes';
 import { previewFor, type PlaygroundConfig } from './preview';
-import { environment, readValues, source, type Values } from './examples';
+import { readValues, source, type Values } from './examples';
 
 const labels: Record<string, string> = { sm: 'Small', md: 'Medium', lg: 'Large' };
 const syntaxKey = 'runes.example.syntax';
@@ -18,80 +20,73 @@ export default function Playground({ name, playground }: { name: string; playgro
     const preview = previewFor(name, playground);
     const query = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
     const props = grain(readValues(preview.fields, query));
-    const settings = grain(readValues(environment, query));
+    const { mode, button: appearanceButton } = appearance(query.get('mode'));
     const code = grain(false);
     const tags = grain(prefersTags());
     const status = grain('');
-    const theme = derived(settings, (v) => String(v.theme));
-    const mode = derived(settings, (v) => String(v.mode));
-    const snippet = () => source(name, preview.example(props()).props, tags(), theme());
-    const output = grain(snippet());
-    const refresh = () => {
-        output.set(snippet());
-        status.set('');
-    };
+    const output = derived(combined([props, tags, theme]), ([values, useTags, selected]) =>
+        source(name, preview.example(values).props, useTags, selected),
+    );
 
-    const controls = (fields: typeof preview.fields, values: typeof props) =>
-        html`${Object.entries(fields).map(([key, field]) => {
-            const update = (event: Event) => {
-                const input = event.currentTarget as HTMLInputElement;
-                const value =
-                    input.type === 'checkbox'
-                        ? input.checked
-                        : input.type === 'range'
-                          ? input.valueAsNumber
-                          : input.value;
-                values.update((previous) => ({ ...previous, [key]: value }));
-                refresh();
-            };
-            const value = values()[key];
-            if ('min' in field)
-                return html`<label class="lab-range"
-                    >${field.label}
-                    <input
-                        type="range"
-                        name="${key}"
-                        min="${field.min}"
-                        max="${field.max}"
-                        value="${value}"
-                        ${on('input', update)}
-                    />
-                    <span>${derived(values, (current) => String(current[key]))}</span>
-                </label>`;
-            if (typeof value === 'boolean')
-                return html`<label class="check"
-                    >${field.label} <input type="checkbox" name="${key}" checked="${value}" ${on('change', update)}
-                /></label>`;
-            return html`<label
-                >${field.label}
-                ${
-                    'options' in field && field.options
-                        ? html`<select name="${key}" ${on('change', update)}>
-                              ${field.options.map((option) => html`<option value="${option}" selected="${option === value}">${labels[option] ?? option[0]!.toUpperCase() + option.slice(1)}</option>`)}
-                          </select>`
-                        : html`<input
-                              name="${key}"
-                              type="text"
-                              maxlength="120"
-                              value="${value}"
-                              ${on('input', update)}
-                          />`
-                }
-            </label>`;
-        })}`;
     const form = () =>
-        html`<div class="lab-environment">${controls(environment, settings)}</div>
-            <div class="lab-fields">${controls(preview.fields, props)}</div>`;
+        html`<div class="lab-fields">
+            ${Object.entries(preview.fields).map(([key, field]) => {
+                const update = (event: Event) => {
+                    const input = event.currentTarget as HTMLInputElement;
+                    const value =
+                        input.type === 'checkbox'
+                            ? input.checked
+                            : input.type === 'range'
+                              ? input.valueAsNumber
+                              : input.value;
+                    props.update((previous) => ({ ...previous, [key]: value }));
+                    status.set('');
+                };
+                const value = props()[key];
+                if ('min' in field)
+                    return html`<label class="lab-range"
+                        >${field.label}
+                        <input
+                            type="range"
+                            name="${key}"
+                            min="${field.min}"
+                            max="${field.max}"
+                            value="${value}"
+                            ${on('input', update)}
+                        />
+                        <span>${derived(props, (current) => String(current[key]))}</span>
+                    </label>`;
+                if (typeof value === 'boolean')
+                    return html`<label class="check"
+                        >${field.label} <input type="checkbox" name="${key}" checked="${value}" ${on('change', update)}
+                    /></label>`;
+                return html`<label
+                    >${field.label}
+                    ${
+                        'options' in field && field.options
+                            ? html`<select name="${key}" ${on('change', update)}>
+                                  ${field.options.map((option) => html`<option value="${option}" selected="${option === value}">${labels[option] ?? option[0]!.toUpperCase() + option.slice(1)}</option>`)}
+                              </select>`
+                            : html`<input
+                                  name="${key}"
+                                  type="text"
+                                  maxlength="120"
+                                  value="${value}"
+                                  ${on('input', update)}
+                              />`
+                    }
+                </label>`;
+            })}
+        </div>`;
     const fields = grain(form());
     const reset = () => {
         props.set(readValues(preview.fields));
-        settings.set(readValues(environment));
         fields.set(form());
-        refresh();
+        status.set('');
     };
     const share = () => {
         const url = new URL(location.href);
-        const values: Values = { ...settings(), ...props() };
+        const values: Values = { ...props(), theme: theme(), mode: mode() };
         for (const [key, value] of Object.entries(values)) url.searchParams.set(key, String(value));
         return url.href;
     };
@@ -120,15 +115,35 @@ export default function Playground({ name, playground }: { name: string; playgro
         } catch {
             /* Storage is optional. */
         }
-        refresh();
+        status.set('');
     };
     return html`<section class="runes-lab" aria-label="Component playground" data-runes-theme="runes">
         <div class="lab-tools">
             ${Button({ children: 'Preview', size: 'sm', style: 'ghost', pressed: derived(code, (v) => !v), onClick: () => code.set(false) })}
             ${Button({ children: 'Code', size: 'sm', style: 'ghost', pressed: code, onClick: () => code.set(true) })}
             <span class="lab-space"></span>
+            ${appearanceButton}
             <button type="button" ${on('click', reset)}>Reset</button>
-            <button type="button" ${on('click', () => copy(share(), 'Link copied'))}>Copy link</button>
+            <button
+                type="button"
+                class="lab-share"
+                aria-label="Copy link"
+                ${on('click', () => copy(share(), 'Link copied'))}
+            >
+                <span>Copy link</span>
+                <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M10 14l4-4M7 10l-3 3a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3" />
+                </svg>
+            </button>
             <button type="button" aria-label="Toggle fullscreen" title="Toggle fullscreen" ${on('click', expand)}>
                 ⛶
             </button>

@@ -45,6 +45,15 @@
                 background: var(--aurora-border-subtle);
             }
         }
+        & .lab-appearance {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            &[data-mode='light'] svg > g,
+            &[data-mode='dark'] svg > path {
+                display: none;
+            }
+        }
         & button[title] {
             font-size: 1.25rem;
             line-height: 1;
@@ -94,11 +103,6 @@
         & > div {
             display: grid;
             gap: 0.75rem;
-        }
-        & .lab-environment {
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--aurora-border);
-            margin-bottom: 1rem;
         }
     }
     & label {
@@ -175,6 +179,22 @@
     }
     &:fullscreen .lab-body {
         flex: 1;
+    }
+    & .lab-share svg {
+        display: none;
+    }
+    @container (width < 20rem) {
+        & .lab-share span {
+            display: none;
+        }
+        & .lab-share svg {
+            display: block;
+        }
+    }
+    @container (width < 24rem) {
+        & .lab-tools button {
+            padding-inline: 0.25rem;
+        }
     }
     @container (width < 38rem) {
         & .lab-body {

@@ -16,6 +16,23 @@ html:has(.runes-home) .aurora-header {
 html:has(.runes-home) .aurora-search {
     display: none;
 }
+.aurora-header-actions {
+    align-items: center;
+    @container aurora-header (width < 36rem) {
+        margin-inline-start: auto;
+    }
+}
+.runes-theme-picker {
+    padding: 0.35rem 0.5rem;
+    margin-inline-end: 0.4rem;
+    border: 1px solid var(--aurora-border);
+    border-radius: 0.4rem;
+    background: var(--aurora-surface);
+    color: var(--aurora-text);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
 .runes-brand {
     position: fixed;
     top: 0.75rem;
@@ -80,21 +97,6 @@ html[data-theme='dark'] :is(.runes-intro, .runes-demo section, .runes-lab, .comp
     background: var(--aurora-surface);
     border: 1px solid var(--aurora-border);
     overflow: hidden;
-    & label {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 0.9rem;
-        font-weight: 600;
-        padding: 1rem 1.35rem;
-        border-bottom: 1px solid var(--aurora-border);
-    }
-    & select {
-        padding: 0.4rem 0.7rem;
-        border: 1px solid var(--aurora-border);
-        background: var(--aurora-overlay);
-        border-radius: 0.5rem;
-    }
     & section {
         padding: clamp(0.8rem, 2vw, 1.5rem);
         background: var(--runes-background);

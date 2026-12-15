@@ -6,7 +6,7 @@ layout: docs
 
 # Themes
 
-Switch the preview between Runes, Aurora and Headless. Save a change or toggle the star first. Your selection persists while the controls change appearance.
+Use the theme selector in the top bar to switch between Runes, Aurora and Headless across all examples. Try saving a change or toggling the star before switching themes.
 
 :::Preview
 :::
