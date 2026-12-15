@@ -1,4 +1,9 @@
 import { variants } from '../../core/variants.helper';
-import type { DisplayVariants } from '../../core/tokens.types';
+import type { BadgeVariants } from './badge.types';
 
-export const badge = variants<DisplayVariants>('badge', { variant: 'neutral', style: 'outline', size: 'md' });
+export const badge = variants<BadgeVariants>('badge', {
+    variant: 'neutral',
+    style: 'soft',
+    size: 'md',
+    shape: 'default',
+});

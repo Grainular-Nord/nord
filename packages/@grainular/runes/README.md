@@ -34,12 +34,12 @@ export const Actions = () => {
 
 `Button` defaults to `type="button"`. Both `Button` and `button()` require a `label` when `shape` is `'icon'`. The label becomes `aria-label`. Pass the icon as the button's children.
 
-| Attribute      | Options                                                        |
-| -------------- | -------------------------------------------------------------- |
-| `data-rune`    | `button`, `pill`, `tag`, `popover`                             |
-| `data-shape`   | `default`, `icon` (buttons)                                    |
-| `data-variant` | `primary`, `neutral`, `danger`                                 |
-| `data-style`   | `solid`, `outline`, `ghost` (buttons), `soft` (pills and tags) |
-| `data-size`    | `sm`, `md`, `lg`                                               |
+| Attribute      | Options                                                |
+| -------------- | ------------------------------------------------------ |
+| `data-rune`    | `button`, `badge`, `popover`                           |
+| `data-shape`   | `default`, `icon` (buttons), `pill` (badges)           |
+| `data-variant` | `primary`, `neutral`, `danger`, `success`, `warning`   |
+| `data-style`   | `solid`, `outline`, `ghost` (buttons), `soft` (badges) |
+| `data-size`    | `sm`, `md`, `lg`                                       |
 
 For a ready-made trigger and panel use `Popover({ id, trigger, children })`. Both APIs use the browser's native Popover API, including dismissal and Escape handling. Supply a unique, stable ID for each instance. Static HTML retains this behavior without client JavaScript.

@@ -1,5 +1,5 @@
 import type { ComponentFragment } from '@grainular/nord';
-import { Button, Pill, Tag, Badge, Popover, type ButtonOptions } from '@grainular/runes';
+import { Button, Badge, Popover, type ButtonOptions } from '@grainular/runes';
 
 type Field =
     | { label: string; initial: string; options?: readonly string[] }
@@ -30,19 +30,19 @@ function definePreview<const F extends Fields, P extends object>(
 }
 
 const appearance = {
-    variant: { label: 'Variant', initial: 'primary', options: ['primary', 'neutral', 'danger'] },
+    variant: { label: 'Variant', initial: 'primary', options: ['primary', 'neutral', 'danger', 'success', 'warning'] },
     style: { label: 'Style', initial: 'solid', options: ['solid', 'outline', 'ghost'] },
     size: { label: 'Size', initial: 'md', options: ['sm', 'md', 'lg'] },
 } as const;
 const disabled = { label: 'Disabled', initial: false } as const;
 
-const displayFields = (label: string, style: 'soft' | 'outline') =>
-    ({
-        children: { label: 'Label', initial: label },
-        variant: { ...appearance.variant, initial: 'neutral' },
-        style: { label: 'Style', initial: style, options: ['soft', 'solid', 'outline'] },
-        size: appearance.size,
-    }) as const;
+const badgeFields = {
+    children: { label: 'Label', initial: 'Draft' },
+    variant: { ...appearance.variant, initial: 'neutral' },
+    style: { label: 'Style', initial: 'soft', options: ['soft', 'solid', 'outline'] },
+    size: appearance.size,
+    shape: { label: 'Shape', initial: 'default', options: ['default', 'pill'] },
+} as const;
 
 export const previews = {
     Button: definePreview(
@@ -59,9 +59,7 @@ export const previews = {
                 : { ...options, children },
         Button,
     ),
-    Pill: definePreview('Primitives', displayFields('Draft', 'soft'), (values) => values, Pill),
-    Tag: definePreview('Primitives', displayFields('CSS', 'outline'), (values) => values, Tag),
-    Badge: definePreview('Primitives', displayFields('3', 'outline'), (values) => values, Badge),
+    Badge: definePreview('Primitives', badgeFields, (values) => values, Badge),
     Popover: definePreview(
         'Interactables',
         {

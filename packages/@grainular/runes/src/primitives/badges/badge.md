@@ -1,11 +1,11 @@
 ---
 title: Badge
-description: Display a count or marker alongside an element.
+description: Label an item with a category, status or count.
 ---
 
 ## Usage
 
-Use a badge to show a compact count. Include context in the surrounding text so the count is meaningful to assistive technology.
+Use a badge for a category such as CSS, a state such as Draft or Published, or a compact count. Color supports the meaning but never replaces it: include the state in the text and give a count context in the surrounding text. Use `neutral` when the label carries no color meaning.
 
 ```ts
 import { html } from '@grainular/nord';
@@ -19,15 +19,29 @@ The component renders a passive `span`. Supply your own visually hidden utility 
 
 ## Appearance
 
-Badge supports `primary`, `neutral` and `danger` variants, `soft`, `solid` and `outline` styles, and `sm`, `md` and `lg` sizes. The defaults are `neutral`, `outline` and `md`.
+| Option  | Values                                     | Default |
+| ------- | ------------------------------------------ | ------- |
+| variant | primary, neutral, danger, success, warning | neutral |
+| style   | soft, solid, outline                       | soft    |
+| size    | sm, md, lg                                 | md      |
+| shape   | default, pill                              | default |
+
+Use `shape: 'pill'` for a fully round badge. All four options accept reactive values.
 
 ## Directive
 
-Use `badge()` to apply the appearance to existing markup.
+Use `badge()` to apply the appearance to existing markup. When a label has its own page, apply it to a native link so the link keeps its destination and keyboard behavior.
 
 ```ts
 import { html } from '@grainular/nord';
 import { badge } from '@grainular/runes';
 
 export const Count = () => html`<data value="3" ${badge({ variant: 'primary' })}>3</data>`;
+```
+
+```ts
+import { html } from '@grainular/nord';
+import { badge } from '@grainular/runes';
+
+export const TopicLink = () => html`<a href="/topics/css" ${badge({ style: 'outline' })}>CSS</a>`;
 ```

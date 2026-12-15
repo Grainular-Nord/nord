@@ -12,31 +12,33 @@
             color-scheme: dark;
         }
 
-        :is([data-rune='button'], [data-rune='pill'], [data-rune='tag'], [data-rune='badge']) {
+        :is([data-rune='button'], [data-rune='badge']) {
             --tone: var(--runes-accent);
             &[data-variant='danger'] {
                 --tone: light-dark(#b7213b, #ff92a4);
+            }
+            &[data-variant='success'] {
+                --tone: light-dark(#1a7f45, #6fd69a);
+            }
+            &[data-variant='warning'] {
+                --tone: light-dark(#9a5b00, #f2c35b);
             }
             &[data-variant='neutral'] {
                 --tone: var(--runes-text);
             }
         }
-        [data-rune='pill'] {
-            padding: var(--runes-pill-padding);
-            border-radius: 999px;
-        }
-        [data-rune='tag'] {
-            padding: var(--runes-tag-padding);
-            border-radius: min(var(--runes-radius), 0.4em);
-        }
         [data-rune='badge'] {
-            padding: 0.1em 0.5em;
+            padding: var(--runes-badge-padding);
             min-inline-size: 1.65em;
             justify-content: center;
-            border-radius: 999px;
+            border-radius: min(var(--runes-radius), 0.4em);
             font-variant-numeric: tabular-nums;
+            &[data-shape='pill'] {
+                padding: var(--runes-pill-padding);
+                border-radius: 999px;
+            }
         }
-        :is([data-rune='pill'], [data-rune='tag'], [data-rune='badge']) {
+        [data-rune='badge'] {
             display: inline-flex;
             align-items: center;
             gap: 0.35em;
