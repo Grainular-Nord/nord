@@ -49,7 +49,7 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | [Empty](src/composables/empty/empty.md)                      | Implemented | Empty state with `icon`, `title` and `actions` slots around a description           |
 | [Item](src/composables/items/item.md)                        | Implemented | Compose a row with optional media, description, and actions                         |
 | [Callout](src/composables/callouts/callout.md)               | Implemented | Toned message with `icon`, `title` and `actions` slots; announced only when asked   |
-| Avatar                                                       | Proposed    | Pair an image with initials or an icon fallback                                     |
+| [Avatar](src/composables/avatars/avatar.md)                  | Implemented | Pair an image with initials or an icon fallback                                     |
 | Breadcrumbs                                                  | Proposed    | Render ordered navigation links and identify the current page                       |
 | Pagination                                                   | Proposed    | Compose page links and previous and next controls from caller-supplied destinations |
 | Table                                                        | Proposed    | Compose a caption, headers, rows and cells using native table semantics             |

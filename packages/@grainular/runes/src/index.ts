@@ -68,3 +68,7 @@ export type { EmptyProps } from './composables/empty/empty.types';
 export { Item } from './composables/items/item.component';
 export { item } from './composables/items/item.directive';
 export type { ItemProps } from './composables/items/item.types';
+
+export { Avatar } from './composables/avatars/avatar.component';
+export { avatar } from './composables/avatars/avatar.directive';
+export type { AvatarOptions, AvatarProps } from './composables/avatars/avatar.types';

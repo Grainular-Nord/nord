@@ -6,6 +6,11 @@
         }
     }
 
+    /* Image resets can override the browser's hidden attribute. */
+    [data-rune='avatar'] > [hidden] {
+        display: none !important;
+    }
+
     [data-rune='visually-hidden'] {
         position: absolute;
         inline-size: 1px;
@@ -167,6 +172,37 @@
                 margin-block-start: 0.5rem;
             }
         }
+        [data-rune='avatar'] {
+            display: inline-grid;
+            grid-template: 100% / 100%;
+            place-items: center;
+            vertical-align: middle;
+            flex: none;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            overflow: hidden;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--runes-text) 8%, var(--runes-surface));
+            color: var(--runes-text);
+            font-size: 0.875rem;
+            font-weight: 600;
+            &[data-size='sm'] {
+                inline-size: 2rem;
+                block-size: 2rem;
+                font-size: 0.75rem;
+            }
+            &[data-size='lg'] {
+                inline-size: 3rem;
+                block-size: 3rem;
+                font-size: 1rem;
+            }
+            > [data-part='image'] {
+                inline-size: 100%;
+                block-size: 100%;
+                object-fit: cover;
+            }
+        }
+
         [data-rune='item'] {
             display: flex;
             box-sizing: border-box;
