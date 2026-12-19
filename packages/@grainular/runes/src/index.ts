@@ -1,3 +1,5 @@
+export type { Slot, PropsWithParts } from './core/children.types';
+
 export { Button } from './primitives/buttons/button.component';
 export { button } from './primitives/buttons/button.directive';
 export type { ButtonOptions, ButtonProps } from './primitives/buttons/button.types';

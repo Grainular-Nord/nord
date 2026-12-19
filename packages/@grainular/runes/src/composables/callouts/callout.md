@@ -2,6 +2,9 @@
 title: Callout
 description: Set a note, warning or error apart from the surrounding content.
 playground:
+    props: { icon: 'ⓘ' }
+    slots:
+        actions: { component: Button, props: { children: Rebuild, size: sm, style: outline } }
     fields:
         title: { label: Title, initial: Rebuild required }
         children: { label: Content, initial: Run the build after changing the Runes source. }
@@ -45,24 +48,20 @@ export const TrialEnding = (upgrade: () => void) =>
 
 ## Announcements
 
-A callout is static content by default: screen readers read it in order with the rest of the page. When a callout appears in response to something, such as a failed submission, set `announce`:
+By default a callout is part of the ordinary reading order. Set `announce: 'polite'` for a status update or `announce: 'assertive'` for an urgent alert.
 
-- `polite` adds `role="status"`. The message is read when the user is idle. Use it for confirmations such as “Settings saved”.
-- `assertive` adds `role="alert"`. The message interrupts. Reserve it for errors that need attention now.
-
-Render the callout when the event happens, rather than rendering it upfront and changing its text, and keep announced messages short.
+For reliable polite announcements, mount the status region first and update its text when the event occurs. Keep the message short. Test with the assistive technologies your readers use.
 
 ```ts
+import { grain } from '@grainular/grains';
+import { html } from '@grainular/nord';
 import { Callout } from '@grainular/runes';
 
-export const PaymentFailed = () =>
-    Callout({
-        variant: 'danger',
-        announce: 'assertive',
-        title: 'Payment failed',
-        children: 'Your card was declined. Update your payment details to continue.',
-    });
+export const message = grain('');
+export const SaveStatus = () => Callout({ announce: 'polite', children: html`${message}` });
 ```
+
+Call `message.set('Settings saved')` after saving. The directive preserves an existing role when you omit `announce`. Passing `'off'` explicitly removes the role on mount.
 
 ## Directive
 

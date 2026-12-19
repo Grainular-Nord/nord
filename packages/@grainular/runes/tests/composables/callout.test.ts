@@ -57,3 +57,17 @@ it('updates the variant in place and leaves no stray output for the directive', 
     host.replaceChildren();
     dispose();
 });
+
+it('preserves an existing role when announcements are omitted', () => {
+    const host = document.createElement('div');
+    const dispose = mount(() => html`<aside role="note" ${callout()}></aside>`, { to: host });
+    expect(host.querySelector('aside')?.getAttribute('role')).toBe('note');
+    dispose();
+});
+
+it('skips empty lists of optional parts', () => {
+    expect(parts(render(() => Callout({ children: 'Text', title: [], icon: [], actions: [] })))).toEqual([
+        'body',
+        'content',
+    ]);
+});

@@ -45,3 +45,7 @@ it('applies the directive to existing markup', () => {
     const host = render(() => html`<div class="x" ${card()}></div>`);
     expect(host.querySelector('.x')!.getAttribute('data-rune')).toBe('card');
 });
+
+it('allows a header alone and skips empty lists', () => {
+    expect(parts(render(() => Card({ header: 'Only', media: [], footer: [] })))).toEqual(['header']);
+});
