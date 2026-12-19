@@ -2,10 +2,13 @@
 title: Card
 description: Group a heading, body and actions into one surface with named slots.
 playground:
+    slots:
+        media: { component: AspectRatio, props: { ratio: '3 / 1', children: 'Q4' } }
+        footer: { component: Button, props: { size: sm } }
     fields:
+        footer: { label: Footer action, initial: Open report }
         header: { label: Header, initial: Quarterly report }
         children: { label: Body, initial: Revenue grew 12% compared with the previous quarter. }
-        footer: { label: Footer, initial: Updated 2 days ago }
 ---
 
 ## Usage

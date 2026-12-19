@@ -5,6 +5,7 @@ import type { ChildExample, Fields, Values } from './examples';
 export type PlaygroundConfig = {
     fields: Fields;
     children?: ChildExample[];
+    slots?: Record<string, ChildExample>;
     props?: Values;
     groups?: Record<string, string[]>;
     gallery?: Values;
@@ -40,8 +41,13 @@ function resolveComponent(name: string) {
     return component;
 }
 
-export function previewFor(name: string, { fields, gallery, props, groups, icon, children }: PlaygroundConfig) {
+export function previewFor(name: string, { fields, gallery, props, groups, icon, children, slots }: PlaygroundConfig) {
     const component = resolveComponent(name);
+    const parts = Object.entries(slots ?? {}).map(([key, child]) => ({
+        key,
+        child,
+        render: resolveComponent(child.component),
+    }));
     const childExamples = children?.map(({ component, props }) => ({ render: resolveComponent(component), props }));
 
     if (!fields || typeof fields !== 'object' || Array.isArray(fields))
@@ -70,14 +76,30 @@ export function previewFor(name: string, { fields, gallery, props, groups, icon,
             args[group] = Object.fromEntries(keys.map((key) => [key, args[key]]));
             for (const key of keys) delete args[key];
         }
+        const namedSlots: Record<string, ChildExample> = {};
+        for (const { key, child } of parts) {
+            if (Object.hasOwn(values, key)) {
+                delete args[key];
+                const content = values[key];
+                if (typeof content !== 'string') throw new Error(name + ': expected text for slot ' + key);
+                if (!content) continue;
+                namedSlots[key] = { ...child, props: { ...child.props, children: content } };
+            } else {
+                namedSlots[key] = child;
+            }
+        }
         return {
             props: args,
-            render: () =>
-                component(
-                    childExamples?.length
-                        ? { ...args, children: childExamples.map(({ render, props }) => render(props)) }
-                        : args,
-                ),
+            slots: namedSlots,
+            render: () => {
+                const rendered = { ...args };
+                for (const part of parts) {
+                    const slot = namedSlots[part.key];
+                    if (slot) rendered[part.key] = part.render(slot.props);
+                }
+                if (childExamples?.length) rendered.children = childExamples.map(({ render, props }) => render(props));
+                return component(rendered);
+            },
         };
     }
     return { fields, gallery, example };

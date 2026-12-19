@@ -24,10 +24,17 @@ export default function Playground({ name, playground }: { name: string; playgro
     const code = grain(false);
     const tags = grain(prefersTags());
     const status = grain('');
-    const output = derived(combined([props, tags, theme]), ([values, useTags, selected]) =>
-        source(name, preview.example(values).props, useTags, selected, playground.children),
-    );
+    const output = derived(combined([props, tags, theme]), ([values, useTags, selected]) => {
+        const example = preview.example(values);
+        return source(name, example.props, useTags, selected, playground.children, example.slots);
+    });
 
+    const canvas = grain(preview.example(props()).render());
+    const refresh = (values: Values) => {
+        props.set(values);
+        canvas.set(preview.example(values).render());
+        status.set('');
+    };
     const form = () =>
         html`<div class="lab-fields">
             ${Object.entries(preview.fields).map(([key, field]) => {
@@ -39,8 +46,7 @@ export default function Playground({ name, playground }: { name: string; playgro
                             : input.type === 'range'
                               ? input.valueAsNumber
                               : input.value;
-                    props.update((previous) => ({ ...previous, [key]: value }));
-                    status.set('');
+                    refresh({ ...props(), [key]: value });
                 };
                 const value = props()[key];
                 if ('min' in field)
@@ -79,10 +85,18 @@ export default function Playground({ name, playground }: { name: string; playgro
             })}
         </div>`;
     const fields = grain(form());
-    const reset = () => {
-        props.set(readValues(preview.fields));
+    // A native disclosure already changed in place. Replacing it here would lose keyboard focus.
+    const syncDisclosure = (event: Event) => {
+        const element = event.target;
+        if (!(element instanceof HTMLDetailsElement) || element.parentElement !== event.currentTarget) return;
+        if (typeof props().open !== 'boolean' || props().open === element.open) return;
+        props.set({ ...props(), open: element.open });
         fields.set(form());
         status.set('');
+    };
+    const reset = () => {
+        refresh(readValues(preview.fields));
+        fields.set(form());
     };
     const share = () => {
         const url = new URL(location.href);
@@ -150,8 +164,14 @@ export default function Playground({ name, playground }: { name: string; playgro
         </div>
         <div class="lab-body">
             <div class="lab-stage">
-                <div class="lab-canvas" hidden="${code}" data-runes-theme="${theme}" data-theme="${mode}">
-                    ${$render(derived(props, (v) => preview.example(v).render()))}
+                <div
+                    class="lab-canvas"
+                    hidden="${code}"
+                    data-runes-theme="${theme}"
+                    data-theme="${mode}"
+                    ${on('toggle', syncDisclosure, { capture: true })}
+                >
+                    ${$render(canvas)}
                 </div>
                 <div class="lab-code" hidden="${derived(code, (v) => !v)}">
                     <div class="lab-tools">

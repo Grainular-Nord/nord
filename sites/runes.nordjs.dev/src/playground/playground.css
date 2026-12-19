@@ -80,7 +80,14 @@
         background-color: var(--runes-surface);
         background-image: radial-gradient(var(--runes-border) 0.85px, transparent 1px);
         background-size: 16px 16px;
-        & [data-rune='aspect-ratio'] {
+        & [data-part='media'] > [data-rune='aspect-ratio'] {
+            display: grid;
+            place-items: center;
+            background: var(--runes-background);
+            color: var(--runes-text-muted);
+            font: 600 1.5rem var(--runes-font);
+        }
+        & > [data-rune='aspect-ratio'] {
             display: grid;
             place-items: center;
             box-sizing: border-box;
