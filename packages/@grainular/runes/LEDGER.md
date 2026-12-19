@@ -46,7 +46,7 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | [ButtonGroup](src/composables/button-groups/button-group.md) | Implemented | Join related buttons while keeping each in the normal tab order                     |
 | [Details](src/composables/details/details.md)                | Implemented | Named `summary` slot and body over a native `details` element                       |
 | [Card](src/composables/cards/card.md)                        | Implemented | Named `media`, `header`, `footer` slots around the body; empty slots render nothing |
-| Empty                                                        | Proposed    | Compose empty-state content and an optional next action                             |
+| [Empty](src/composables/empty/empty.md)                      | Implemented | Empty state with `icon`, `title` and `actions` slots around a description           |
 | Item                                                         | Proposed    | Compose a row with optional media, description, and actions                         |
 | [Callout](src/composables/callouts/callout.md)               | Implemented | Toned message with `icon`, `title` and `actions` slots; announced only when asked   |
 | Avatar                                                       | Proposed    | Pair an image with initials or an icon fallback                                     |

@@ -167,6 +167,59 @@
                 margin-block-start: 0.5rem;
             }
         }
+        [data-rune='empty'] {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-inline-size: 0;
+            padding: 2.5rem 1.5rem;
+            border-radius: var(--runes-radius);
+            border: var(--runes-empty-border, none);
+            background: var(--runes-empty-background, none);
+            color: var(--runes-text);
+            text-align: center;
+            > [data-part='icon'] {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                inline-size: 2.5rem;
+                block-size: 2.5rem;
+                margin-block-end: 0.25rem;
+                border-radius: var(--runes-radius);
+                background: color-mix(in srgb, var(--runes-text) 6%, transparent);
+                color: var(--runes-text-muted);
+                & svg {
+                    inline-size: 1.25rem;
+                    block-size: 1.25rem;
+                }
+            }
+            > [data-part='title'] {
+                font-weight: 600;
+                & :is(h1, h2, h3, h4, h5, h6) {
+                    margin: 0;
+                    font: inherit;
+                }
+            }
+            > [data-part='content'] {
+                max-inline-size: 40ch;
+                color: var(--runes-text-muted);
+                & > :first-child {
+                    margin-block-start: 0;
+                }
+                & > :last-child {
+                    margin-block-end: 0;
+                }
+            }
+            > [data-part='actions'] {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+                margin-block-start: 0.75rem;
+            }
+        }
         [data-rune='card'] {
             box-sizing: border-box;
             display: flex;
