@@ -64,3 +64,7 @@ export type { CalloutAnnounce, CalloutOptions, CalloutProps } from './composable
 export { Empty } from './composables/empty/empty.component';
 export { empty } from './composables/empty/empty.directive';
 export type { EmptyProps } from './composables/empty/empty.types';
+
+export { Item } from './composables/items/item.component';
+export { item } from './composables/items/item.directive';
+export type { ItemProps } from './composables/items/item.types';

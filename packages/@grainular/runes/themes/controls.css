@@ -167,6 +167,48 @@
                 margin-block-start: 0.5rem;
             }
         }
+        [data-rune='item'] {
+            display: flex;
+            box-sizing: border-box;
+            inline-size: 100%;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            min-inline-size: 0;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--runes-border);
+            border-radius: var(--runes-radius);
+            background: var(--runes-surface);
+            color: var(--runes-text);
+            overflow-wrap: anywhere;
+            > [data-part='media'] {
+                max-inline-size: 100%;
+                & > img {
+                    display: block;
+                    max-inline-size: 100%;
+                    block-size: auto;
+                }
+            }
+            > [data-part='body'] {
+                display: grid;
+                flex: 1 1 8rem;
+                min-inline-size: 0;
+                gap: 0.125rem;
+                > [data-part='title'] {
+                    font-weight: 600;
+                }
+                > [data-part='content'] {
+                    color: var(--runes-text-muted);
+                }
+            }
+            > [data-part='actions'] {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+                min-inline-size: 0;
+            }
+        }
         [data-rune='empty'] {
             box-sizing: border-box;
             display: flex;
