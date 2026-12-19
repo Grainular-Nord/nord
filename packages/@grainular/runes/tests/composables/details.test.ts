@@ -84,3 +84,14 @@ it('renders no stray output when onToggle is omitted', () => {
     host.replaceChildren();
     dispose();
 });
+
+it('preserves author-supplied open and name unless overridden', () => {
+    const host = document.createElement('div');
+    const dispose = mount(() => html`<details name="faq" open ${details()}><summary>Test</summary></details>`, {
+        to: host,
+    });
+    const disclosure = host.querySelector('details')!;
+    expect(disclosure.open).toBe(true);
+    expect(disclosure.getAttribute('name')).toBe('faq');
+    dispose();
+});

@@ -7,4 +7,8 @@ const appearance = variantAttributes<DetailsVariants>('details', {
 });
 
 export const details = ({ open, name, ...options }: DetailsOptions = {}) =>
-    attr({ ...appearance(options), open, name });
+    attr({
+        ...appearance(options),
+        ...(open !== undefined && { open }),
+        ...(name !== undefined && { name }),
+    });
