@@ -233,7 +233,8 @@
                 > [data-part='title'] {
                     font-weight: 600;
                 }
-                > [data-part='content'] {
+                > [data-part='content'],
+                > [data-part='description'] {
                     color: var(--runes-text-muted);
                 }
             }
@@ -280,6 +281,14 @@
                     font: inherit;
                 }
             }
+            > [data-part='media'] {
+                max-inline-size: 100%;
+                & > img {
+                    max-inline-size: 100%;
+                    block-size: auto;
+                }
+            }
+            > [data-part='description'],
             > [data-part='content'] {
                 max-inline-size: 40ch;
                 color: var(--runes-text-muted);
@@ -324,6 +333,11 @@
                     margin: 0;
                     font: inherit;
                 }
+            }
+            > [data-part='header'] > [data-part='description'] {
+                margin-block-start: 0.25rem;
+                font-weight: 400;
+                color: var(--runes-text-muted);
             }
             > [data-part='content'] {
                 padding: 1rem;
@@ -578,34 +592,51 @@
             padding: 0;
         }
         [data-rune='button-group'] {
+            > [data-part='text'] {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.375rem 0.75rem;
+                background: var(--runes-surface);
+                color: var(--runes-text);
+                border: 1px solid var(--runes-border);
+                border-radius: var(--runes-radius);
+            }
+            > [data-part='separator'] {
+                flex: 0 0 1px;
+                align-self: stretch;
+                background: var(--runes-border);
+            }
             > [data-rune='button']:focus-visible {
                 z-index: 1;
             }
 
             &[data-orientation='horizontal'] {
-                > [data-rune='button']:not(:first-child) {
+                > :is([data-rune='button'], [data-part='text']):not(:first-child) {
                     border-start-start-radius: 0;
                     border-end-start-radius: 0;
                 }
-                > [data-rune='button']:not(:last-child) {
+                > :is([data-rune='button'], [data-part='text']):not(:last-child) {
                     border-start-end-radius: 0;
                     border-end-end-radius: 0;
                 }
-                > [data-rune='button'][data-style='outline'] + [data-rune='button'][data-style='outline'] {
+                > :is([data-rune='button'][data-style='outline'], [data-part='text'])
+                    + :is([data-rune='button'][data-style='outline'], [data-part='text']) {
                     margin-inline-start: -1px;
                 }
             }
 
             &[data-orientation='vertical'] {
-                > [data-rune='button']:not(:first-child) {
+                > :is([data-rune='button'], [data-part='text']):not(:first-child) {
                     border-start-start-radius: 0;
                     border-start-end-radius: 0;
                 }
-                > [data-rune='button']:not(:last-child) {
+                > :is([data-rune='button'], [data-part='text']):not(:last-child) {
                     border-end-start-radius: 0;
                     border-end-end-radius: 0;
                 }
-                > [data-rune='button'][data-style='outline'] + [data-rune='button'][data-style='outline'] {
+                > :is([data-rune='button'][data-style='outline'], [data-part='text'])
+                    + :is([data-rune='button'][data-style='outline'], [data-part='text']) {
                     margin-block-start: -1px;
                 }
             }

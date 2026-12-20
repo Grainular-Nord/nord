@@ -7,7 +7,7 @@ playground:
         actions: { component: Button, props: { children: Rebuild, size: sm, style: outline } }
     fields:
         title: { label: Title, initial: Rebuild required }
-        children: { label: Content, initial: Run the build after changing the Runes source. }
+        content: { label: Content, initial: Run the build after changing the Runes source. }
         variant: { label: Variant, initial: neutral, options: [primary, neutral, danger, success, warning] }
         announce: { label: Announce, initial: 'off', options: ['off', polite, assertive] }
 ---
@@ -22,7 +22,7 @@ import { Callout } from '@grainular/runes';
 export const RebuildNote = () =>
     Callout({
         title: 'Rebuild required',
-        children: 'Run the build after changing the Runes source.',
+        content: 'Run the build after changing the Runes source.',
     });
 ```
 
@@ -41,7 +41,7 @@ export const TrialEnding = (upgrade: () => void) =>
             <path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
         </svg>`,
         title: html`<h3>Your trial ends in 3 days</h3>`,
-        children: 'Upgrade to keep your projects and shared workspaces.',
+        content: 'Upgrade to keep your projects and shared workspaces.',
         actions: [Button({ children: 'Upgrade', size: 'sm', onClick: upgrade })],
     });
 ```
@@ -58,25 +58,30 @@ import { html } from '@grainular/nord';
 import { Callout } from '@grainular/runes';
 
 export const message = grain('');
-export const SaveStatus = () => Callout({ announce: 'polite', children: html`${message}` });
+export const SaveStatus = () => Callout({ announce: 'polite', content: html`${message}` });
 ```
 
-Call `message.set('Settings saved')` after saving. The directive preserves an existing role when you omit `announce`. Passing `'off'` explicitly removes the role on mount.
+Call `message.set('Settings saved')` after saving.
 
-## Directive
+## Parts
 
-Use `callout()` on your own element and mark the regions with `data-part` values of `icon`, `body`, `title`, `content` and `actions`. The title, content and actions belong inside the body.
+Use `children` instead of named slots to render your own layout directly inside the root.
+
+Place `CalloutIcon` alongside `CalloutBody`. Inside the body, combine a title, content and optional `CalloutActions`.
 
 ```ts
-import { html } from '@grainular/nord';
-import { callout } from '@grainular/runes';
+import { Callout, CalloutIcon, CalloutBody, CalloutTitle, CalloutContent } from '@grainular/runes';
 
-export const Experimental = () => html`
-    <aside ${callout({ variant: 'primary' })}>
-        <div data-part="body">
-            <strong data-part="title">Experimental</strong>
-            <p data-part="content">This API may change in a minor release.</p>
-        </div>
-    </aside>
-`;
+export const Reminder = () =>
+    Callout({
+        children: [
+            CalloutIcon({ children: 'ⓘ' }),
+            CalloutBody({
+                children: [
+                    CalloutTitle({ children: 'New version available' }),
+                    CalloutContent({ children: 'Restart to finish the update.' }),
+                ],
+            }),
+        ],
+    });
 ```

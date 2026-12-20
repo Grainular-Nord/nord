@@ -7,7 +7,7 @@ playground:
         actions: { component: Button, props: { children: New project, size: sm } }
     fields:
         title: { label: Title, initial: No projects yet }
-        children: { label: Description, initial: Create a project to start collecting feedback. }
+        content: { label: Description, initial: Create a project to start collecting feedback. }
 ---
 
 ## Usage
@@ -20,7 +20,7 @@ import { Button, Empty } from '@grainular/runes';
 export const NoProjects = (create: () => void) =>
     Empty({
         title: 'No projects yet',
-        children: 'Create a project to start collecting feedback.',
+        content: 'Create a project to start collecting feedback.',
         actions: Button({ children: 'New project', onClick: create }),
     });
 ```
@@ -51,25 +51,28 @@ export const NoResults = (query: string, clear: () => void) =>
             <path d="m20 20-3.5-3.5" />
         </svg>`,
         title: html`<h3>No matches for “${query}”</h3>`,
-        children: 'Check the spelling or try a broader search.',
+        content: 'Check the spelling or try a broader search.',
         actions: [Button({ children: 'Clear search', style: 'outline', onClick: clear })],
     });
 ```
 
 When the empty state replaces results after a search, the change happens without a page load. Announce the result count elsewhere, for example in a `role="status"` region next to the search field, so screen reader users learn that the search finished.
 
-## Directive
+## Parts
 
-Use `empty()` on your own element and mark the regions with `data-part` values of `icon`, `title`, `content` and `actions`.
+Use `children` instead of named slots to render your own layout directly inside the root.
+
+Use `EmptyMedia` for an illustration or `EmptyIcon` for a decorative symbol. Place `EmptyContent` and `EmptyActions` after the description as needed.
 
 ```ts
-import { html } from '@grainular/nord';
-import { empty } from '@grainular/runes';
+import { Empty, EmptyTitle, EmptyDescription, EmptyActions, Button } from '@grainular/runes';
 
-export const InboxZero = () => html`
-    <section ${empty()}>
-        <h2 data-part="title">You're all caught up</h2>
-        <p data-part="content">New messages will appear here.</p>
-    </section>
-`;
+export const Projects = () =>
+    Empty({
+        children: [
+            EmptyTitle({ children: 'No projects yet' }),
+            EmptyDescription({ children: 'Create a project to collect feedback.' }),
+            EmptyActions({ children: Button({ children: 'New project' }) }),
+        ],
+    });
 ```

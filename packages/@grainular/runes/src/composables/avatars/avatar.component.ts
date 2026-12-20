@@ -1,21 +1,13 @@
-import { html, mounted } from '@grainular/nord';
-import { avatar } from './avatar.directive';
+import { html } from '@grainular/nord';
+import { parts } from '../../core/parts.helper';
+import { AvatarFallback } from './avatar-fallback.component';
+import { AvatarImage } from './avatar-image.component';
 import type { AvatarProps } from './avatar.types';
 
-const showWhenLoaded = mounted<HTMLImageElement>((image) => {
-    const fallback = image.previousElementSibling as HTMLElement;
-    const show = () => {
-        image.hidden = false;
-        fallback.hidden = true;
-    };
-    image.addEventListener('load', show);
-    // A cached image may have loaded before mounting or hydration.
-    if (image.complete && image.naturalWidth > 0) show();
-    return () => image.removeEventListener('load', show);
-});
-
-export const Avatar = ({ label, src, fallback, size }: AvatarProps) =>
-    html`<span ${avatar({ size })} role="img" aria-label="${label}">
-        <span data-part="fallback" aria-hidden="true">${fallback}</span>
-        ${src?.trim() ? html`<img data-part="image" alt="" hidden src="${src}" ${showWhenLoaded} />` : null}
-    </span>`;
+export const Avatar = ({ label, size = 'md', children, fallback = null, src }: AvatarProps) => {
+    const content = parts(children, () => [
+        AvatarFallback({ children: fallback }),
+        src?.trim() && AvatarImage({ src }),
+    ]);
+    return html`<span data-rune="avatar" data-size="${size}" role="img" aria-label="${label}">${content}</span>`;
+};

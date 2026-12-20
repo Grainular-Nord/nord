@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { html, mount } from '@grainular/nord';
 import { expect, it, vi } from 'vitest';
-import { Avatar, avatar } from '../../src';
+import { Avatar, AvatarFallback, AvatarImage } from '../../src';
 import { render } from '../helpers/render';
 
 const profile = { label: 'Ada Lovelace', fallback: 'AL' };
@@ -13,6 +13,18 @@ it('shows a named fallback without making an empty image request', () => {
     expect(root.getAttribute('data-size')).toBe('md');
     expect(root.querySelector('img')).toBeNull();
     expect(root.querySelector('[aria-hidden="true"]')?.textContent).toBe('AL');
+});
+
+it('renders the same markup for shorthand and explicit parts', () => {
+    const src = '/ada.jpg';
+    const shorthand = render(() => Avatar({ ...profile, src }));
+    const explicit = render(() =>
+        Avatar({
+            label: profile.label,
+            children: [AvatarFallback({ children: profile.fallback }), AvatarImage({ src })],
+        }),
+    );
+    expect(shorthand.innerHTML).toBe(explicit.innerHTML);
 });
 
 it('keeps the fallback on failure and swaps only the loaded avatar', async () => {
@@ -53,12 +65,7 @@ it('recognizes images loaded before mount', async () => {
     }
 });
 
-it('accepts icon fragments and custom directive hosts', () => {
-    const host = render(
-        () =>
-            html`${Avatar({ label: 'Guest', fallback: html`<svg></svg>` })}
-                <div ${avatar({ size: 'sm' })}>AL</div>`,
-    );
-    expect(host.querySelector('[data-part="fallback"] svg')).toBeTruthy();
-    expect(host.querySelector('div[data-rune="avatar"][data-size="sm"]')).toBeTruthy();
+it('accepts icon fragments and custom sizes', () => {
+    const host = render(() => Avatar({ label: 'Guest', size: 'sm', fallback: html`<svg></svg>` }));
+    expect(host.querySelector('[data-rune="avatar"][data-size="sm"] > [data-part="fallback"] svg')).toBeTruthy();
 });

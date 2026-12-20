@@ -1,14 +1,20 @@
 import { html } from '@grainular/nord';
+import { partList, parts } from '../../core/parts.helper';
 import { hasSlot } from '../../core/slot.helper';
-import { item } from './item.directive';
+import { ItemActions } from './item-actions.component';
+import { ItemBody } from './item-body.component';
+import { ItemContent } from './item-content.component';
+import { ItemMedia } from './item-media.component';
+import { ItemTitle } from './item-title.component';
 import type { ItemProps } from './item.types';
 
-export const Item = ({ media, title, children, actions }: ItemProps) =>
-    html`<div ${item()}>
-        ${hasSlot(media) ? html`<div data-part="media">${media}</div>` : null}
-        <div data-part="body">
-            <div data-part="title">${title}</div>
-            ${hasSlot(children) ? html`<div data-part="content">${children}</div>` : null}
-        </div>
-        ${hasSlot(actions) ? html`<div data-part="actions">${actions}</div>` : null}
-    </div>`;
+export const Item = ({ media, title = null, content, actions, children }: ItemProps) => {
+    const layout = parts(children, () => [
+        hasSlot(media) && ItemMedia({ children: media }),
+        ItemBody({
+            children: partList(ItemTitle({ children: title }), hasSlot(content) && ItemContent({ children: content })),
+        }),
+        hasSlot(actions) && ItemActions({ children: actions }),
+    ]);
+    return html`<div data-rune="item">${layout}</div>`;
+};

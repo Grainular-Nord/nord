@@ -1,13 +1,18 @@
 import { html } from '@grainular/nord';
+import { parts } from '../../core/parts.helper';
 import { hasSlot } from '../../core/slot.helper';
-import { card } from './card.directive';
+import { CardContent } from './card-content.component';
+import { CardFooter } from './card-footer.component';
+import { CardHeader } from './card-header.component';
+import { CardMedia } from './card-media.component';
 import type { CardProps } from './card.types';
 
-// Slots that are not provided render nothing, so the card has no empty padded regions.
-export const Card = ({ media, header, children, footer }: CardProps) =>
-    html`<article ${card()}>
-        ${hasSlot(media) ? html`<div data-part="media">${media}</div>` : null}
-        ${hasSlot(header) ? html`<header data-part="header">${header}</header>` : null}
-        ${hasSlot(children) ? html`<div data-part="content">${children}</div>` : null}
-        ${hasSlot(footer) ? html`<footer data-part="footer">${footer}</footer>` : null}
-    </article>`;
+export const Card = ({ media, header, content, footer, children }: CardProps) => {
+    const layout = parts(children, () => [
+        hasSlot(media) && CardMedia({ children: media }),
+        hasSlot(header) && CardHeader({ children: header }),
+        hasSlot(content) && CardContent({ children: content }),
+        hasSlot(footer) && CardFooter({ children: footer }),
+    ]);
+    return html`<article data-rune="card">${layout}</article>`;
+};

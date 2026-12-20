@@ -1,12 +1,18 @@
 import { html } from '@grainular/nord';
+import { parts } from '../../core/parts.helper';
 import { hasSlot } from '../../core/slot.helper';
-import { empty } from './empty.directive';
+import { EmptyActions } from './empty-actions.component';
+import { EmptyContent } from './empty-content.component';
+import { EmptyIcon } from './empty-icon.component';
+import { EmptyTitle } from './empty-title.component';
 import type { EmptyProps } from './empty.types';
 
-export const Empty = ({ icon, title, actions, children }: EmptyProps) =>
-    html`<div ${empty()}>
-        ${hasSlot(icon) ? html`<span data-part="icon" aria-hidden="true">${icon}</span>` : null}
-        ${hasSlot(title) ? html`<div data-part="title">${title}</div>` : null}
-        ${hasSlot(children) ? html`<div data-part="content">${children}</div>` : null}
-        ${hasSlot(actions) ? html`<div data-part="actions">${actions}</div>` : null}
-    </div>`;
+export const Empty = ({ icon, title, content, actions, children }: EmptyProps) => {
+    const layout = parts(children, () => [
+        hasSlot(icon) && EmptyIcon({ children: icon }),
+        hasSlot(title) && EmptyTitle({ children: title }),
+        hasSlot(content) && EmptyContent({ children: content }),
+        hasSlot(actions) && EmptyActions({ children: actions }),
+    ]);
+    return html`<div data-rune="empty">${layout}</div>`;
+};

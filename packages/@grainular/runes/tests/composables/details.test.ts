@@ -2,10 +2,10 @@
 import { grain } from '@grainular/grains';
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Details, details } from '../../src';
+import { Details } from '../../src';
 import { render } from '../helpers/render';
 
-const slots = { summary: 'Shipping', children: 'Two days' };
+const slots = { summary: 'Shipping', content: 'Two days' };
 
 it('renders a native disclosure with summary and content slots', () => {
     const host = render(() => Details(slots));
@@ -22,7 +22,7 @@ it('accepts markup and lists of fragments in both slots', () => {
     const host = render(() =>
         Details({
             summary: [html`<b>Bold</b>`, html` text`],
-            children: [html`<p>One</p>`, html`<p>Two</p>`],
+            content: [html`<p>One</p>`, html`<p>Two</p>`],
         }),
     );
     expect(host.querySelector('summary > b')?.textContent).toBe('Bold');
@@ -39,14 +39,13 @@ it('supports an initial open state and exclusive groups', () => {
     expect(second!.hasAttribute('open')).toBe(false);
 });
 
-it('updates open and style in place for both APIs', () => {
+it('updates open and style in place with named slots and explicit children', () => {
     const open = grain(false);
     const style = grain<'outline' | 'ghost'>('outline');
     const host = document.createElement('div');
     const dispose = mount(
         () =>
-            html`${Details({ ...slots, open, style })}
-                <details ${details({ open, style })}><summary>B</summary></details>`,
+            html`${Details({ ...slots, open, style })} ${Details({ open, style, children: html`<summary>B</summary>` })}`,
         { to: host },
     );
     const elements = [...host.querySelectorAll('details')];
@@ -82,16 +81,5 @@ it('renders no stray output when onToggle is omitted', () => {
     expect(host.innerHTML).not.toMatch(/&gt;/);
     expect(host.querySelector('details > summary')?.textContent).toBe('Shipping');
     host.replaceChildren();
-    dispose();
-});
-
-it('preserves author-supplied open and name unless overridden', () => {
-    const host = document.createElement('div');
-    const dispose = mount(() => html`<details name="faq" open ${details()}><summary>Test</summary></details>`, {
-        to: host,
-    });
-    const disclosure = host.querySelector('details')!;
-    expect(disclosure.open).toBe(true);
-    expect(disclosure.getAttribute('name')).toBe('faq');
     dispose();
 });

@@ -1,4 +1,4 @@
-export type { Slot, PropsWithParts } from './core/children.types';
+export type { Slot } from './core/children.types';
 
 export { Button } from './primitives/buttons/button.component';
 export { button } from './primitives/buttons/button.directive';
@@ -46,29 +46,51 @@ export { VisuallyHidden } from './core/accessibility/visually-hidden.component';
 export { visuallyHidden } from './core/accessibility/visually-hidden.directive';
 
 export { ButtonGroup } from './composables/button-groups/button-group.component';
-export { buttonGroup } from './composables/button-groups/button-group.directive';
+export { ButtonGroupText } from './composables/button-groups/button-group-text.component';
+export { ButtonGroupSeparator } from './composables/button-groups/button-group-separator.component';
 export type { ButtonGroupOptions, ButtonGroupProps } from './composables/button-groups/button-group.types';
 
 export { Details } from './composables/details/details.component';
-export { details } from './composables/details/details.directive';
+export { DetailsSummary } from './composables/details/details-summary.component';
+export { DetailsContent } from './composables/details/details-content.component';
 export type { DetailsOptions, DetailsProps } from './composables/details/details.types';
 
 export { Card } from './composables/cards/card.component';
-export { card } from './composables/cards/card.directive';
+export { CardMedia } from './composables/cards/card-media.component';
+export { CardHeader } from './composables/cards/card-header.component';
+export { CardTitle } from './composables/cards/card-title.component';
+export { CardDescription } from './composables/cards/card-description.component';
+export { CardContent } from './composables/cards/card-content.component';
+export { CardFooter } from './composables/cards/card-footer.component';
 export type { CardOptions, CardProps } from './composables/cards/card.types';
 
 export { Callout } from './composables/callouts/callout.component';
-export { callout } from './composables/callouts/callout.directive';
+export { CalloutIcon } from './composables/callouts/callout-icon.component';
+export { CalloutBody } from './composables/callouts/callout-body.component';
+export { CalloutTitle } from './composables/callouts/callout-title.component';
+export { CalloutContent } from './composables/callouts/callout-content.component';
+export { CalloutActions } from './composables/callouts/callout-actions.component';
 export type { CalloutAnnounce, CalloutOptions, CalloutProps } from './composables/callouts/callout.types';
 
 export { Empty } from './composables/empty/empty.component';
-export { empty } from './composables/empty/empty.directive';
+export { EmptyIcon } from './composables/empty/empty-icon.component';
+export { EmptyMedia } from './composables/empty/empty-media.component';
+export { EmptyTitle } from './composables/empty/empty-title.component';
+export { EmptyDescription } from './composables/empty/empty-description.component';
+export { EmptyContent } from './composables/empty/empty-content.component';
+export { EmptyActions } from './composables/empty/empty-actions.component';
 export type { EmptyProps } from './composables/empty/empty.types';
 
 export { Item } from './composables/items/item.component';
-export { item } from './composables/items/item.directive';
+export { ItemMedia } from './composables/items/item-media.component';
+export { ItemBody } from './composables/items/item-body.component';
+export { ItemTitle } from './composables/items/item-title.component';
+export { ItemContent } from './composables/items/item-content.component';
+export { ItemDescription } from './composables/items/item-description.component';
+export { ItemActions } from './composables/items/item-actions.component';
 export type { ItemProps } from './composables/items/item.types';
 
 export { Avatar } from './composables/avatars/avatar.component';
-export { avatar } from './composables/avatars/avatar.directive';
-export type { AvatarOptions, AvatarProps } from './composables/avatars/avatar.types';
+export { AvatarFallback } from './composables/avatars/avatar-fallback.component';
+export { AvatarImage } from './composables/avatars/avatar-image.component';
+export type { AvatarImageProps, AvatarOptions, AvatarProps } from './composables/avatars/avatar.types';

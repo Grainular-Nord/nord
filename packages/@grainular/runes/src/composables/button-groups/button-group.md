@@ -35,35 +35,36 @@ Either theme stylesheet supplies the flex layout, including inside headless regi
 
 ## Split actions
 
-Combine a primary action with an adjacent secondary control, such as a menu trigger. For solid buttons, a separator can make the boundary clear. Use a vertical separator in a horizontal group and a horizontal separator in a vertical group.
+Combine a primary action with an adjacent secondary control, such as a menu trigger. For solid buttons, a separator can make the boundary clear. The separator follows the group orientation.
 
 ```ts
-import { html } from '@grainular/nord';
-import { Button, ButtonGroup, separator } from '@grainular/runes';
+import { Button, ButtonGroup, ButtonGroupSeparator } from '@grainular/runes';
 
 export const SaveActions = (save: () => void, saveAs: () => void) =>
     ButtonGroup({
         label: 'Save actions',
-        children: html`
-            ${Button({ children: 'Save', onClick: save })}
-            <hr role="presentation" ${separator({ orientation: 'vertical' })} />
-            ${Button({ children: 'Save as', onClick: saveAs })}
-        `,
+        children: [
+            Button({ children: 'Save', onClick: save }),
+            ButtonGroupSeparator(),
+            Button({ children: 'Save as', onClick: saveAs }),
+        ],
     });
 ```
 
-## Directive
+## Parts
 
-Use `buttonGroup()` to arrange controls in existing markup.
+Use `ButtonGroupText` for a non-interactive label and `ButtonGroupSeparator` for a decorative divider.
 
 ```ts
-import { html } from '@grainular/nord';
-import { button, buttonGroup } from '@grainular/runes';
+import { ButtonGroup, ButtonGroupText, Button } from '@grainular/runes';
 
-export const ReviewLinks = () => html`
-    <div ${buttonGroup({ label: 'Review links', orientation: 'vertical' })}>
-        <a href="#usage" ${button({ style: 'outline' })}>Usage</a>
-        <a href="#directive" ${button({ style: 'outline' })}>Directive</a>
-    </div>
-`;
+export const Export = () =>
+    ButtonGroup({
+        label: 'Export format',
+        children: [
+            ButtonGroupText({ children: 'Export' }),
+            Button({ children: 'CSV', style: 'outline' }),
+            Button({ children: 'JSON', style: 'outline' }),
+        ],
+    });
 ```

@@ -74,6 +74,19 @@ test('progress links preserve zero, reject invalid values and omit the value whe
     assert.equal(unknown.max, 100);
 });
 
+test('nested Card tags preserve explicit parts without an additional content wrapper', async () => {
+    const children = [
+        { component: 'CardHeader', props: { children: 'Report' } },
+        { component: 'CardContent', props: { children: 'March' } },
+    ];
+    const ts = source('Card', {}, false, 'headless', children);
+    const tags = source('Card', {}, true, 'headless', children);
+    const compiled = transform(tags, { filename: 'example.nord' }).code;
+    const rendered = await renderExample(compiled);
+    assert.equal(rendered, await renderExample(ts));
+    assert.equal(rendered.match(/data-part="content"/g)?.length, 1);
+});
+
 test('clearing the Card footer removes the slot from preview and source', () => {
     const preview = previewFor('Card', configFor('card'));
     const example = preview.example({ ...readValues(preview.fields), footer: '' });
@@ -94,6 +107,7 @@ for (const { name, slug } of componentPages()) {
             new URLSearchParams({ orientation: 'vertical' }),
             new URLSearchParams({
                 children: text,
+                content: text,
                 trigger: text,
                 footer: text,
                 label: text,

@@ -21,13 +21,13 @@ export const Profile = (src?: string) => Avatar({ label: 'Ada Lovelace', fallbac
 
 Pass a non-interactive icon fragment as `fallback` when initials are unavailable. Static HTML shows the fallback until the component mounts.
 
-## Directive
+## Parts
 
-Use `avatar()` for styling your own markup. You control the accessible name and image loading.
+Keep the fallback and image as direct siblings. Their order is flexible. The label belongs to the avatar.
 
 ```ts
-import { html } from '@grainular/nord';
-import { avatar } from '@grainular/runes';
+import { Avatar, AvatarFallback, AvatarImage } from '@grainular/runes';
 
-export const Initials = () => html`<span ${avatar({ size: 'sm' })} role="img" aria-label="Ada Lovelace">AL</span>`;
+export const Author = () =>
+    Avatar({ label: 'Ada Lovelace', children: [AvatarImage({ src: '/ada.jpg' }), AvatarFallback({ children: 'AL' })] });
 ```

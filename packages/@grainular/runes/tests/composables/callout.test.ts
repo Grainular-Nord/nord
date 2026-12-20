@@ -2,14 +2,14 @@
 import { grain } from '@grainular/grains';
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Callout, callout } from '../../src';
+import { Callout } from '../../src';
 import { render } from '../helpers/render';
 
 const parts = (host: HTMLElement) =>
     [...host.querySelectorAll('[data-part]')].map((part) => part.getAttribute('data-part'));
 
 it('renders a static neutral callout with only the content by default', () => {
-    const host = render(() => Callout({ children: 'Body' }));
+    const host = render(() => Callout({ content: 'Body' }));
     const element = host.querySelector('[data-rune="callout"]')!;
     expect(element.getAttribute('data-variant')).toBe('neutral');
     expect(element.hasAttribute('role')).toBe(false);
@@ -21,7 +21,7 @@ it('places icon, title, content and actions in order and hides the icon', () => 
         Callout({
             icon: html`<svg></svg>`,
             title: 'Title',
-            children: 'Body',
+            content: 'Body',
             actions: [html`<button>A</button>`, html`<button>B</button>`],
         }),
     );
@@ -32,7 +32,7 @@ it('places icon, title, content and actions in order and hides the icon', () => 
 
 it('maps announce to a live region role', () => {
     const roleFor = (announce: 'off' | 'polite' | 'assertive') =>
-        render(() => Callout({ announce, children: 'x' }))
+        render(() => Callout({ announce, content: 'x' }))
             .querySelector('[data-rune="callout"]')!
             .getAttribute('role');
     expect(roleFor('off')).toBeNull();
@@ -40,13 +40,11 @@ it('maps announce to a live region role', () => {
     expect(roleFor('assertive')).toBe('alert');
 });
 
-it('updates the variant in place and leaves no stray output for the directive', () => {
+it('updates the variant in place with named slots and explicit children', () => {
     const variant = grain<'neutral' | 'danger'>('neutral');
     const host = document.createElement('div');
     const dispose = mount(
-        () =>
-            html`${Callout({ variant, children: 'x' })}
-                <aside ${callout({ variant })}></aside>`,
+        () => html`${Callout({ variant, content: 'x' })} ${Callout({ variant, children: 'Custom' })}`,
         { to: host },
     );
     variant.set('danger');
@@ -58,15 +56,8 @@ it('updates the variant in place and leaves no stray output for the directive', 
     dispose();
 });
 
-it('preserves an existing role when announcements are omitted', () => {
-    const host = document.createElement('div');
-    const dispose = mount(() => html`<aside role="note" ${callout()}></aside>`, { to: host });
-    expect(host.querySelector('aside')?.getAttribute('role')).toBe('note');
-    dispose();
-});
-
 it('skips empty lists of optional parts', () => {
-    expect(parts(render(() => Callout({ children: 'Text', title: [], icon: [], actions: [] })))).toEqual([
+    expect(parts(render(() => Callout({ content: 'Text', title: [], icon: [], actions: [] })))).toEqual([
         'body',
         'content',
     ]);

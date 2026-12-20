@@ -1,14 +1,33 @@
-import { html } from '@grainular/nord';
+import { attr, html } from '@grainular/nord';
+import { partList, parts } from '../../core/parts.helper';
 import { hasSlot } from '../../core/slot.helper';
-import { callout } from './callout.directive';
-import type { CalloutProps } from './callout.types';
+import { CalloutActions } from './callout-actions.component';
+import { CalloutBody } from './callout-body.component';
+import { CalloutContent } from './callout-content.component';
+import { CalloutIcon } from './callout-icon.component';
+import { CalloutTitle } from './callout-title.component';
+import type { CalloutAnnounce, CalloutProps } from './callout.types';
 
-export const Callout = ({ icon, title, actions, children, ...options }: CalloutProps) =>
-    html`<div ${callout(options)}>
-        ${hasSlot(icon) ? html`<span data-part="icon" aria-hidden="true">${icon}</span>` : null}
-        <div data-part="body">
-            ${hasSlot(title) ? html`<div data-part="title">${title}</div>` : null}
-            <div data-part="content">${children}</div>
-            ${hasSlot(actions) ? html`<div data-part="actions">${actions}</div>` : null}
-        </div>
-    </div>`;
+const roles: Record<CalloutAnnounce, string | undefined> = { off: undefined, polite: 'status', assertive: 'alert' };
+
+export const Callout = ({
+    icon,
+    title,
+    content = null,
+    actions,
+    children,
+    variant = 'neutral',
+    announce = 'off',
+}: CalloutProps) => {
+    const layout = parts(children, () => [
+        hasSlot(icon) && CalloutIcon({ children: icon }),
+        CalloutBody({
+            children: partList(
+                hasSlot(title) && CalloutTitle({ children: title }),
+                CalloutContent({ children: content }),
+                hasSlot(actions) && CalloutActions({ children: actions }),
+            ),
+        }),
+    ]);
+    return html`<div data-rune="callout" data-variant="${variant}" ${attr({ role: roles[announce] })}>${layout}</div>`;
+};
