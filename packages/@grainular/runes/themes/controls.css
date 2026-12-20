@@ -6,21 +6,24 @@
         }
     }
 
-    [data-rune='breadcrumbs'] > [data-part='list'] {
+    :is([data-rune='breadcrumbs'], [data-rune='pagination']) > [data-part='list'] {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: var(--runes-breadcrumbs-gap);
         margin: 0;
         padding: 0;
         list-style: none;
         > li {
             margin: 0;
-        }
-        > [data-part='item'] {
             min-inline-size: 0;
             overflow-wrap: anywhere;
         }
+    }
+    [data-rune='pagination'] > [data-part='list'] {
+        gap: var(--runes-pagination-gap);
+    }
+    [data-rune='breadcrumbs'] > [data-part='list'] {
+        gap: var(--runes-breadcrumbs-gap);
         > [data-part='separator'] {
             display: inline-flex;
             user-select: none;
@@ -130,6 +133,24 @@
         }
         [data-rune='scroll-area'] {
             scrollbar-color: var(--runes-text-muted) transparent;
+        }
+        [data-rune='pagination'] > [data-part='list'] {
+            > li > [data-rune='button'] {
+                padding-inline: var(--runes-pagination-padding-inline);
+                max-inline-size: 100%;
+            }
+            > [data-part='item'] > [data-rune='button'] {
+                min-inline-size: var(--runes-pagination-item-size);
+            }
+            > li > span[aria-current='page'] {
+                cursor: default;
+                color: var(--runes-text);
+                font-weight: var(--runes-title-weight);
+            }
+            > [data-part='ellipsis'] {
+                padding-inline: var(--runes-pagination-padding-inline);
+                color: var(--runes-text-muted);
+            }
         }
         [data-rune='panel'] {
             box-sizing: border-box;

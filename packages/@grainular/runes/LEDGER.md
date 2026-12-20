@@ -51,7 +51,7 @@ A composable assembles elements into a reusable interface. Allow callers to supp
 | [Callout](src/composables/callouts/callout.md)               | Implemented | Toned message with `icon`, `title` and `actions` slots; announced only when asked   |
 | [Avatar](src/composables/avatars/avatar.md)                  | Implemented | Pair an image with initials or an icon fallback                                     |
 | [Breadcrumbs](src/composables/breadcrumbs/breadcrumbs.md)    | Implemented | Render ordered navigation links and identify the current page                       |
-| Pagination                                                   | Proposed    | Compose page links and previous and next controls from caller-supplied destinations |
+| [Pagination](src/composables/pagination/pagination.md)       | Implemented | Compose page links and previous and next controls from caller-supplied destinations |
 | Table                                                        | Proposed    | Compose a caption, headers, rows and cells using native table semantics             |
 
 ## Interactables

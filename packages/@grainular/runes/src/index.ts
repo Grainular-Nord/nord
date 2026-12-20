@@ -99,3 +99,13 @@ export { Breadcrumbs } from './composables/breadcrumbs/breadcrumbs.component';
 export { BreadcrumbItem } from './composables/breadcrumbs/breadcrumb-item.component';
 export { BreadcrumbSeparator } from './composables/breadcrumbs/breadcrumb-separator.component';
 export type { Breadcrumb, BreadcrumbsProps, BreadcrumbItemProps } from './composables/breadcrumbs/breadcrumbs.types';
+
+export { Pagination } from './composables/pagination/pagination.component';
+export { PaginationItem } from './composables/pagination/pagination-item.component';
+export { PaginationNext, PaginationPrevious } from './composables/pagination/pagination-direction.component';
+export { PaginationEllipsis } from './composables/pagination/pagination-ellipsis.component';
+export type {
+    PaginationProps,
+    PaginationItemProps,
+    PaginationDirectionProps,
+} from './composables/pagination/pagination.types';

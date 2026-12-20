@@ -87,6 +87,10 @@
         --runes-link-current-weight: var(--runes-font-weight-650);
         --runes-link-underline-offset: var(--runes-offset-underline);
 
+        --runes-pagination-gap: var(--runes-space-2);
+        --runes-pagination-item-size: var(--runes-space-16);
+        --runes-pagination-padding-inline: var(--runes-space-3);
+
         --runes-panel-padding: var(--runes-space-8);
 
         --runes-popover-font-size: var(--runes-font-size-lg);
