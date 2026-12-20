@@ -1,28 +1,29 @@
+@import './tokens.css';
+@import './definitions.css';
 @import './controls.css';
+
 @layer runes {
     @scope (:root:not([data-runes-theme]), [data-runes-theme='runes']) to ([data-runes-theme]) {
         :scope {
-            --runes-font: ui-sans-serif, system-ui, sans-serif;
-            --runes-control-height: 2.5rem;
-            --runes-pill-padding: 0.25em 0.8em;
-            --runes-badge-padding: 0.15em 0.5em;
-            --runes-radius: 0.375rem;
-            --runes-background: light-dark(#fafafa, #101010);
-            --runes-surface: light-dark(white, #191919);
-            --runes-overlay: light-dark(white, #222);
-            --runes-border: light-dark(#e0e0e0, #383838);
-            --runes-text: light-dark(#171717, #f5f5f5);
-            --runes-text-muted: light-dark(#606060, #aaa);
+            --runes-font: var(--runes-font-sans);
+            --runes-control-height: var(--runes-space-20);
+            --runes-pill-padding: var(--runes-space-2) var(--runes-space-5);
+            --runes-badge-padding: var(--runes-space-1) var(--runes-space-3);
+            --runes-radius: var(--runes-space-3);
+            --runes-background: var(--runes-gray-1);
+            --runes-surface: var(--runes-gray-2);
+            --runes-overlay: var(--runes-gray-3);
+            --runes-border: var(--runes-gray-4);
+            --runes-text: var(--runes-gray-7);
+            --runes-text-muted: var(--runes-gray-5);
             --runes-accent: var(--runes-text);
-        }
-        [data-rune][data-variant='neutral'] {
-            --tone: light-dark(#525252, #bdbdbd);
-        }
-        [data-rune='button'][data-style='solid']:is(:hover:enabled, :any-link:hover) {
-            background: color-mix(in srgb, var(--tone) 90%, var(--runes-background));
-        }
-        [data-rune='popover'] {
-            box-shadow: 0 4px 16px #0001;
+            --runes-neutral: var(--runes-gray-6);
+            --runes-popover-shadow: var(--runes-shadow-sm);
+            --runes-button-solid-hover-mix: 90%;
+            --runes-button-solid-hover-base: var(--runes-background);
+            --runes-button-ghost-icon-color: var(--runes-neutral);
+            --runes-button-ghost-icon-hover-background: color-mix(in srgb, var(--runes-neutral) 10%, transparent);
+            --runes-button-ghost-icon-hover-color: var(--runes-neutral);
         }
     }
 }

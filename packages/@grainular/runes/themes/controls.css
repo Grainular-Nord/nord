@@ -58,46 +58,45 @@
         ) {
             --tone: var(--runes-accent);
             &[data-variant='danger'] {
-                --tone: light-dark(#b7213b, #ff92a4);
+                --tone: var(--runes-danger);
             }
             &[data-variant='success'] {
-                --tone: light-dark(#1a7f45, #6fd69a);
+                --tone: var(--runes-success);
             }
             &[data-variant='warning'] {
-                --tone: light-dark(#9a5b00, #f2c35b);
+                --tone: var(--runes-warning);
             }
             &[data-variant='neutral'] {
-                --tone: var(--runes-text);
+                --tone: var(--runes-neutral);
             }
         }
         [data-rune='badge'] {
             padding: var(--runes-badge-padding);
-            min-inline-size: 1.65em;
+            min-inline-size: var(--runes-badge-min-width);
             justify-content: center;
-            border-radius: min(var(--runes-radius), 0.4em);
+            border-radius: min(var(--runes-radius), var(--runes-badge-max-radius));
             font-variant-numeric: tabular-nums;
-            &[data-shape='pill'] {
-                padding: var(--runes-pill-padding);
-                border-radius: 999px;
-            }
-        }
-        [data-rune='badge'] {
             display: inline-flex;
             align-items: center;
-            gap: 0.35em;
+            gap: var(--runes-badge-gap);
             vertical-align: middle;
             box-sizing: border-box;
             max-inline-size: 100%;
             overflow-wrap: anywhere;
-            border: 1px solid transparent;
-            font: 600 0.8125rem/1.35 var(--runes-font);
+            border: var(--runes-border-width) solid transparent;
+            font: var(--runes-title-weight) var(--runes-badge-font-size)/var(--runes-inline-line-height)
+                var(--runes-font);
             color: var(--tone);
             background: color-mix(in srgb, var(--tone) 10%, transparent);
+            &[data-shape='pill'] {
+                padding: var(--runes-pill-padding);
+                border-radius: var(--runes-radius-full);
+            }
             &[data-size='sm'] {
-                font-size: 0.75rem;
+                font-size: var(--runes-badge-font-size-sm);
             }
             &[data-size='lg'] {
-                font-size: 0.9375rem;
+                font-size: var(--runes-badge-font-size-lg);
             }
             &[data-style='solid'] {
                 color: var(--runes-background);
@@ -114,11 +113,11 @@
         [data-rune='panel'] {
             box-sizing: border-box;
             min-inline-size: 0;
-            border: 1px solid var(--runes-border);
+            border: var(--runes-border-width) solid var(--runes-border);
             border-radius: var(--runes-radius);
             background: var(--runes-surface);
             color: var(--runes-text);
-            padding: var(--runes-panel-padding, 1rem);
+            padding: var(--runes-panel-padding);
             &[data-padding='none'] {
                 padding: 0;
             }
@@ -126,11 +125,11 @@
         [data-rune='callout'] {
             box-sizing: border-box;
             display: flex;
-            gap: 0.75rem;
+            gap: var(--runes-callout-gap);
             min-inline-size: 0;
-            padding: 0.875rem 1rem;
-            border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--runes-border));
-            border-inline-start: 3px solid var(--tone);
+            padding: var(--runes-callout-padding);
+            border: var(--runes-border-width) solid color-mix(in srgb, var(--tone) 32%, var(--runes-border));
+            border-inline-start: var(--runes-callout-accent-width) solid var(--tone);
             border-radius: var(--runes-radius);
             background: color-mix(in srgb, var(--tone) 7%, var(--runes-surface));
             color: var(--runes-text);
@@ -139,18 +138,18 @@
                 display: inline-flex;
                 color: var(--tone);
                 & svg {
-                    inline-size: 1.15em;
-                    block-size: 1.15em;
+                    inline-size: var(--runes-icon-size);
+                    block-size: var(--runes-icon-size);
                 }
             }
             > [data-part='body'] {
                 display: grid;
-                gap: 0.25rem;
+                gap: var(--runes-callout-body-gap);
                 flex: 1;
                 min-inline-size: 0;
             }
             > [data-part='body'] > [data-part='title'] {
-                font-weight: 600;
+                font-weight: var(--runes-title-weight);
                 & :is(h1, h2, h3, h4, h5, h6) {
                     margin: 0;
                     font: inherit;
@@ -168,8 +167,8 @@
             > [data-part='body'] > [data-part='actions'] {
                 display: flex;
                 flex-wrap: wrap;
-                gap: 0.5rem;
-                margin-block-start: 0.5rem;
+                gap: var(--runes-action-gap);
+                margin-block-start: var(--runes-callout-actions-offset);
             }
         }
         [data-rune='avatar'] {
@@ -178,23 +177,22 @@
             place-items: center;
             vertical-align: middle;
             flex: none;
-            inline-size: 2.5rem;
-            block-size: 2.5rem;
+            --size: var(--runes-avatar-size);
+            inline-size: var(--size);
+            block-size: var(--size);
             overflow: hidden;
             border-radius: 50%;
             background: color-mix(in srgb, var(--runes-text) 8%, var(--runes-surface));
             color: var(--runes-text);
-            font-size: 0.875rem;
-            font-weight: 600;
+            font-size: var(--runes-avatar-font-size);
+            font-weight: var(--runes-title-weight);
             &[data-size='sm'] {
-                inline-size: 2rem;
-                block-size: 2rem;
-                font-size: 0.75rem;
+                --size: var(--runes-avatar-size-sm);
+                font-size: var(--runes-avatar-font-size-sm);
             }
             &[data-size='lg'] {
-                inline-size: 3rem;
-                block-size: 3rem;
-                font-size: 1rem;
+                --size: var(--runes-avatar-size-lg);
+                font-size: var(--runes-avatar-font-size-lg);
             }
             > [data-part='image'] {
                 inline-size: 100%;
@@ -209,10 +207,10 @@
             inline-size: 100%;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.75rem;
+            gap: var(--runes-item-gap);
             min-inline-size: 0;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--runes-border);
+            padding: var(--runes-item-padding);
+            border: var(--runes-border-width) solid var(--runes-border);
             border-radius: var(--runes-radius);
             background: var(--runes-surface);
             color: var(--runes-text);
@@ -227,11 +225,11 @@
             }
             > [data-part='body'] {
                 display: grid;
-                flex: 1 1 8rem;
+                flex: 1 1 var(--runes-item-body-basis);
                 min-inline-size: 0;
-                gap: 0.125rem;
+                gap: var(--runes-item-body-gap);
                 > [data-part='title'] {
-                    font-weight: 600;
+                    font-weight: var(--runes-title-weight);
                 }
                 > [data-part='content'],
                 > [data-part='description'] {
@@ -242,7 +240,7 @@
                 display: flex;
                 flex-wrap: wrap;
                 align-items: center;
-                gap: 0.5rem;
+                gap: var(--runes-action-gap);
                 min-inline-size: 0;
             }
         }
@@ -251,9 +249,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
+            gap: var(--runes-empty-gap);
             min-inline-size: 0;
-            padding: 2.5rem 1.5rem;
+            padding: var(--runes-empty-padding);
             border-radius: var(--runes-radius);
             border: var(--runes-empty-border, none);
             background: var(--runes-empty-background, none);
@@ -263,19 +261,19 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                inline-size: 2.5rem;
-                block-size: 2.5rem;
-                margin-block-end: 0.25rem;
+                inline-size: var(--runes-empty-icon-box-size);
+                block-size: var(--runes-empty-icon-box-size);
+                margin-block-end: var(--runes-empty-icon-offset);
                 border-radius: var(--runes-radius);
                 background: color-mix(in srgb, var(--runes-text) 6%, transparent);
                 color: var(--runes-text-muted);
                 & svg {
-                    inline-size: 1.25rem;
-                    block-size: 1.25rem;
+                    inline-size: var(--runes-empty-icon-size);
+                    block-size: var(--runes-empty-icon-size);
                 }
             }
             > [data-part='title'] {
-                font-weight: 600;
+                font-weight: var(--runes-title-weight);
                 & :is(h1, h2, h3, h4, h5, h6) {
                     margin: 0;
                     font: inherit;
@@ -290,7 +288,7 @@
             }
             > [data-part='description'],
             > [data-part='content'] {
-                max-inline-size: 40ch;
+                max-inline-size: var(--runes-empty-content-width);
                 color: var(--runes-text-muted);
                 & > :first-child {
                     margin-block-start: 0;
@@ -303,8 +301,8 @@
                 display: flex;
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 0.5rem;
-                margin-block-start: 0.75rem;
+                gap: var(--runes-action-gap);
+                margin-block-start: var(--runes-empty-actions-offset);
             }
         }
         [data-rune='card'] {
@@ -313,7 +311,7 @@
             flex-direction: column;
             min-inline-size: 0;
             overflow: hidden;
-            border: 1px solid var(--runes-border);
+            border: var(--runes-border-width) solid var(--runes-border);
             border-radius: var(--runes-radius);
             background: var(--runes-surface);
             color: var(--runes-text);
@@ -327,39 +325,39 @@
                 }
             }
             > [data-part='header'] {
-                padding: 1rem 1rem 0;
-                font-weight: 600;
+                padding: var(--runes-card-padding) var(--runes-card-padding) 0;
+                font-weight: var(--runes-title-weight);
                 & :is(h1, h2, h3, h4, h5, h6) {
                     margin: 0;
                     font: inherit;
                 }
             }
             > [data-part='header'] > [data-part='description'] {
-                margin-block-start: 0.25rem;
-                font-weight: 400;
+                margin-block-start: var(--runes-card-description-gap);
+                font-weight: var(--runes-body-weight);
                 color: var(--runes-text-muted);
             }
             > [data-part='content'] {
-                padding: 1rem;
+                padding: var(--runes-card-padding);
                 flex: 1;
                 color: var(--runes-text-muted);
             }
             > [data-part='header'] + [data-part='content'] {
-                padding-block-start: 0.5rem;
+                padding-block-start: var(--runes-card-content-gap);
             }
             > [data-part='footer'] {
                 display: flex;
                 flex-wrap: wrap;
                 align-items: center;
-                gap: 0.5rem;
-                padding: 0 1rem 1rem;
+                gap: var(--runes-action-gap);
+                padding: 0 var(--runes-card-padding) var(--runes-card-padding);
             }
             > [data-part='header']:last-child {
-                padding-block-end: 1rem;
+                padding-block-end: var(--runes-card-padding);
             }
             > [data-part='footer']:first-child,
             > :not([data-part='content']) + [data-part='footer'] {
-                padding-block-start: 1rem;
+                padding-block-start: var(--runes-card-padding);
             }
         }
         [data-rune='details'] {
@@ -367,18 +365,18 @@
             min-inline-size: 0;
             color: var(--runes-text);
             &[data-style='outline'] {
-                border: 1px solid var(--runes-border);
+                border: var(--runes-border-width) solid var(--runes-border);
                 border-radius: var(--runes-radius);
             }
             > summary {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 0.75rem;
-                padding: 0.625rem 0.875rem;
+                gap: var(--runes-details-gap);
+                padding: var(--runes-details-padding-block) var(--runes-details-padding-inline);
                 border-radius: var(--runes-radius);
                 cursor: pointer;
-                font-weight: 600;
+                font-weight: var(--runes-title-weight);
                 list-style: none;
                 &::-webkit-details-marker {
                     display: none;
@@ -386,23 +384,23 @@
                 &::after {
                     content: '';
                     flex: none;
-                    inline-size: 0.5em;
-                    block-size: 0.5em;
-                    border-inline-end: 2px solid currentColor;
-                    border-block-end: 2px solid currentColor;
+                    inline-size: var(--runes-details-chevron-size);
+                    block-size: var(--runes-details-chevron-size);
+                    border-inline-end: var(--runes-stroke-width) solid currentColor;
+                    border-block-end: var(--runes-stroke-width) solid currentColor;
                     transform: rotate(45deg);
-                    transition: transform 0.15s ease;
+                    transition: transform var(--runes-details-duration) ease;
                 }
                 &:focus-visible {
-                    outline: 2px solid var(--runes-accent);
-                    outline-offset: 2px;
+                    outline: var(--runes-focus-width) solid var(--runes-focus-color, var(--runes-accent));
+                    outline-offset: var(--runes-focus-offset);
                 }
             }
             &[open] > summary::after {
                 transform: rotate(225deg);
             }
             > [data-part='content'] {
-                padding: 0 0.875rem 0.75rem;
+                padding: 0 var(--runes-details-padding-inline) var(--runes-details-content-padding-end);
                 color: var(--runes-text-muted);
             }
             @media (prefers-reduced-motion: reduce) {
@@ -416,78 +414,77 @@
             margin: 0;
             background: none;
             border: 0;
-            border-block-start: 1px solid var(--runes-border);
+            border-block-start: var(--runes-border-width) solid var(--runes-border);
             inline-size: 100%;
             block-size: 0;
             &[aria-orientation='vertical'] {
                 align-self: stretch;
                 inline-size: 0;
                 block-size: auto;
-                min-block-size: 1em;
+                min-block-size: var(--runes-separator-min-height);
                 border-block-start: 0;
-                border-inline-start: 1px solid var(--runes-border);
+                border-inline-start: var(--runes-border-width) solid var(--runes-border);
             }
         }
         [data-rune='kbd'] {
             display: inline-block;
             box-sizing: border-box;
-            min-inline-size: 1.75em;
+            min-inline-size: var(--runes-kbd-min-width);
             max-inline-size: 100%;
-            padding: 0.125em 0.45em;
-            border: 1px solid var(--runes-border);
-            border-block-end-width: 2px;
-            border-radius: min(var(--runes-radius), 0.35em);
+            padding: var(--runes-kbd-padding);
+            border: var(--runes-border-width) solid var(--runes-border);
+            border-block-end-width: var(--runes-stroke-width);
+            border-radius: min(var(--runes-radius), var(--runes-kbd-max-radius));
             background: var(--runes-surface);
             color: var(--runes-text);
-            font:
-                500 0.8125rem/1.35 ui-monospace,
-                monospace;
+            font: var(--runes-kbd-font-weight) var(--runes-kbd-font-size)/var(--runes-inline-line-height)
+                var(--runes-kbd-font);
             text-align: center;
             overflow-wrap: anywhere;
             &[data-size='sm'] {
-                font-size: 0.75rem;
+                font-size: var(--runes-kbd-font-size-sm);
             }
             &[data-size='lg'] {
-                font-size: 0.9375rem;
+                font-size: var(--runes-kbd-font-size-lg);
             }
         }
         [data-rune='link'] {
             color: var(--tone);
             text-decoration: underline;
-            text-underline-offset: 0.2em;
-            text-decoration-thickness: 1px;
-            border-radius: 2px;
+            text-underline-offset: var(--runes-link-underline-offset);
+            text-decoration-thickness: var(--runes-border-width);
+            border-radius: var(--runes-radius-sm);
             &[data-underline='hover'] {
                 text-decoration-color: transparent;
             }
             &:hover {
-                text-decoration-thickness: 2px;
+                text-decoration-thickness: var(--runes-stroke-width);
                 text-decoration-color: currentcolor;
             }
             &:focus-visible {
-                outline: 2px solid var(--runes-accent);
-                outline-offset: 2px;
+                outline: var(--runes-focus-width) solid var(--runes-focus-color, var(--runes-accent));
+                outline-offset: var(--runes-focus-offset);
             }
             &[aria-current='page'] {
-                font-weight: 650;
+                font-weight: var(--runes-link-current-weight);
             }
         }
         progress[data-rune='progress'] {
-            inline-size: 16rem;
+            inline-size: var(--runes-progress-width);
             max-inline-size: 100%;
-            block-size: 0.5rem;
+            block-size: var(--runes-progress-height);
             vertical-align: middle;
             accent-color: var(--tone);
             &[data-size='sm'] {
-                block-size: 0.25rem;
+                block-size: var(--runes-progress-height-sm);
             }
             &[data-size='lg'] {
-                block-size: 0.75rem;
+                block-size: var(--runes-progress-height-lg);
             }
             @media (forced-colors: none) {
                 appearance: none;
                 border: 0;
-                border-radius: 999px;
+                border-radius: var(--runes-radius-full);
                 overflow: hidden;
                 background: var(--runes-border);
                 &::-webkit-progress-bar {
@@ -505,32 +502,32 @@
                         background: transparent;
                     }
                     @media (prefers-reduced-motion: no-preference) {
-                        animation: runes-progress 1.2s ease-in-out infinite alternate;
+                        animation: runes-progress var(--runes-progress-duration) ease-in-out infinite alternate;
                     }
                 }
             }
         }
         [data-rune='spinner'] {
-            --size: 1.25rem;
+            --size: var(--runes-spinner-size);
             display: inline-flex;
             align-items: center;
             vertical-align: middle;
             &[data-size='sm'] {
-                --size: 1rem;
+                --size: var(--runes-spinner-size-sm);
             }
             &[data-size='lg'] {
-                --size: 1.75rem;
+                --size: var(--runes-spinner-size-lg);
             }
             & [data-part='ring'] {
                 box-sizing: border-box;
                 inline-size: var(--size);
                 block-size: var(--size);
-                border: 2px solid color-mix(in srgb, var(--tone) 24%, transparent);
+                border: var(--runes-stroke-width) solid color-mix(in srgb, var(--tone) 24%, transparent);
                 border-top-color: var(--tone);
                 border-radius: 50%;
-                animation: runes-spin 0.8s linear infinite;
+                animation: runes-spin var(--runes-spinner-duration) linear infinite;
                 @media (prefers-reduced-motion: reduce) {
-                    animation-duration: 3s;
+                    animation-duration: var(--runes-spinner-reduced-duration);
                 }
             }
         }
@@ -541,23 +538,24 @@
             justify-content: center;
             align-items: center;
             vertical-align: middle;
-            gap: 0.45rem;
-            padding: 0 calc(var(--height) * 0.4);
+            gap: var(--runes-button-gap);
+            padding: 0 var(--runes-button-padding-inline, calc(var(--height) * 0.4));
             min-height: var(--height);
-            border: 1px solid transparent;
+            border: var(--runes-border-width) solid transparent;
             border-radius: var(--runes-radius);
-            font: 550 0.875rem/1.3 var(--runes-font);
+            font: var(--runes-button-font-weight) var(--runes-button-font-size)/var(--runes-button-line-height)
+                var(--runes-font);
             cursor: pointer;
             text-decoration: none;
             background: var(--tone);
             color: var(--runes-background);
             &[data-size='sm'] {
-                --height: calc(var(--runes-control-height) - 0.5rem);
-                font-size: 0.8125rem;
+                --height: var(--runes-control-height-sm, calc(var(--runes-control-height) - var(--runes-control-step)));
+                font-size: var(--runes-button-font-size-sm);
             }
             &[data-size='lg'] {
-                --height: calc(var(--runes-control-height) + 0.5rem);
-                font-size: 1rem;
+                --height: var(--runes-control-height-lg, calc(var(--runes-control-height) + var(--runes-control-step)));
+                font-size: var(--runes-button-font-size-lg);
             }
             &[data-style='outline'],
             &[data-style='ghost'] {
@@ -571,20 +569,31 @@
             &:any-link:hover {
                 background: color-mix(in srgb, var(--tone) 10%, transparent);
                 &[data-style='solid'] {
-                    background: color-mix(in srgb, var(--tone) 89%, var(--runes-text));
+                    background: color-mix(
+                        in srgb,
+                        var(--tone) var(--runes-button-solid-hover-mix),
+                        var(--runes-button-solid-hover-base)
+                    );
                 }
             }
             &:focus-visible {
-                outline: 2px solid var(--runes-accent);
-                outline-offset: 3px;
+                outline: var(--runes-focus-width) solid var(--runes-focus-color, var(--runes-accent));
+                outline-offset: var(--runes-button-focus-offset);
             }
             &:disabled {
-                opacity: 0.48;
+                opacity: var(--runes-disabled-opacity);
                 cursor: not-allowed;
             }
             & svg {
-                width: 1.15em;
-                height: 1.15em;
+                width: var(--runes-icon-size);
+                height: var(--runes-icon-size);
+            }
+        }
+        [data-rune='button'][data-shape='icon'][data-style='ghost'][data-variant='neutral'] {
+            color: var(--runes-button-ghost-icon-color);
+            &:hover:enabled {
+                background: var(--runes-button-ghost-icon-hover-background);
+                color: var(--runes-button-ghost-icon-hover-color);
             }
         }
         [data-rune='button'][data-shape='icon'] {
@@ -596,14 +605,14 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                padding: 0.375rem 0.75rem;
+                padding: var(--runes-button-group-text-padding);
                 background: var(--runes-surface);
                 color: var(--runes-text);
-                border: 1px solid var(--runes-border);
+                border: var(--runes-border-width) solid var(--runes-border);
                 border-radius: var(--runes-radius);
             }
             > [data-part='separator'] {
-                flex: 0 0 1px;
+                flex: 0 0 var(--runes-border-width);
                 align-self: stretch;
                 background: var(--runes-border);
             }
@@ -622,7 +631,7 @@
                 }
                 > :is([data-rune='button'][data-style='outline'], [data-part='text'])
                     + :is([data-rune='button'][data-style='outline'], [data-part='text']) {
-                    margin-inline-start: -1px;
+                    margin-inline-start: calc(-1 * var(--runes-border-width));
                 }
             }
 
@@ -637,20 +646,22 @@
                 }
                 > :is([data-rune='button'][data-style='outline'], [data-part='text'])
                     + :is([data-rune='button'][data-style='outline'], [data-part='text']) {
-                    margin-block-start: -1px;
+                    margin-block-start: calc(-1 * var(--runes-border-width));
                 }
             }
         }
         [data-rune='popover'] {
             box-sizing: border-box;
-            max-width: min(24rem, 90vw);
-            max-height: 80dvh;
+            max-width: min(var(--runes-popover-width), var(--runes-popover-max-width));
+            max-height: var(--runes-popover-max-height);
             background: var(--runes-overlay);
+            box-shadow: var(--runes-popover-shadow);
             color: var(--runes-text);
-            border: 1px solid var(--runes-border);
+            border: var(--runes-border-width) solid var(--runes-border);
             border-radius: var(--runes-radius);
-            padding: 1rem;
-            font: 400 0.9375rem/1.5 var(--runes-font);
+            padding: var(--runes-popover-padding);
+            font: var(--runes-body-weight) var(--runes-popover-font-size)/var(--runes-body-line-height)
+                var(--runes-font);
         }
     }
 }

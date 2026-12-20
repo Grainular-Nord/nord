@@ -1,0 +1,79 @@
+@layer runes {
+    /* Base scales and palettes. Each theme region resolves its own values. */
+    :where(:root, [data-runes-theme]) {
+        --runes-space-unit: 0.125rem;
+        --runes-space-1: var(--runes-space-unit);
+        --runes-space-2: calc(2 * var(--runes-space-unit));
+        --runes-space-3: calc(3 * var(--runes-space-unit));
+        --runes-space-4: calc(4 * var(--runes-space-unit));
+        --runes-space-5: calc(5 * var(--runes-space-unit));
+        --runes-space-6: calc(6 * var(--runes-space-unit));
+        --runes-space-7: calc(7 * var(--runes-space-unit));
+        --runes-space-8: calc(8 * var(--runes-space-unit));
+        --runes-space-10: calc(10 * var(--runes-space-unit));
+        --runes-space-11: calc(11 * var(--runes-space-unit));
+        --runes-space-12: calc(12 * var(--runes-space-unit));
+        --runes-space-14: calc(14 * var(--runes-space-unit));
+        --runes-space-16: calc(16 * var(--runes-space-unit));
+        --runes-space-18: calc(18 * var(--runes-space-unit));
+        --runes-space-20: calc(20 * var(--runes-space-unit));
+        --runes-space-24: calc(24 * var(--runes-space-unit));
+
+        --runes-font-mono: ui-monospace, monospace;
+        --runes-font-size-xs: 0.75rem;
+        --runes-font-size-sm: 0.8125rem;
+        --runes-font-size-md: 0.875rem;
+        --runes-font-size-lg: 0.9375rem;
+        --runes-font-size-xl: 1rem;
+        --runes-font-weight-normal: 400;
+        --runes-font-weight-medium: 500;
+        --runes-font-weight-semibold: 600;
+        --runes-line-height-compact: 1.35;
+        --runes-line-height-body: 1.5;
+
+        --runes-font-sans: ui-sans-serif, system-ui, sans-serif;
+        --runes-font-weight-550: 550;
+        --runes-font-weight-650: 650;
+        --runes-line-height-tight: 1.3;
+        --runes-offset-underline: 0.2em;
+        --runes-em: 1em;
+        --runes-em-lg: 1.15em;
+
+        --runes-line-thin: 1px;
+        --runes-line-medium: 2px;
+        --runes-line-thick: 3px;
+        --runes-radius-round: 999px;
+        --runes-width-sm: 8rem;
+        --runes-width-md: 16rem;
+        --runes-width-lg: 24rem;
+        --runes-measure-short: 40ch;
+        --runes-viewport-width: 90vw;
+        --runes-viewport-height: 80dvh;
+        --runes-shadow-sm: 0 4px 16px #0001;
+        --runes-opacity-muted: 0.48;
+        --runes-duration-fast: 0.15s;
+        --runes-duration-moderate: 0.8s;
+        --runes-duration-slow: 1.2s;
+        --runes-duration-reduced: 3s;
+
+        --runes-red: light-dark(#b7213b, #ff92a4);
+        --runes-green: light-dark(#1a7f45, #6fd69a);
+        --runes-amber: light-dark(#9a5b00, #f2c35b);
+
+        --runes-gray-1: light-dark(#fafafa, #101010);
+        --runes-gray-2: light-dark(white, #191919);
+        --runes-gray-3: light-dark(white, #222);
+        --runes-gray-4: light-dark(#e0e0e0, #383838);
+        --runes-gray-5: light-dark(#606060, #aaa);
+        --runes-gray-6: light-dark(#525252, #bdbdbd);
+        --runes-gray-7: light-dark(#171717, #f5f5f5);
+
+        --runes-slate-1: light-dark(oklch(0.967 0.003 250), oklch(0.135 0.008 250));
+        --runes-slate-2: light-dark(oklch(0.985 0.002 250), oklch(0.165 0.009 250));
+        --runes-slate-3: light-dark(white, oklch(0.205 0.01 250));
+        --runes-slate-4: light-dark(oklch(0.9 0.006 250), oklch(0.27 0.012 250));
+        --runes-slate-5: light-dark(oklch(0.5 0.014 250), oklch(0.7 0.012 250));
+        --runes-slate-7: light-dark(oklch(0.205 0.01 250), oklch(0.94 0.003 250));
+        --runes-blue: light-dark(oklch(0.51 0.19 255), oklch(0.76 0.13 255));
+    }
+}

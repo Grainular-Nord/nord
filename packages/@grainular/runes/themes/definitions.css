@@ -1,0 +1,109 @@
+@layer runes {
+    /* Shared definitions. Theme entry points supply palette, density and font choices. */
+    :where(:root, [data-runes-theme]) {
+        --runes-border-width: var(--runes-line-thin);
+        --runes-stroke-width: var(--runes-line-medium);
+        --runes-focus-width: var(--runes-line-medium);
+        --runes-focus-offset: var(--runes-line-medium);
+        --runes-radius-sm: var(--runes-space-1);
+        --runes-radius-full: var(--runes-radius-round);
+        --runes-icon-size: var(--runes-em-lg);
+        --runes-control-step: var(--runes-space-4);
+        --runes-danger: var(--runes-red);
+        --runes-success: var(--runes-green);
+        --runes-warning: var(--runes-amber);
+        --runes-disabled-opacity: var(--runes-opacity-muted);
+        --runes-title-weight: var(--runes-font-weight-semibold);
+        --runes-body-weight: var(--runes-font-weight-normal);
+        --runes-body-line-height: var(--runes-line-height-body);
+        --runes-inline-line-height: var(--runes-line-height-compact);
+        --runes-action-gap: var(--runes-space-4);
+
+        --runes-avatar-font-size: var(--runes-font-size-md);
+        --runes-avatar-font-size-lg: var(--runes-font-size-xl);
+        --runes-avatar-font-size-sm: var(--runes-font-size-xs);
+        --runes-avatar-size: var(--runes-space-20);
+        --runes-avatar-size-lg: var(--runes-space-24);
+        --runes-avatar-size-sm: var(--runes-space-16);
+
+        --runes-badge-font-size: var(--runes-font-size-sm);
+        --runes-badge-font-size-lg: var(--runes-font-size-lg);
+        --runes-badge-font-size-sm: var(--runes-font-size-xs);
+        --runes-badge-gap: var(--runes-space-2);
+        --runes-badge-max-radius: var(--runes-space-3);
+        --runes-badge-min-width: var(--runes-space-11);
+
+        --runes-button-focus-offset: var(--runes-line-thick);
+        --runes-button-font-size: var(--runes-font-size-md);
+        --runes-button-font-size-lg: var(--runes-font-size-xl);
+        --runes-button-font-size-sm: var(--runes-font-size-sm);
+        --runes-button-font-weight: var(--runes-font-weight-550);
+        --runes-button-gap: var(--runes-space-4);
+        --runes-button-group-text-padding: var(--runes-space-3) var(--runes-space-6);
+        --runes-button-line-height: var(--runes-line-height-tight);
+
+        --runes-callout-accent-width: var(--runes-line-thick);
+        --runes-callout-actions-offset: var(--runes-space-4);
+        --runes-callout-body-gap: var(--runes-space-2);
+        --runes-callout-gap: var(--runes-space-6);
+        --runes-callout-padding: var(--runes-space-7) var(--runes-space-8);
+
+        --runes-card-content-gap: var(--runes-space-4);
+        --runes-card-description-gap: var(--runes-space-2);
+        --runes-card-padding: var(--runes-space-8);
+
+        --runes-details-chevron-size: var(--runes-space-4);
+        --runes-details-content-padding-end: var(--runes-space-6);
+        --runes-details-duration: var(--runes-duration-fast);
+        --runes-details-gap: var(--runes-space-6);
+        --runes-details-padding-block: var(--runes-space-5);
+        --runes-details-padding-inline: var(--runes-space-7);
+
+        --runes-empty-actions-offset: var(--runes-space-6);
+        --runes-empty-content-width: var(--runes-measure-short);
+        --runes-empty-gap: var(--runes-space-4);
+        --runes-empty-icon-box-size: var(--runes-space-20);
+        --runes-empty-icon-offset: var(--runes-space-2);
+        --runes-empty-icon-size: var(--runes-space-10);
+        --runes-empty-padding: var(--runes-space-20) var(--runes-space-12);
+
+        --runes-item-body-basis: var(--runes-width-sm);
+        --runes-item-body-gap: var(--runes-space-1);
+        --runes-item-gap: var(--runes-space-6);
+        --runes-item-padding: var(--runes-space-6) var(--runes-space-8);
+
+        --runes-kbd-font: var(--runes-font-mono);
+        --runes-kbd-font-size: var(--runes-font-size-sm);
+        --runes-kbd-font-size-lg: var(--runes-font-size-lg);
+        --runes-kbd-font-size-sm: var(--runes-font-size-xs);
+        --runes-kbd-font-weight: var(--runes-font-weight-medium);
+        --runes-kbd-max-radius: var(--runes-space-2);
+        --runes-kbd-min-width: var(--runes-space-11);
+        --runes-kbd-padding: var(--runes-space-1) var(--runes-space-3);
+
+        --runes-link-current-weight: var(--runes-font-weight-650);
+        --runes-link-underline-offset: var(--runes-offset-underline);
+
+        --runes-panel-padding: var(--runes-space-8);
+
+        --runes-popover-font-size: var(--runes-font-size-lg);
+        --runes-popover-max-height: var(--runes-viewport-height);
+        --runes-popover-max-width: var(--runes-viewport-width);
+        --runes-popover-padding: var(--runes-space-8);
+        --runes-popover-width: var(--runes-width-lg);
+
+        --runes-progress-duration: var(--runes-duration-slow);
+        --runes-progress-height: var(--runes-space-4);
+        --runes-progress-height-lg: var(--runes-space-6);
+        --runes-progress-height-sm: var(--runes-space-2);
+        --runes-progress-width: var(--runes-width-md);
+
+        --runes-separator-min-height: var(--runes-em);
+
+        --runes-spinner-duration: var(--runes-duration-moderate);
+        --runes-spinner-reduced-duration: var(--runes-duration-reduced);
+        --runes-spinner-size: var(--runes-space-10);
+        --runes-spinner-size-lg: var(--runes-space-14);
+        --runes-spinner-size-sm: var(--runes-space-8);
+    }
+}
