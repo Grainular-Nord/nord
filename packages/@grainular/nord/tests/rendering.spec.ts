@@ -1,10 +1,24 @@
 import { grain } from '@grainular/grains';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { $render, $unsafeHtml, html, mount, on, renderToString } from '../src';
+import { type PropsWithChildren, $render, $unsafeHtml, html, mount, on, renderToString } from '../src';
 import { setup } from './setup';
 
 describe('[Nørd Runtime] Rendering', () => {
     beforeEach(() => setup());
+
+    test('renders fragment arrays passed through PropsWithChildren in order', () => {
+        const Group = ({ children }: PropsWithChildren) => html`<div>${children}</div>`;
+        const App = () => Group({ children: [html`<b>One</b>`, html`<i>Two</i>`] });
+        const host = document.createElement('div');
+        const dispose = mount(App, { to: host });
+        expect([...host.querySelectorAll(':scope > div > *')].map((child) => child.outerHTML)).toEqual([
+            '<b>One</b>',
+            '<i>Two</i>',
+        ]);
+        expect(renderToString(App)).toBe('<div><b>One</b><i>Two</i></div>');
+        expect(renderToString(() => Group({ children: [] }))).toBe('<div></div>');
+        dispose();
+    });
 
     test('should preserve template whitespace', () => {
         const value = 'value';

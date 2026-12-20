@@ -15,11 +15,11 @@ export type ComponentProps = Record<PropertyKey, unknown>;
  *     html`<div class="card">${children}</div>`;
  * ```
  *
- * `children` may be a string, a `ComponentFragment`, a `StylableFragment`,
- * or `null` if no children are provided.
+ * Pass text, a single component fragment, an ordered array of fragments,
+ * or `null` for no content.
  */
 export type PropsWithChildren<T extends ComponentProps = Record<PropertyKey, unknown>> = {
-    children: string | ComponentFragment | null;
+    children: string | ComponentFragment | ComponentFragment[] | null;
 } & T;
 
 /**

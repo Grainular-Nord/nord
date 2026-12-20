@@ -64,7 +64,7 @@ Return an unsubscribe function to support automatic cleanup when the binding is 
 
 ### `PropsWithChildren`
 
-`PropsWithChildren<T>` adds a `children` field to a props object. Children are passed explicitly as a string, `ComponentFragment`, or `null`; they are ordinary props rather than a separate slot or special component syntax.
+`PropsWithChildren<T>` adds a `children` field to a props object. Pass a string, a `ComponentFragment`, a `ComponentFragment[]`, or `null`.
 
 ## Directives
 

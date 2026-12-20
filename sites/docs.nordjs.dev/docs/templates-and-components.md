@@ -68,7 +68,7 @@ The component is then called in a template with its props object: `${Greeting({ 
 
 ## Children
 
-Children are props with a familiar name, not a separate syntax feature. `PropsWithChildren<T>` adds a `children` field to a component’s own props type; callers provide the child string or fragment explicitly.
+`PropsWithChildren<T>` adds a `children` field to a component’s props. It accepts text, a fragment, an array of fragments, or `null`.
 
 ```ts title="card.ts"
 import { html, type PropsWithChildren } from '@grainular/nord';
@@ -85,6 +85,15 @@ export const Card = ({ title, children }: CardProps) => html`
 const article = Card({
     title: 'A card',
     children: html`<p>Its content is a normal fragment.</p>`,
+});
+```
+
+Pass several fragments in an array to render them in order.
+
+```ts
+Card({
+    title: 'Release notes',
+    children: [html`<p>New features</p>`, html`<p>Bug fixes</p>`],
 });
 ```
 
