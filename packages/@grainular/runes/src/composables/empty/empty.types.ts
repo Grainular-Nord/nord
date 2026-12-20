@@ -1,3 +1,3 @@
-import type { ChildrenOrSlots, Slot } from '../../core/children.types';
+import type { Slot } from '../../core/children.types';
 
-export type EmptyProps = ChildrenOrSlots<{ icon?: Slot; title?: Slot; content: Slot; actions?: Slot }>;
+export type EmptyProps = { children: Slot };

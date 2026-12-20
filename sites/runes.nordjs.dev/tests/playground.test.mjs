@@ -87,10 +87,28 @@ test('nested Card tags preserve explicit parts without an additional content wra
     assert.equal(rendered.match(/data-part="content"/g)?.length, 1);
 });
 
-test('clearing the Card footer removes the slot from preview and source', () => {
+test('a shared field updates both separators without passing a separator prop to Breadcrumbs', () => {
+    const preview = previewFor('Breadcrumbs', configFor('breadcrumbs'));
+    const example = preview.example({ ...readValues(preview.fields), separator: '›' });
+    assert.deepEqual(example.props, { label: 'Breadcrumb' });
+    assert.equal(renderToString(example.render).match(/›/g)?.length, 2);
+});
+
+test('clearing the image URL leaves only the Avatar fallback', () => {
+    const preview = previewFor('Avatar', configFor('avatar'));
+    const example = preview.example({ ...readValues(preview.fields), src: ' ' });
+    assert.deepEqual(example.props, { label: 'Runes', size: 'md' });
+    assert.deepEqual(
+        example.children.map((child) => child.component),
+        ['AvatarFallback'],
+    );
+    assert.doesNotMatch(renderToString(example.render), /<img/);
+});
+
+test('clearing the Card footer removes the part from preview and source', () => {
     const preview = previewFor('Card', configFor('card'));
     const example = preview.example({ ...readValues(preview.fields), footer: '' });
-    assert.ok(!('footer' in example.slots));
+    assert.doesNotMatch(source('Card', example.props, false, 'headless', example.children), /CardFooter|Button/);
     assert.doesNotMatch(renderToString(example.render), /<footer/);
     assert.ok(!('footer' in example.props));
 });
@@ -105,6 +123,7 @@ for (const { name, slug } of componentPages()) {
             new URLSearchParams(),
             new URLSearchParams({ indeterminate: 'true' }),
             new URLSearchParams({ orientation: 'vertical' }),
+            new URLSearchParams({ footer: '', src: '', actions: '', media: '', separator: '›', previousLabel: text }),
             new URLSearchParams({
                 children: text,
                 content: text,
@@ -119,8 +138,8 @@ for (const { name, slug } of componentPages()) {
         ]) {
             const example = preview.example(readValues(preview.fields, query));
             const expected = renderToString(example.render).trim();
-            const ts = source(name, example.props, false, 'headless', config.children, example.slots);
-            const tags = source(name, example.props, true, 'headless', config.children, example.slots);
+            const ts = source(name, example.props, false, 'headless', example.children);
+            const tags = source(name, example.props, true, 'headless', example.children);
             const compiled = transform(tags, { filename: 'example.nord' }).code;
             assert.equal(await renderExample(ts), expected);
             // Indentation between nested component tags becomes a whitespace text node.
@@ -135,4 +154,16 @@ test('shared themes override the saved preference only for supported themes', ()
     assert.equal(resolveTheme('unknown', 'aurora'), 'aurora');
     assert.equal(resolveTheme(null, 'aurora'), 'aurora');
     assert.equal(resolveTheme(null, 'unknown'), 'runes');
+});
+
+test('Nord examples keep short tags inline and indent long content and imports', () => {
+    const preview = previewFor('Pagination', configFor('pagination'));
+    const example = preview.example(readValues(preview.fields));
+    const text = source('Pagination', example.props, true, 'runes', example.children);
+    assert.ok(text.includes('import {\n    Pagination,\n    PaginationPrevious,'));
+    assert.ok(text.includes('\n        <PaginationItem href="?page=1">1</PaginationItem>'));
+    const long = source('CardContent', { children: 'Example '.repeat(10).trim() }, true, 'headless');
+    assert.ok(long.includes('    <CardContent>\n        Example '));
+    const attrs = source('Button', { label: 'A'.repeat(60), shape: 'icon', children: 'X' }, true, 'headless');
+    assert.ok(attrs.includes('    <Button\n        label='));
 });

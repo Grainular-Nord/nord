@@ -2,10 +2,17 @@ import type { ComponentFragment } from '@grainular/nord';
 import * as Runes from '@grainular/runes';
 import type { ChildExample, Fields, Values } from './examples';
 
+type ChildConfig = {
+    component: string;
+    props?: Values;
+    bind?: Record<string, string>;
+    optional?: boolean;
+    children?: ChildConfig[];
+};
+
 export type PlaygroundConfig = {
     fields: Fields;
-    children?: ChildExample[];
-    slots?: Record<string, ChildExample>;
+    children?: ChildConfig[];
     props?: Record<string, unknown>;
     groups?: Record<string, string[]>;
     gallery?: Values;
@@ -41,15 +48,12 @@ function resolveComponent(name: string) {
     return component;
 }
 
-export function previewFor(name: string, { fields, gallery, props, groups, icon, children, slots }: PlaygroundConfig) {
-    const component = resolveComponent(name);
-    const parts = Object.entries(slots ?? {}).map(([key, child]) => ({
-        key,
-        child,
-        render: resolveComponent(child.component),
-    }));
-    const childExamples = children?.map(({ component, props }) => ({ render: resolveComponent(component), props }));
+function renderChild({ component, props, children }: ChildExample): ComponentFragment {
+    return resolveComponent(component)(children ? { ...props, children: children.map(renderChild) } : props);
+}
 
+export function previewFor(name: string, { fields, gallery, props, groups, icon, children }: PlaygroundConfig) {
+    const component = resolveComponent(name);
     if (!fields || typeof fields !== 'object' || Array.isArray(fields))
         throw new Error(name + ' requires playground.fields');
     for (const [key, field] of Object.entries(fields)) {
@@ -76,30 +80,26 @@ export function previewFor(name: string, { fields, gallery, props, groups, icon,
             args[group] = Object.fromEntries(keys.map((key) => [key, args[key]]));
             for (const key of keys) delete args[key];
         }
-        const namedSlots: Record<string, ChildExample> = {};
-        for (const { key, child } of parts) {
-            if (Object.hasOwn(values, key)) {
-                delete args[key];
-                const content = values[key];
-                if (typeof content !== 'string') throw new Error(name + ': expected text for slot ' + key);
-                if (!content) continue;
-                namedSlots[key] = { ...child, props: { ...child.props, children: content } };
-            } else {
-                namedSlots[key] = child;
+        function bindChild(child: ChildConfig): ChildExample[] {
+            const props = { ...child.props };
+            for (const [prop, field] of Object.entries(child.bind ?? {})) {
+                const value = values[field];
+                if (!Object.hasOwn(fields, field) || value === undefined)
+                    throw new Error(name + ': unknown playground field ' + field);
+                delete args[field];
+                props[prop] = value;
             }
+            const nested = child.children?.flatMap(bindChild);
+            if (child.optional && Object.values(props).some((value) => typeof value === 'string' && !value.trim()))
+                return [];
+            if (nested?.length === 0) return [];
+            return [{ component: child.component, props, children: nested }];
         }
+        const parts = children?.flatMap(bindChild);
         return {
             props: args,
-            slots: namedSlots,
-            render: () => {
-                const rendered = { ...args };
-                for (const part of parts) {
-                    const slot = namedSlots[part.key];
-                    if (slot) rendered[part.key] = part.render(slot.props);
-                }
-                if (childExamples?.length) rendered.children = childExamples.map(({ render, props }) => render(props));
-                return component(rendered);
-            },
+            children: parts,
+            render: () => component(parts ? { ...args, children: parts.map(renderChild) } : args),
         };
     }
     return { fields, gallery, example };

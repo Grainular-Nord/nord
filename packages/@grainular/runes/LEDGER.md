@@ -39,16 +39,16 @@ A primitive represents one control or visual element. It can enhance native HTML
 
 ## Composables
 
-A composable assembles elements into a reusable interface. Allow callers to supply the parts they need. The individual controls retain their own behavior.
+A composable assembles elements into a reusable interface. Pass parts in display order through `children`. Keep configuration on the root and content on each part. The individual controls retain their own behavior.
 
 | Component                                                    | Status      | Parts and responsibility                                                            |
 | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
 | [ButtonGroup](src/composables/button-groups/button-group.md) | Implemented | Join related buttons while keeping each in the normal tab order                     |
-| [Details](src/composables/details/details.md)                | Implemented | Named `summary` slot and body over a native `details` element                       |
-| [Card](src/composables/cards/card.md)                        | Implemented | Named `media`, `header`, `footer` slots around the body; empty slots render nothing |
-| [Empty](src/composables/empty/empty.md)                      | Implemented | Empty state with `icon`, `title` and `actions` slots around a description           |
+| [Details](src/composables/details/details.md)                | Implemented | Compose a summary and content inside a native `details` element                     |
+| [Card](src/composables/cards/card.md)                        | Implemented | Group media, header, content and footer in an article                               |
+| [Empty](src/composables/empty/empty.md)                      | Implemented | Combine an illustration, title, description and actions                             |
 | [Item](src/composables/items/item.md)                        | Implemented | Compose a row with optional media, description, and actions                         |
-| [Callout](src/composables/callouts/callout.md)               | Implemented | Toned message with `icon`, `title` and `actions` slots; announced only when asked   |
+| [Callout](src/composables/callouts/callout.md)               | Implemented | Compose a message with an optional icon, actions and live announcement              |
 | [Avatar](src/composables/avatars/avatar.md)                  | Implemented | Pair an image with initials or an icon fallback                                     |
 | [Breadcrumbs](src/composables/breadcrumbs/breadcrumbs.md)    | Implemented | Render ordered navigation links and identify the current page                       |
 | [Pagination](src/composables/pagination/pagination.md)       | Implemented | Compose page links and previous and next controls from caller-supplied destinations |

@@ -2,9 +2,15 @@
 title: Callout
 description: Set a note, warning or error apart from the surrounding content.
 playground:
-    props: { icon: 'ⓘ' }
-    slots:
-        actions: { component: Button, props: { children: Rebuild, size: sm, style: outline } }
+    children:
+        - { component: CalloutIcon, props: { children: 'ⓘ' } }
+        - component: CalloutBody
+          children:
+              - { component: CalloutTitle, bind: { children: title } }
+              - { component: CalloutContent, bind: { children: content } }
+              - component: CalloutActions
+                children:
+                    - { component: Button, props: { children: Rebuild, size: sm, style: outline } }
     fields:
         title: { label: Title, initial: Rebuild required }
         content: { label: Content, initial: Run the build after changing the Runes source. }
@@ -13,59 +19,6 @@ playground:
 ---
 
 ## Usage
-
-Use a callout for a short message that the reader should notice, such as a note in documentation or a warning about an account. It stays in place as part of the page. It does not pop up, time out or block anything, so use a dialog when a decision is required.
-
-```ts
-import { Callout } from '@grainular/runes';
-
-export const RebuildNote = () =>
-    Callout({
-        title: 'Rebuild required',
-        content: 'Run the build after changing the Runes source.',
-    });
-```
-
-Use `variant` for the tone: `neutral` (the default), `primary`, `success`, `warning` or `danger`. Color supports the meaning but never replaces it, so say what happened in the title or text.
-
-All slots except the content are optional. `icon` sits before the text and is hidden from assistive technology. `title` takes text or a heading element at the right level for the page. `actions` takes one or more buttons or links.
-
-```ts
-import { html } from '@grainular/nord';
-import { Button, Callout } from '@grainular/runes';
-
-export const TrialEnding = (upgrade: () => void) =>
-    Callout({
-        variant: 'warning',
-        icon: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-        </svg>`,
-        title: html`<h3>Your trial ends in 3 days</h3>`,
-        content: 'Upgrade to keep your projects and shared workspaces.',
-        actions: [Button({ children: 'Upgrade', size: 'sm', onClick: upgrade })],
-    });
-```
-
-## Announcements
-
-By default a callout is part of the ordinary reading order. Set `announce: 'polite'` for a status update or `announce: 'assertive'` for an urgent alert.
-
-For reliable polite announcements, mount the status region first and update its text when the event occurs. Keep the message short. Test with the assistive technologies your readers use.
-
-```ts
-import { grain } from '@grainular/grains';
-import { html } from '@grainular/nord';
-import { Callout } from '@grainular/runes';
-
-export const message = grain('');
-export const SaveStatus = () => Callout({ announce: 'polite', content: html`${message}` });
-```
-
-Call `message.set('Settings saved')` after saving.
-
-## Parts
-
-Use `children` instead of named slots to render your own layout directly inside the root.
 
 Place `CalloutIcon` alongside `CalloutBody`. Inside the body, combine a title, content and optional `CalloutActions`.
 
@@ -85,3 +38,7 @@ export const Reminder = () =>
         ],
     });
 ```
+
+## Announcements
+
+Use `variant` to convey tone and explain what happened in the message itself. Callouts are silent by default. Choose `announce: 'polite'` for status updates or `announce: 'assertive'` for urgent alerts. For status updates, mount the region first and change its content when the event occurs.

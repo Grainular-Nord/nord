@@ -6,6 +6,19 @@ Runes provides components, directives and behavior factories for Nørd. The Java
 
 From the repository root, run `npm run docs:dev --workspace runes.nordjs.dev` to compare Runes, Aurora and native controls. Build the workspace packages first with `npm run build:packages`.
 
+## Compose parts
+
+Pass parts as `children` in display order. In `.nord` templates, nest the same parts directly inside the root. When migrating from named props, move each value into its corresponding part and omit parts you do not need.
+
+```ts
+import { Card, CardHeader, CardContent } from '@grainular/runes';
+
+export const Report = () =>
+    Card({
+        children: [CardHeader({ children: 'Quarterly report' }), CardContent({ children: 'Revenue grew 12%.' })],
+    });
+```
+
 ## Choose a theme
 
 Import `@grainular/runes/themes/runes.css` or `@grainular/runes/themes/aurora.css` for a page-wide theme. To compare themes, import both and explicitly set `data-runes-theme` on the root and each themed region to `runes`, `aurora` or `headless`. Without a root selection the last imported theme supplies the defaults.

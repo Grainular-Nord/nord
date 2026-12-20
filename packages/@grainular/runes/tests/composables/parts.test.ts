@@ -65,12 +65,6 @@ it('passes arbitrary children through without adding part wrappers', () => {
     expect(avatar.firstElementChild?.innerHTML).toBe('G');
 });
 
-it('wraps ordinary fragment arrays only when given as named content', () => {
-    const host = render(() => Card({ header: 'Report', content: [html`<hr />`, ItemTitle({ children: 'Draft' })] }));
-    expect(parts(host.querySelector('article')!)).toEqual(['header', 'content']);
-    expect(host.querySelector('[data-part="content"] > [data-part="title"]')?.textContent).toBe('Draft');
-});
-
 it('uses one native summary and one content region when given explicit parts', () => {
     const host = document.createElement('div');
     const dispose = mount(

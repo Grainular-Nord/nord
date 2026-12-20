@@ -2,14 +2,14 @@
 import { grain } from '@grainular/grains';
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Callout } from '../../src';
+import { Callout, CalloutIcon, CalloutBody, CalloutTitle, CalloutContent, CalloutActions } from '../../src';
 import { render } from '../helpers/render';
 
 const parts = (host: HTMLElement) =>
     [...host.querySelectorAll('[data-part]')].map((part) => part.getAttribute('data-part'));
 
 it('renders a static neutral callout with only the content by default', () => {
-    const host = render(() => Callout({ content: 'Body' }));
+    const host = render(() => Callout({ children: CalloutBody({ children: CalloutContent({ children: 'Body' }) }) }));
     const element = host.querySelector('[data-rune="callout"]')!;
     expect(element.getAttribute('data-variant')).toBe('neutral');
     expect(element.hasAttribute('role')).toBe(false);
@@ -19,10 +19,16 @@ it('renders a static neutral callout with only the content by default', () => {
 it('places icon, title, content and actions in order and hides the icon', () => {
     const host = render(() =>
         Callout({
-            icon: html`<svg></svg>`,
-            title: 'Title',
-            content: 'Body',
-            actions: [html`<button>A</button>`, html`<button>B</button>`],
+            children: [
+                CalloutIcon({ children: html`<svg></svg>` }),
+                CalloutBody({
+                    children: [
+                        CalloutTitle({ children: 'Title' }),
+                        CalloutContent({ children: 'Body' }),
+                        CalloutActions({ children: [html`<button>A</button>`, html`<button>B</button>`] }),
+                    ],
+                }),
+            ],
         }),
     );
     expect(parts(host)).toEqual(['icon', 'body', 'title', 'content', 'actions']);
@@ -32,7 +38,7 @@ it('places icon, title, content and actions in order and hides the icon', () => 
 
 it('maps announce to a live region role', () => {
     const roleFor = (announce: 'off' | 'polite' | 'assertive') =>
-        render(() => Callout({ announce, content: 'x' }))
+        render(() => Callout({ announce, children: CalloutBody({ children: CalloutContent({ children: 'x' }) }) }))
             .querySelector('[data-rune="callout"]')!
             .getAttribute('role');
     expect(roleFor('off')).toBeNull();
@@ -40,11 +46,13 @@ it('maps announce to a live region role', () => {
     expect(roleFor('assertive')).toBe('alert');
 });
 
-it('updates the variant in place with named slots and explicit children', () => {
+it('updates the variant in place with parts and custom markup', () => {
     const variant = grain<'neutral' | 'danger'>('neutral');
     const host = document.createElement('div');
     const dispose = mount(
-        () => html`${Callout({ variant, content: 'x' })} ${Callout({ variant, children: 'Custom' })}`,
+        () =>
+            html`${Callout({ variant, children: CalloutBody({ children: CalloutContent({ children: 'x' }) }) })}
+            ${Callout({ variant, children: 'Custom' })}`,
         { to: host },
     );
     variant.set('danger');
@@ -54,11 +62,4 @@ it('updates the variant in place with named slots and explicit children', () => 
     expect(host.innerHTML).not.toMatch(/&gt;/);
     host.replaceChildren();
     dispose();
-});
-
-it('skips empty lists of optional parts', () => {
-    expect(parts(render(() => Callout({ content: 'Text', title: [], icon: [], actions: [] })))).toEqual([
-        'body',
-        'content',
-    ]);
 });

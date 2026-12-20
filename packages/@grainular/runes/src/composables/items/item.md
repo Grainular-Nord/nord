@@ -2,9 +2,22 @@
 title: Item
 description: Present a title, supporting text, and related actions in a row.
 playground:
-    slots:
-        media: { component: Badge, props: { style: outline, size: sm } }
-        actions: { component: Button, props: { style: outline, variant: neutral, size: sm } }
+    children:
+        - component: ItemMedia
+          children:
+              - { component: Badge, props: { style: outline, size: sm }, bind: { children: media }, optional: true }
+        - component: ItemBody
+          children:
+              - { component: ItemTitle, bind: { children: title } }
+              - { component: ItemContent, bind: { children: content } }
+        - component: ItemActions
+          children:
+              - {
+                    component: Button,
+                    props: { style: outline, variant: neutral, size: sm },
+                    bind: { children: actions },
+                    optional: true,
+                }
     fields:
         title: { label: Title, initial: Release notes }
         content: { label: Description, initial: Updated yesterday }
@@ -13,26 +26,6 @@ playground:
 ---
 
 ## Usage
-
-Use `Item` for one entry in a file list, inbox, or settings page. Pass a `title` and use `content` for an optional description. The `media` slot comes first and the `actions` slot follows the text.
-
-```ts
-import { Badge, Button, Item } from '@grainular/runes';
-
-export const DocumentRow = (download: () => void) =>
-    Item({
-        media: Badge({ children: 'PDF', style: 'outline', size: 'sm' }),
-        title: 'Release notes',
-        content: 'Updated yesterday',
-        actions: Button({ children: 'Download', style: 'outline', size: 'sm', onClick: download }),
-    });
-```
-
-Each slot accepts text, a fragment, or a list of fragments. Give meaningful images alternative text. Use an empty `alt` for decorative images.
-
-## Parts
-
-Use `children` instead of named slots to render your own layout directly inside the root.
 
 Keep the title and supporting text inside `ItemBody`. Use `ItemDescription` for a short note or `ItemContent` for richer content. Add `ItemActions` alongside the body.
 
@@ -52,3 +45,5 @@ export const Document = () =>
         ],
     });
 ```
+
+Keep links in `ItemTitle` separate from buttons in `ItemActions`. Give meaningful images in `ItemMedia` alternative text.

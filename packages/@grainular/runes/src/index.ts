@@ -62,7 +62,7 @@ export { CardTitle } from './composables/cards/card-title.component';
 export { CardDescription } from './composables/cards/card-description.component';
 export { CardContent } from './composables/cards/card-content.component';
 export { CardFooter } from './composables/cards/card-footer.component';
-export type { CardOptions, CardProps } from './composables/cards/card.types';
+export type { CardProps } from './composables/cards/card.types';
 
 export { Callout } from './composables/callouts/callout.component';
 export { CalloutIcon } from './composables/callouts/callout-icon.component';
@@ -98,7 +98,7 @@ export type { AvatarImageProps, AvatarOptions, AvatarProps } from './composables
 export { Breadcrumbs } from './composables/breadcrumbs/breadcrumbs.component';
 export { BreadcrumbItem } from './composables/breadcrumbs/breadcrumb-item.component';
 export { BreadcrumbSeparator } from './composables/breadcrumbs/breadcrumb-separator.component';
-export type { Breadcrumb, BreadcrumbsProps, BreadcrumbItemProps } from './composables/breadcrumbs/breadcrumbs.types';
+export type { BreadcrumbsProps, BreadcrumbItemProps } from './composables/breadcrumbs/breadcrumbs.types';
 
 export { Pagination } from './composables/pagination/pagination.component';
 export { PaginationItem } from './composables/pagination/pagination-item.component';

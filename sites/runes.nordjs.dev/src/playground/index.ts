@@ -26,7 +26,7 @@ export default function Playground({ name, playground }: { name: string; playgro
     const status = grain('');
     const output = derived(combined([props, tags, theme]), ([values, useTags, selected]) => {
         const example = preview.example(values);
-        return source(name, example.props, useTags, selected, playground.children, example.slots);
+        return source(name, example.props, useTags, selected, example.children);
     });
 
     const canvas = grain(preview.example(props()).render());

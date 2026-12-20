@@ -2,13 +2,13 @@
 import { grain } from '@grainular/grains';
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Details } from '../../src';
+import { Details, DetailsSummary, DetailsContent } from '../../src';
 import { render } from '../helpers/render';
 
-const slots = { summary: 'Shipping', content: 'Two days' };
+const shipping = () => [DetailsSummary({ children: 'Shipping' }), DetailsContent({ children: 'Two days' })];
 
-it('renders a native disclosure with summary and content slots', () => {
-    const host = render(() => Details(slots));
+it('renders a native disclosure with summary and content parts', () => {
+    const host = render(() => Details({ children: shipping() }));
     const element = host.querySelector('details')!;
     expect(element.getAttribute('data-rune')).toBe('details');
     expect(element.getAttribute('data-style')).toBe('outline');
@@ -18,11 +18,13 @@ it('renders a native disclosure with summary and content slots', () => {
     expect(element.querySelector('[data-part="content"]')?.textContent).toBe('Two days');
 });
 
-it('accepts markup and lists of fragments in both slots', () => {
+it('accepts markup and lists of fragments in both parts', () => {
     const host = render(() =>
         Details({
-            summary: [html`<b>Bold</b>`, html` text`],
-            content: [html`<p>One</p>`, html`<p>Two</p>`],
+            children: [
+                DetailsSummary({ children: [html`<b>Bold</b>`, html` text`] }),
+                DetailsContent({ children: [html`<p>One</p>`, html`<p>Two</p>`] }),
+            ],
         }),
     );
     expect(host.querySelector('summary > b')?.textContent).toBe('Bold');
@@ -31,7 +33,8 @@ it('accepts markup and lists of fragments in both slots', () => {
 
 it('supports an initial open state and exclusive groups', () => {
     const host = render(
-        () => html`${Details({ ...slots, open: true, name: 'faq' })}${Details({ ...slots, name: 'faq' })}`,
+        () =>
+            html`${Details({ children: shipping(), open: true, name: 'faq' })}${Details({ children: shipping(), name: 'faq' })}`,
     );
     const [first, second] = [...host.querySelectorAll('details')];
     expect(first!.hasAttribute('open')).toBe(true);
@@ -39,13 +42,14 @@ it('supports an initial open state and exclusive groups', () => {
     expect(second!.hasAttribute('open')).toBe(false);
 });
 
-it('updates open and style in place with named slots and explicit children', () => {
+it('updates open and style in place with parts and custom markup', () => {
     const open = grain(false);
     const style = grain<'outline' | 'ghost'>('outline');
     const host = document.createElement('div');
     const dispose = mount(
         () =>
-            html`${Details({ ...slots, open, style })} ${Details({ open, style, children: html`<summary>B</summary>` })}`,
+            html`${Details({ children: shipping(), open, style })}
+            ${Details({ open, style, children: html`<summary>B</summary>` })}`,
         { to: host },
     );
     const elements = [...host.querySelectorAll('details')];
@@ -62,7 +66,7 @@ it('updates open and style in place with named slots and explicit children', () 
 it('reports toggles through onToggle', () => {
     const calls: boolean[] = [];
     const host = document.createElement('div');
-    const dispose = mount(() => Details({ ...slots, onToggle: (open) => calls.push(open) }), { to: host });
+    const dispose = mount(() => Details({ children: shipping(), onToggle: (open) => calls.push(open) }), { to: host });
     const element = host.querySelector('details')!;
     element.open = true;
     element.dispatchEvent(new Event('toggle'));
@@ -75,7 +79,7 @@ it('reports toggles through onToggle', () => {
 
 it('renders no stray output when onToggle is omitted', () => {
     const host = document.createElement('div');
-    const dispose = mount(() => Details({ ...slots, open: false }), { to: host });
+    const dispose = mount(() => Details({ children: shipping(), open: false }), { to: host });
     const element = host.querySelector('details')!;
     expect(element.getAttributeNames().sort()).toEqual(['data-rune', 'data-style']);
     expect(host.innerHTML).not.toMatch(/&gt;/);

@@ -3,12 +3,14 @@ title: Pagination
 description: Navigate between pages using links supplied by your application.
 playground:
     children:
-        - { component: PaginationPrevious, props: { href: '?page=1' } }
+        - { component: PaginationPrevious, props: { href: '?page=1' }, bind: { children: previousLabel } }
         - { component: PaginationItem, props: { href: '?page=1', children: '1' } }
         - { component: PaginationItem, props: { current: true, children: '2' } }
         - { component: PaginationItem, props: { href: '?page=3', children: '3' } }
-        - { component: PaginationNext, props: { href: '?page=3' } }
+        - { component: PaginationNext, props: { href: '?page=3' }, bind: { children: nextLabel } }
     fields:
+        previousLabel: { label: Previous link, initial: Previous }
+        nextLabel: { label: Next link, initial: Next }
         label: { label: Accessible name, initial: Search results }
 ---
 

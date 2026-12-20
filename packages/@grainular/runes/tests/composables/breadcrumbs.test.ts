@@ -4,10 +4,18 @@ import { expect, it } from 'vitest';
 import { Breadcrumbs, BreadcrumbItem, BreadcrumbSeparator } from '../../src';
 import { render } from '../helpers/render';
 
-const items = [{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects' }, { label: 'Runes' }] as const;
-
 it('renders a named navigation list with one current page and native parent links', () => {
-    const host = render(() => Breadcrumbs({ items }));
+    const host = render(() =>
+        Breadcrumbs({
+            children: [
+                BreadcrumbItem({ href: '/', children: 'Home' }),
+                BreadcrumbSeparator({ children: '/' }),
+                BreadcrumbItem({ href: '/projects', children: 'Projects' }),
+                BreadcrumbSeparator({ children: '/' }),
+                BreadcrumbItem({ children: 'Runes' }),
+            ],
+        }),
+    );
     const list = host.querySelector('nav[data-rune="breadcrumbs"][aria-label="Breadcrumb"] > ol')!;
     expect([...list.children].map((node) => node.tagName)).toEqual(['LI', 'LI', 'LI', 'LI', 'LI']);
     expect([...list.children].map((node) => node.textContent)).toEqual(['Home', '/', 'Projects', '/', 'Runes']);
@@ -20,9 +28,12 @@ it('renders a named navigation list with one current page and native parent link
 it('marks only the last item current even if it is linked and an ancestor is plain', () => {
     const host = render(() =>
         Breadcrumbs({
-            items: [{ label: 'Library' }, { label: 'A < B', href: '/books' }],
+            children: [
+                BreadcrumbItem({ children: 'Library', current: false }),
+                BreadcrumbSeparator({ children: '›' }),
+                BreadcrumbItem({ children: 'A < B', href: '/books', current: true }),
+            ],
             label: 'Library path',
-            separator: '›',
         }),
     );
     expect(host.querySelector('nav')?.getAttribute('aria-label')).toBe('Library path');
@@ -31,13 +42,9 @@ it('marks only the last item current even if it is linked and an ancestor is pla
     expect(host.querySelector('[data-part="separator"]')?.textContent).toBe('›');
 });
 
-it('omits dividers for empty and single-item trails or an empty separator', () => {
-    for (const entries of [[], [items[0]]]) {
-        const host = render(() => Breadcrumbs({ items: entries }));
-        expect(host.querySelectorAll('li')).toHaveLength(entries.length);
-    }
-    const host = render(() => Breadcrumbs({ items, separator: '', label: ' ' }));
-    expect(host.querySelectorAll('li')).toHaveLength(3);
+it('uses the default label for a blank name and leaves out unsupplied dividers', () => {
+    const host = render(() => Breadcrumbs({ label: ' ', children: BreadcrumbItem({ children: 'Home' }) }));
+    expect(host.querySelectorAll('li')).toHaveLength(1);
     expect(host.querySelector('nav')?.getAttribute('aria-label')).toBe('Breadcrumb');
 });
 

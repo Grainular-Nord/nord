@@ -1,19 +1,21 @@
 // @vitest-environment jsdom
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Card } from '../../src';
+import { Card, CardMedia, CardHeader, CardContent, CardFooter } from '../../src';
 import { render } from '../helpers/render';
 
 const parts = (host: HTMLElement) =>
     [...host.querySelectorAll('article > [data-part]')].map((part) => part.getAttribute('data-part'));
 
-it('places the slots in a fixed order', () => {
+it('preserves the supplied order', () => {
     const host = render(() =>
         Card({
-            footer: 'Footer',
-            content: 'Body',
-            header: html`<h3>Title</h3>`,
-            media: html`<img src="/a.jpg" alt="" />`,
+            children: [
+                CardMedia({ children: html`<img src="/a.jpg" alt="" />` }),
+                CardHeader({ children: html`<h3>Title</h3>` }),
+                CardContent({ children: 'Body' }),
+                CardFooter({ children: 'Footer' }),
+            ],
         }),
     );
     expect(host.querySelector('article')!.getAttribute('data-rune')).toBe('card');
@@ -22,16 +24,22 @@ it('places the slots in a fixed order', () => {
     expect(host.querySelector('footer')?.textContent).toBe('Footer');
 });
 
-it('renders nothing for slots that are not provided', () => {
-    const host = render(() => Card({ content: 'Body' }));
+it('renders only the supplied content', () => {
+    const host = render(() => Card({ children: CardContent({ children: 'Body' }) }));
     expect(parts(host)).toEqual(['content']);
     expect(host.querySelector('header, footer')).toBeNull();
 });
 
-it('accepts a list of fragments in a slot and leaves no stray output when mounted', () => {
+it('accepts a list of fragments in a part and leaves no stray output when mounted', () => {
     const host = document.createElement('div');
     const dispose = mount(
-        () => Card({ content: 'Body', footer: [html`<button>A</button>`, html`<button>B</button>`] }),
+        () =>
+            Card({
+                children: [
+                    CardContent({ children: 'Body' }),
+                    CardFooter({ children: [html`<button>A</button>`, html`<button>B</button>`] }),
+                ],
+            }),
         { to: host },
     );
     expect([...host.querySelectorAll('footer button')].map((button) => button.textContent)).toEqual(['A', 'B']);
@@ -41,6 +49,6 @@ it('accepts a list of fragments in a slot and leaves no stray output when mounte
     dispose();
 });
 
-it('allows a header alone and skips empty lists', () => {
-    expect(parts(render(() => Card({ header: 'Only', media: [], footer: [] })))).toEqual(['header']);
+it('allows a header alone', () => {
+    expect(parts(render(() => Card({ children: CardHeader({ children: 'Only' }) })))).toEqual(['header']);
 });

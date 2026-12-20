@@ -4,35 +4,22 @@ import { expect, it, vi } from 'vitest';
 import { Avatar, AvatarFallback, AvatarImage } from '../../src';
 import { render } from '../helpers/render';
 
-const profile = { label: 'Ada Lovelace', fallback: 'AL' };
+const label = 'Ada Lovelace';
+const profile = (src: string) =>
+    Avatar({ label, children: [AvatarFallback({ children: 'AL' }), AvatarImage({ src })] });
 
 it('shows a named fallback without making an empty image request', () => {
-    const host = render(() => Avatar({ ...profile, src: ' ' }));
+    const host = render(() => Avatar({ label, children: AvatarFallback({ children: 'AL' }) }));
     const root = host.querySelector('[data-rune="avatar"][role="img"]')!;
-    expect(root.getAttribute('aria-label')).toBe(profile.label);
+    expect(root.getAttribute('aria-label')).toBe(label);
     expect(root.getAttribute('data-size')).toBe('md');
     expect(root.querySelector('img')).toBeNull();
     expect(root.querySelector('[aria-hidden="true"]')?.textContent).toBe('AL');
 });
 
-it('renders the same markup for shorthand and explicit parts', () => {
-    const src = '/ada.jpg';
-    const shorthand = render(() => Avatar({ ...profile, src }));
-    const explicit = render(() =>
-        Avatar({
-            label: profile.label,
-            children: [AvatarFallback({ children: profile.fallback }), AvatarImage({ src })],
-        }),
-    );
-    expect(shorthand.innerHTML).toBe(explicit.innerHTML);
-});
-
 it('keeps the fallback on failure and swaps only the loaded avatar', async () => {
     const host = document.body.appendChild(document.createElement('div'));
-    const dispose = mount(
-        () => html`${Avatar({ ...profile, src: '/a.jpg' })}${Avatar({ ...profile, src: '/b.jpg' })}`,
-        { to: host },
-    );
+    const dispose = mount(() => html`${profile('/a.jpg')}${profile('/b.jpg')}`, { to: host });
     try {
         await new Promise((resolve) => setTimeout(resolve, 0));
         const [first, second] = host.querySelectorAll('img');
@@ -53,7 +40,7 @@ it('recognizes images loaded before mount', async () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
     vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(64);
     try {
-        const dispose = mount(() => Avatar({ ...profile, src: '/cached.jpg' }), { to: host });
+        const dispose = mount(() => profile('/cached.jpg'), { to: host });
         try {
             await vi.waitFor(() => expect(host.querySelector('img')?.hidden).toBe(false));
         } finally {
@@ -66,6 +53,8 @@ it('recognizes images loaded before mount', async () => {
 });
 
 it('accepts icon fragments and custom sizes', () => {
-    const host = render(() => Avatar({ label: 'Guest', size: 'sm', fallback: html`<svg></svg>` }));
+    const host = render(() =>
+        Avatar({ label: 'Guest', size: 'sm', children: AvatarFallback({ children: html`<svg></svg>` }) }),
+    );
     expect(host.querySelector('[data-rune="avatar"][data-size="sm"] > [data-part="fallback"] svg')).toBeTruthy();
 });

@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { html, mount } from '@grainular/nord';
 import { expect, it } from 'vitest';
-import { Empty } from '../../src';
+import { Empty, EmptyIcon, EmptyTitle, EmptyContent, EmptyActions } from '../../src';
 import { render } from '../helpers/render';
 
 const parts = (host: HTMLElement) =>
     [...host.querySelectorAll('[data-part]')].map((part) => part.getAttribute('data-part'));
 
-it('renders only the description by default', () => {
-    const host = render(() => Empty({ content: 'Nothing here' }));
+it('renders only the supplied content', () => {
+    const host = render(() => Empty({ children: EmptyContent({ children: 'Nothing here' }) }));
     const element = host.querySelector('[data-rune="empty"]')!;
     expect(element.getAttributeNames()).toEqual(['data-rune']);
     expect(element.hasAttribute('role')).toBe(false);
@@ -18,10 +18,12 @@ it('renders only the description by default', () => {
 it('places icon, title, description and actions in order and hides the icon', () => {
     const host = render(() =>
         Empty({
-            icon: html`<svg></svg>`,
-            title: 'No projects',
-            content: 'Create one.',
-            actions: [html`<button>A</button>`, html`<button>B</button>`],
+            children: [
+                EmptyIcon({ children: html`<svg></svg>` }),
+                EmptyTitle({ children: 'No projects' }),
+                EmptyContent({ children: 'Create one.' }),
+                EmptyActions({ children: [html`<button>A</button>`, html`<button>B</button>`] }),
+            ],
         }),
     );
     expect(parts(host)).toEqual(['icon', 'title', 'content', 'actions']);
@@ -31,13 +33,12 @@ it('places icon, title, description and actions in order and hides the icon', ()
 
 it('leaves no stray output when mounting both layouts', () => {
     const host = document.createElement('div');
-    const dispose = mount(() => html`${Empty({ content: 'x' })} ${Empty({ children: 'Custom' })}`, { to: host });
+    const dispose = mount(
+        () => html`${Empty({ children: EmptyContent({ children: 'x' }) })} ${Empty({ children: 'Custom' })}`,
+        { to: host },
+    );
     expect(host.querySelectorAll('[data-rune="empty"]')).toHaveLength(2);
     expect(host.innerHTML).not.toMatch(/&gt;/);
     host.replaceChildren();
     dispose();
-});
-
-it('omits empty lists of optional parts', () => {
-    expect(parts(render(() => Empty({ content: 'Text', title: [], icon: [], actions: [] })))).toEqual(['content']);
 });
