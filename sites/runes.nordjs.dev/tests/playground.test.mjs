@@ -167,3 +167,14 @@ test('Nord examples keep short tags inline and indent long content and imports',
     const attrs = source('Button', { label: 'A'.repeat(60), shape: 'icon', children: 'X' }, true, 'headless');
     assert.ok(attrs.includes('    <Button\n        label='));
 });
+
+test('highlighting handles embedded tags, expressions and escaped playground text', async () => {
+    const { highlight } = await import('../src/playground/highlight.ts');
+    const text = source('Button', { disabled: true, children: '<img>' }, true, 'headless');
+    const markup = renderToString(() => highlight(text));
+    assert.match(markup, /--aurora-syntax-token-keyword/);
+    assert.match(markup, /--aurora-syntax-token-constant\)">true</);
+    assert.match(markup, /--aurora-syntax-token-[\w-]+\)">Button</);
+    assert.doesNotMatch(markup, /<img>/);
+    assert.ok(markup.includes('&lt;img&gt;'));
+});

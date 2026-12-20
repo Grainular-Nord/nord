@@ -29,6 +29,22 @@ export default function Playground({ name, playground }: { name: string; playgro
         return source(name, example.props, useTags, selected, example.children);
     });
 
+    const highlighter = grain<typeof import('./highlight').highlight | null>(null);
+    const showCode = async () => {
+        code.set(true);
+        if (highlighter()) return;
+        try {
+            const { highlight } = await import('./highlight');
+            highlighter.set(highlight);
+        } catch {
+            // The plain source stays visible and copyable if the chunk fails to load.
+            status.set('Syntax highlighting unavailable');
+        }
+    };
+    const formatted = derived(combined([output, highlighter, code]), ([text, highlight, visible]) =>
+        visible && highlight ? highlight(text) : html`${text}`,
+    );
+
     const canvas = grain(preview.example(props()).render());
     const refresh = (values: Values) => {
         props.set(values);
@@ -134,7 +150,7 @@ export default function Playground({ name, playground }: { name: string; playgro
     return html`<section class="runes-lab" aria-label="Component playground" data-runes-theme="runes">
         <div class="lab-tools">
             ${Button({ children: 'Preview', size: 'sm', style: 'ghost', pressed: derived(code, (v) => !v), onClick: () => code.set(false) })}
-            ${Button({ children: 'Code', size: 'sm', style: 'ghost', pressed: code, onClick: () => code.set(true) })}
+            ${Button({ children: 'Code', size: 'sm', style: 'ghost', pressed: code, onClick: showCode })}
             <span class="lab-space"></span>
             ${appearanceButton}
             <button type="button" ${on('click', reset)}>Reset</button>
@@ -182,7 +198,7 @@ export default function Playground({ name, playground }: { name: string; playgro
                         <span class="lab-space"></span>
                         <button type="button" ${on('click', () => copy(output(), 'Code copied'))}>Copy code</button>
                     </div>
-                    <pre tabindex="0"><code>${output}</code></pre>
+                    <pre tabindex="0"><code>${$render(formatted)}</code></pre>
                 </div>
                 <output role="status">${status}</output>
             </div>

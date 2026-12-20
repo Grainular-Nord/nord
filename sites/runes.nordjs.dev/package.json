@@ -18,6 +18,7 @@
     "@grainular/aurora": "*",
     "@grainular/grains": "*",
     "@grainular/nord": "*",
-    "@grainular/runes": "*"
+    "@grainular/runes": "*",
+    "shiki": "^4.5.0"
   }
 }

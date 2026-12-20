@@ -171,12 +171,11 @@
     & .lab-code pre {
         margin: 0;
         padding: 1.1rem 1.1rem 2rem;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
+        overflow-x: auto;
+        white-space: pre;
         tab-size: 4;
         & code {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
+            white-space: inherit;
             background: transparent;
             padding: 0;
             color: var(--aurora-text);
