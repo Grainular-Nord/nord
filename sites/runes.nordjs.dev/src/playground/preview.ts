@@ -6,7 +6,7 @@ export type PlaygroundConfig = {
     fields: Fields;
     children?: ChildExample[];
     slots?: Record<string, ChildExample>;
-    props?: Values;
+    props?: Record<string, unknown>;
     groups?: Record<string, string[]>;
     gallery?: Values;
     icon?: string;

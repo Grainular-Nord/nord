@@ -30,7 +30,7 @@ Import both stylesheets to mix themes. Select a default on the document element 
 <section data-runes-theme="headless">...</section>
 ```
 
-A headless region inside a themed page opts out of visual styling. Shared layout and accessibility rules still apply, including the button group layout and visually hidden content. Omit both imports to leave all styling to your application.
+A headless region inside a themed page opts out of visual styling. Shared layout and accessibility rules still apply, including the breadcrumb list layout and visually hidden content. Omit both imports to leave all styling to your application.
 
 The themes use CSS `@scope` and `light-dark()`. Each region follows the system unless you set `data-theme` to `light` or `dark` on it. Override tokens on the region to customize the controls.
 
@@ -113,6 +113,7 @@ Set color definitions on the theme region. Use `light-dark()` for values that fo
 | Inline elements   | `--runes-badge-padding`, `--runes-pill-padding`, `--runes-kbd-padding`, `--runes-icon-size`                          |
 | Cards and rows    | `--runes-card-padding`, `--runes-card-content-gap`, `--runes-item-gap`, `--runes-item-padding`, `--runes-action-gap` |
 | Avatars           | `--runes-avatar-size`, `--runes-avatar-font-size`                                                                    |
+| Navigation        | `--runes-breadcrumbs-gap` accepts a single gap or separate row and column gaps                                       |
 | Surfaces          | `--runes-panel-padding`, `--runes-callout-padding`, `--runes-empty-padding`, `--runes-popover-padding`               |
 | Status            | `--runes-danger`, `--runes-success`, `--runes-warning`, `--runes-progress-height`, `--runes-spinner-size`            |
 

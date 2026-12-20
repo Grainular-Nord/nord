@@ -6,6 +6,27 @@
         }
     }
 
+    [data-rune='breadcrumbs'] > [data-part='list'] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--runes-breadcrumbs-gap);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        > li {
+            margin: 0;
+        }
+        > [data-part='item'] {
+            min-inline-size: 0;
+            overflow-wrap: anywhere;
+        }
+        > [data-part='separator'] {
+            display: inline-flex;
+            user-select: none;
+        }
+    }
+
     /* Image resets can override the browser's hidden attribute. */
     [data-rune='avatar'] > [hidden] {
         display: none !important;
@@ -171,6 +192,20 @@
                 margin-block-start: var(--runes-callout-actions-offset);
             }
         }
+        [data-rune='breadcrumbs'] {
+            font-size: var(--runes-breadcrumbs-font-size);
+            color: var(--runes-text-muted);
+            > [data-part='list'] > [data-part='item'] {
+                > [data-rune='link']:not(:hover, [aria-current='page']) {
+                    color: inherit;
+                }
+                > [aria-current='page'] {
+                    color: var(--runes-text);
+                    font-weight: var(--runes-title-weight);
+                }
+            }
+        }
+
         [data-rune='avatar'] {
             display: inline-grid;
             grid-template: 100% / 100%;

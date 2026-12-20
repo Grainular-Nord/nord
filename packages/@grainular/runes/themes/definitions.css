@@ -33,6 +33,9 @@
         --runes-badge-max-radius: var(--runes-space-3);
         --runes-badge-min-width: var(--runes-space-11);
 
+        --runes-breadcrumbs-font-size: var(--runes-font-size-md);
+        --runes-breadcrumbs-gap: var(--runes-space-3) var(--runes-space-5);
+
         --runes-button-focus-offset: var(--runes-line-thick);
         --runes-button-font-size: var(--runes-font-size-md);
         --runes-button-font-size-lg: var(--runes-font-size-xl);

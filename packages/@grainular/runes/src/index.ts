@@ -94,3 +94,8 @@ export { Avatar } from './composables/avatars/avatar.component';
 export { AvatarFallback } from './composables/avatars/avatar-fallback.component';
 export { AvatarImage } from './composables/avatars/avatar-image.component';
 export type { AvatarImageProps, AvatarOptions, AvatarProps } from './composables/avatars/avatar.types';
+
+export { Breadcrumbs } from './composables/breadcrumbs/breadcrumbs.component';
+export { BreadcrumbItem } from './composables/breadcrumbs/breadcrumb-item.component';
+export { BreadcrumbSeparator } from './composables/breadcrumbs/breadcrumb-separator.component';
+export type { Breadcrumb, BreadcrumbsProps, BreadcrumbItemProps } from './composables/breadcrumbs/breadcrumbs.types';
