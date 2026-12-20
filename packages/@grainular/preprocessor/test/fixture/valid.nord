@@ -9,3 +9,7 @@ export const render = () =>
                 <Card title="Empty">${null}</Card>
             </main>`,
     );
+
+// The checked output must preserve the types of paired tags and their closing references.
+const Pair = ({ children }: { children: ReturnType<typeof html>[] }) => html`${children}`;
+export const pair = () => html`<Pair><Card title="First"><Logo /></Card><Badge /></Pair>`;

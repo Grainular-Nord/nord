@@ -12,6 +12,21 @@ describe('transform', () => {
         );
     });
 
+    it('passes a single component through and groups siblings in source order', () => {
+        expect(run('html`<Card> <Header><Title /></Header>\n  <ui.Body /> </Card>`')).toBe(
+            'html`${Card({ children: [Header({ children: Title({}) }), ui.Body({})] })}`',
+        );
+    });
+
+    it('keeps mixed children in a template', () => {
+        for (const gap of [' text ', '<hr />', '${space}', '<!-- gap -->']) {
+            expect(run('html`<A><B />' + gap + '<C /></A>`')).toBe(
+                'html`${A({ children: html`${B({})}' + gap + '${C({})}` })}`',
+            );
+        }
+        expect(run('html`<A><div><B /></div></A>`')).toBe('html`${A({ children: html`<div>${B({})}</div>` })}`');
+    });
+
     it('supports self closing and dotted tags', () => {
         expect(run('html`<Logo /><ui.Icon name="x"/><Card a="1">t</Card><Card></Card>`')).toBe(
             'html`${Logo({})}${ui.Icon({ name: "x" })}${Card({ a: "1", children: html`t` })}${Card({})}`',

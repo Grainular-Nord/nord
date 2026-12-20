@@ -151,7 +151,6 @@ const createEmitter = (
             out.add('${', element.start);
             emitElement(element, template);
             out.add('}', element.end - 1);
-            emitClosingReference(element);
             cursor = element.end;
         }
         emitText(cursor, end, template);
@@ -161,12 +160,15 @@ const createEmitter = (
      * The compiled call mentions a component once. Checked code refers to it a second
      * time for the closing tag, so that renaming and navigation work there as well.
      */
-    const emitClosingReference = ({ closing }: ComponentElement) => {
-        if (!typecheck || !closing) return;
+    const emitElement = (element: ComponentElement, template: Template) => {
+        const { closing } = element;
+        if (!typecheck || !closing) return emitCall(element, template);
         usesClosingHelper = true;
-        out.add(`\${${CLOSING_HELPER}(`, closing.start);
+        out.add(`${CLOSING_HELPER}(`, element.start);
+        emitCall(element, template);
+        out.add(', ', closing.start);
         out.copy(closing.start, closing.end);
-        out.add(')}', closing.end);
+        out.add(')', closing.end);
     };
 
     const emitText = (start: number, end: number, template: Template) => {
@@ -229,8 +231,19 @@ const createEmitter = (
         out.add('`', range.end);
     };
 
-    const emitChildren = (element: ComponentElement, template: Template) => {
-        const { start, end, elements } = element.children!;
+    // A native element, text, comment or interpolation between tags needs the template.
+    const onlyComponents = ({ start, end, elements }: NonNullable<ComponentElement['children']>) => {
+        if (!elements.length) return false;
+        let cursor = start;
+        for (const child of elements) {
+            if (source.slice(cursor, child.start).trim()) return false;
+            cursor = child.end;
+        }
+        return !source.slice(cursor, end).trim();
+    };
+
+    const emitChildren = (children: NonNullable<ComponentElement['children']>, template: Template) => {
+        const { start, end, elements } = children;
         const raw = source.slice(start, end);
         const from = start + raw.length - raw.trimStart().length;
         const to = start + raw.trimEnd().length;
@@ -239,12 +252,23 @@ const createEmitter = (
         const only = template.holes.get(from);
         if (only && only.end === to) return emitHole(only);
 
+        if (onlyComponents(children)) {
+            const list = elements.length > 1;
+            if (list) out.add('[', from);
+            for (const [index, child] of elements.entries()) {
+                if (index) out.add(', ', child.start);
+                emitElement(child, template);
+            }
+            if (list) out.add(']', to);
+            return;
+        }
+
         out.add(`${template.tag}\``, from);
         emitContent(from, to, elements, template);
         out.add('`', to);
     };
 
-    const emitElement = (element: ComponentElement, template: Template) => {
+    const emitCall = (element: ComponentElement, template: Template) => {
         const { name: tag, attributes, children } = element;
         const hasChildren = !!children && source.slice(children.start, children.end).trim() !== '';
         const tagOrigin = tag.start;
@@ -302,7 +326,7 @@ const createEmitter = (
 
         if (hasChildren) {
             out.add(attributes.length > 0 ? ', children: ' : 'children: ', tagOrigin);
-            emitChildren(element, template);
+            emitChildren(children, template);
         }
 
         out.add(' })', tagOrigin);
@@ -313,7 +337,7 @@ const createEmitter = (
             emitCode(0, source.length);
             if (usesPropsHelper) out.add(PROPS_DECLARATION, source.length);
             if (usesClosingHelper) {
-                out.add(`\ndeclare function ${CLOSING_HELPER}(component: unknown): null;\n`, source.length);
+                out.add(`\ndeclare function ${CLOSING_HELPER}<T>(child: T, component: unknown): T;\n`, source.length);
             }
             if (usesHelper) out.add(EMPTY_DECLARATION, source.length);
         },

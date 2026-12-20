@@ -87,17 +87,21 @@ Then allow the content mapper when asked.
 
 ## Syntax
 
-| Written                      | Compiles to                     |
-| ---------------------------- | ------------------------------- |
-| `<Card />`, `<ui.Card />`    | `Card({})`, `ui.Card({})`       |
-| `title="Hi"`                 | `title: "Hi"` (always a string) |
-| `count=${1}`                 | `count: 1` (keeps its type)     |
-| `count="${count}"`           | `count: count` (keeps its type) |
-| `title="Item ${id}"`         | ``title: `Item ${id}` ``        |
-| `open`                       | `open: true`                    |
-| `...${props}`                | `...props`                      |
-| `<List>${renderItem}</List>` | `children: renderItem`          |
-| `<Card><p>Hi</p></Card>`     | ``children: html`<p>Hi</p>` ``  |
+| Written                          | Compiles to                       |
+| -------------------------------- | --------------------------------- |
+| `<Card />`, `<ui.Card />`        | `Card({})`, `ui.Card({})`         |
+| `title="Hi"`                     | `title: "Hi"` (always a string)   |
+| `count=${1}`                     | `count: 1` (keeps its type)       |
+| `count="${count}"`               | `count: count` (keeps its type)   |
+| `title="Item ${id}"`             | ``title: `Item ${id}` ``          |
+| `open`                           | `open: true`                      |
+| `...${props}`                    | `...props`                        |
+| `<List>${renderItem}</List>`     | `children: renderItem`            |
+| `<Card><Title /></Card>`         | `children: Title({})`             |
+| `<Card><Title /><Body /></Card>` | `children: [Title({}), Body({})]` |
+| `<Card><p>Hi</p></Card>`         | ``children: html`<p>Hi</p>` ``    |
+
+When the children are exclusively component tags, whitespace between them is ignored. Mixed content keeps its template, including any spaces between text and components. To keep a space between two inline components, use an explicit interpolation such as `${' '}`.
 
 A component used as a tag receives one object with its attributes. One which takes a value instead, such as
 `(count: number) => …`, is reported by the type check. A tag is a component if it starts with a capital letter, contains a dot. Interpolated tags such as `<${Card}>` are not supported and
