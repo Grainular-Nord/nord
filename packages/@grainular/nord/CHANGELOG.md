@@ -1,5 +1,13 @@
 # @grainular/nord
 
+## 2.6.1
+
+### Patch Changes
+
+- [#230](https://github.com/Grainular-Nord/nord/pull/230) [`f383d39`](https://github.com/Grainular-Nord/nord/commit/f383d39e95ded120bcebb483a2a254445db0c76e) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Fix `$each` misplacing, restoring, or dropping content when a row has a struct such as `$if` at its root. Repeated keys now render once instead of leaving nodes behind, and new rows are created from first to last.
+
+- [#230](https://github.com/Grainular-Nord/nord/pull/230) [`5f71855`](https://github.com/Grainular-Nord/nord/commit/5f71855b7801ac0d260631a6be5e860a65ff036e) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Resolve issue that would leave nodes inside switch stale
+
 ## 2.6.0
 
 ### Patch Changes

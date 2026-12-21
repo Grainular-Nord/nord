@@ -1,5 +1,9 @@
 # @grainular/styled
 
+## 2.6.1
+
+No changes in this release.
+
 ## 2.6.0
 
 ### Patch Changes
