@@ -107,6 +107,7 @@ export const $switch = <T>(condition: Subscribable<T> | (() => T)): SwitchStruct
                 });
 
                 return () => {
+                    disconnectNodes([...current.values()]);
                     current.clear();
                     cleanup?.();
                 };
