@@ -109,3 +109,13 @@ export type {
     PaginationItemProps,
     PaginationDirectionProps,
 } from './composables/pagination/pagination.types';
+
+export { Table } from './composables/tables/table.component';
+export { TableCaption } from './composables/tables/table-caption.component';
+export { TableHeader } from './composables/tables/table-header.component';
+export { TableBody } from './composables/tables/table-body.component';
+export { TableFooter } from './composables/tables/table-footer.component';
+export { TableRow } from './composables/tables/table-row.component';
+export { TableHeaderCell } from './composables/tables/table-header-cell.component';
+export { TableCell } from './composables/tables/table-cell.component';
+export type { TableProps, TableCellProps, TableHeaderCellProps } from './composables/tables/table.types';

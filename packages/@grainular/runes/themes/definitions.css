@@ -112,5 +112,9 @@
         --runes-spinner-size: var(--runes-space-10);
         --runes-spinner-size-lg: var(--runes-space-14);
         --runes-spinner-size-sm: var(--runes-space-8);
+
+        --runes-table-caption-gap: var(--runes-space-4);
+        --runes-table-cell-padding: var(--runes-space-5) var(--runes-space-6);
+        --runes-table-font-size: var(--runes-font-size-md);
     }
 }

@@ -294,6 +294,11 @@
     }
 }
 /* Keep Aurora's prose styling out of native previews. */
+@layer aurora.content {
+    .runes-lab .lab-canvas :is(table, th, td) {
+        all: revert-layer;
+    }
+}
 .lab-canvas[data-runes-theme='headless'] :is(kbd, hr) {
     all: revert;
 }

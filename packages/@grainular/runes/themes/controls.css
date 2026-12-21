@@ -361,6 +361,42 @@
                 margin-block-start: var(--runes-empty-actions-offset);
             }
         }
+        [data-rune='table'] {
+            inline-size: 100%;
+            border-collapse: collapse;
+            color: var(--runes-text);
+            font: var(--runes-body-weight) var(--runes-table-font-size) / var(--runes-body-line-height)
+                var(--runes-font);
+
+            > caption {
+                padding-block-end: var(--runes-table-caption-gap);
+                text-align: start;
+                color: var(--runes-text-muted);
+            }
+
+            > :is(thead, tbody, tfoot) > tr {
+                > :is(th, td) {
+                    padding: var(--runes-table-cell-padding);
+                    text-align: start;
+                    vertical-align: middle;
+                }
+                > th {
+                    font-weight: var(--runes-title-weight);
+                }
+            }
+
+            > thead > tr,
+            > tbody > tr:not(:last-child),
+            > tbody:not(:last-of-type) > tr:last-child {
+                border-block-end: var(--runes-border-width) solid var(--runes-border);
+            }
+
+            > tfoot {
+                border-block-start: var(--runes-border-width) solid var(--runes-border);
+                font-weight: var(--runes-title-weight);
+            }
+        }
+
         [data-rune='card'] {
             box-sizing: border-box;
             display: flex;

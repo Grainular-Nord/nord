@@ -52,7 +52,7 @@ A composable assembles elements into a reusable interface. Pass parts in display
 | [Avatar](src/composables/avatars/avatar.md)                  | Implemented | Pair an image with initials or an icon fallback                                     |
 | [Breadcrumbs](src/composables/breadcrumbs/breadcrumbs.md)    | Implemented | Render ordered navigation links and identify the current page                       |
 | [Pagination](src/composables/pagination/pagination.md)       | Implemented | Compose page links and previous and next controls from caller-supplied destinations |
-| Table                                                        | Proposed    | Compose a caption, headers, rows and cells using native table semantics             |
+| [Table](src/composables/tables/table.md)                     | Implemented | Compose a caption, headers, rows and cells using native table semantics             |
 
 ## Interactables
 
