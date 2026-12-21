@@ -53,6 +53,7 @@ A composable assembles elements into a reusable interface. Pass parts in display
 | [Breadcrumbs](src/composables/breadcrumbs/breadcrumbs.md)    | Implemented | Render ordered navigation links and identify the current page                       |
 | [Pagination](src/composables/pagination/pagination.md)       | Implemented | Compose page links and previous and next controls from caller-supplied destinations |
 | [Table](src/composables/tables/table.md)                     | Implemented | Compose a caption, headers, rows and cells using native table semantics             |
+| [Toolbar](src/composables/toolbars/toolbar.md)               | Implemented | Group controls visually while preserving native tab order                           |
 
 ## Interactables
 
@@ -72,6 +73,7 @@ An interactable coordinates state, focus or keyboard behavior across elements. P
 
 ## Scope decisions
 
+- Use native HTML and CSS wherever they provide the behavior. Add JavaScript only for interactions the browser cannot handle.
 - Badge covers categories, statuses and counts. Neutral means no color meaning; the other variants add it.
 - Keep display primitives passive. A removable badge composes `Badge` and a `Button` with `shape: 'icon'`. Selectable badges can use `ToggleGroup`.
 - Use `Details` for one independent disclosure and `Accordion` when several disclosures need coordinated behavior.

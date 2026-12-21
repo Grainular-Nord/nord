@@ -1,4 +1,22 @@
 @layer runes {
+    [data-rune='toolbar'] {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        max-inline-size: 100%;
+        box-sizing: border-box;
+        &[data-orientation='vertical'] {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        > [data-part='group'] {
+            display: inline-flex;
+            flex-flow: inherit;
+            align-items: inherit;
+            gap: inherit;
+        }
+    }
+
     [data-rune='button-group'] {
         display: inline-flex;
         &[data-orientation='vertical'] {
@@ -361,6 +379,21 @@
                 margin-block-start: var(--runes-empty-actions-offset);
             }
         }
+        [data-rune='toolbar'] {
+            gap: var(--runes-toolbar-gap);
+            &[data-style='outline'] {
+                padding: var(--runes-toolbar-padding);
+                background: var(--runes-toolbar-background);
+                border: var(--runes-toolbar-border);
+                border-radius: var(--runes-toolbar-radius);
+            }
+            > [data-part='separator'] {
+                align-self: stretch;
+                flex: 0 0 var(--runes-border-width);
+                background: var(--runes-border);
+            }
+        }
+
         [data-rune='table'] {
             inline-size: 100%;
             border-collapse: collapse;

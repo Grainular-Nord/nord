@@ -116,5 +116,11 @@
         --runes-table-caption-gap: var(--runes-space-4);
         --runes-table-cell-padding: var(--runes-space-5) var(--runes-space-6);
         --runes-table-font-size: var(--runes-font-size-md);
+
+        --runes-toolbar-background: var(--runes-surface);
+        --runes-toolbar-border: var(--runes-border-width) solid var(--runes-border);
+        --runes-toolbar-gap: var(--runes-space-2);
+        --runes-toolbar-padding: var(--runes-space-2);
+        --runes-toolbar-radius: var(--runes-radius);
     }
 }

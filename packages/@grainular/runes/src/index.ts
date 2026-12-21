@@ -119,3 +119,8 @@ export { TableRow } from './composables/tables/table-row.component';
 export { TableHeaderCell } from './composables/tables/table-header-cell.component';
 export { TableCell } from './composables/tables/table-cell.component';
 export type { TableProps, TableCellProps, TableHeaderCellProps } from './composables/tables/table.types';
+
+export { Toolbar } from './composables/toolbars/toolbar.component';
+export { ToolbarGroup } from './composables/toolbars/toolbar-group.component';
+export { ToolbarSeparator } from './composables/toolbars/toolbar-separator.component';
+export type { ToolbarProps, ToolbarOptions, ToolbarGroupProps } from './composables/toolbars/toolbar.types';
