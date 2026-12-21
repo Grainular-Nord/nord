@@ -1,3 +1,4 @@
-import { html } from '@grainular/nord';
+import { attr, html, type ComponentProps } from '@grainular/nord';
 
-export const ToolbarSeparator = () => html`<span data-part="separator" aria-hidden="true"></span>`;
+export const ToolbarSeparator = (rest: ComponentProps = {}) =>
+    html`<span data-part="separator" aria-hidden="true" ${attr(rest)}></span>`;

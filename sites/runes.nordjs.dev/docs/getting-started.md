@@ -29,6 +29,25 @@ import '@grainular/runes/themes/runes.css';
 export const Save = () => Button({ type: 'submit', children: 'Save changes' });
 ```
 
+## Native attributes
+
+Pass HTML attributes directly to any single-root component or part. Use HTML names such as `class`, `tabindex`, `aria-describedby` and `data-action`. Nørd's `attr()` handles reactive values and native boolean attributes.
+
+```ts
+import { Button } from '@grainular/runes';
+
+export const SaveAction = () =>
+    Button({
+        children: 'Save',
+        type: 'submit',
+        form: 'editor',
+        class: 'save-action',
+        'aria-describedby': 'save-hint',
+    });
+```
+
+Attributes apply to the outer element. For example, `PaginationItem` puts `id` on the `li`. Avoid setting an attribute that the component already manages. For example, `Button` uses `style` for its appearance and `label` sets `aria-label`. Use `onClick` for button events. Pass only trusted attribute names because extra props go directly to `attr()`.
+
 ## Keep your own markup
 
 The [button directive](/button) gives an existing element the same appearance. Keep its native attributes and event bindings.

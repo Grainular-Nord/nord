@@ -1,3 +1,4 @@
-import { html } from '@grainular/nord';
+import { attr, html, type ComponentProps } from '@grainular/nord';
 
-export const PaginationEllipsis = () => html`<li data-part="ellipsis" aria-hidden="true">…</li>`;
+export const PaginationEllipsis = (rest: ComponentProps = {}) =>
+    html`<li data-part="ellipsis" aria-hidden="true" ${attr(rest)}>…</li>`;

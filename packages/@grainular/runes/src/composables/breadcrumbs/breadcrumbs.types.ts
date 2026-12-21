@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from '@grainular/nord';
+import type { ComponentProps, PropsWithChildren } from '@grainular/nord';
 
-export type BreadcrumbsProps = PropsWithChildren<{ label?: string }>;
-export type BreadcrumbItemProps = PropsWithChildren<{ href?: string; current?: boolean }>;
+export type BreadcrumbsProps = ComponentProps & PropsWithChildren<{ label?: string }>;
+export type BreadcrumbItemProps = ComponentProps & PropsWithChildren<{ href?: string; current?: boolean }>;

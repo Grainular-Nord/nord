@@ -1,4 +1,4 @@
-import { html, mounted } from '@grainular/nord';
+import { attr, html, mounted } from '@grainular/nord';
 import type { AvatarImageProps } from './avatar.types';
 
 const showWhenLoaded = mounted<HTMLImageElement>((image) => {
@@ -18,5 +18,5 @@ const showWhenLoaded = mounted<HTMLImageElement>((image) => {
     };
 });
 
-export const AvatarImage = ({ src }: AvatarImageProps) =>
-    html`<img data-part="image" alt="" hidden src="${src}" ${showWhenLoaded} />`;
+export const AvatarImage = ({ src, ...rest }: AvatarImageProps) =>
+    html`<img data-part="image" alt="" hidden src="${src}" ${showWhenLoaded} ${attr(rest)} />`;

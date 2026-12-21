@@ -1,4 +1,4 @@
-import { html, type PropsWithChildren } from '@grainular/nord';
+import { attr, html, type PropsWithChildren } from '@grainular/nord';
 
-export const AvatarFallback = ({ children }: PropsWithChildren) =>
-    html`<span data-part="fallback" aria-hidden="true">${children}</span>`;
+export const AvatarFallback = ({ children, ...rest }: PropsWithChildren) =>
+    html`<span data-part="fallback" aria-hidden="true" ${attr(rest)}>${children}</span>`;

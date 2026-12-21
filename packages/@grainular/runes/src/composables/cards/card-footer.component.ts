@@ -1,3 +1,4 @@
-import { html, type PropsWithChildren } from '@grainular/nord';
+import { attr, html, type PropsWithChildren } from '@grainular/nord';
 
-export const CardFooter = ({ children }: PropsWithChildren) => html`<footer data-part="footer">${children}</footer>`;
+export const CardFooter = ({ children, ...rest }: PropsWithChildren) =>
+    html`<footer data-part="footer" ${attr(rest)}>${children}</footer>`;

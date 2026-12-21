@@ -1,7 +1,7 @@
-import { html } from '@grainular/nord';
+import { attr, html } from '@grainular/nord';
 import type { TableProps } from './table.types';
 
-export const TableRow = ({ children }: TableProps) =>
-    html`<tr data-part="row">
+export const TableRow = ({ children, ...rest }: TableProps) =>
+    html`<tr data-part="row" ${attr(rest)}>
         ${children}
     </tr>`;

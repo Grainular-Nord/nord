@@ -1,4 +1,4 @@
-import { html, type PropsWithChildren } from '@grainular/nord';
+import { attr, html, type PropsWithChildren } from '@grainular/nord';
 
-export const BreadcrumbSeparator = ({ children = '/' }: Partial<PropsWithChildren> = {}) =>
-    html`<li data-part="separator" role="presentation" aria-hidden="true">${children}</li>`;
+export const BreadcrumbSeparator = ({ children = '/', ...rest }: Partial<PropsWithChildren> = {}) =>
+    html`<li data-part="separator" role="presentation" aria-hidden="true" ${attr(rest)}>${children}</li>`;

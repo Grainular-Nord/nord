@@ -1,5 +1,5 @@
 import { attr, html } from '@grainular/nord';
 import type { TableCellProps } from './table.types';
 
-export const TableCell = ({ children, colSpan, rowSpan }: TableCellProps) =>
-    html`<td data-part="cell" ${attr({ colspan: colSpan, rowspan: rowSpan })}>${children}</td>`;
+export const TableCell = ({ children, ...rest }: TableCellProps) =>
+    html`<td data-part="cell" ${attr(rest)}>${children}</td>`;

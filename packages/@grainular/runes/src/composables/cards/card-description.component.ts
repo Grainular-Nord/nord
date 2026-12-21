@@ -1,4 +1,4 @@
-import { html, type PropsWithChildren } from '@grainular/nord';
+import { attr, html, type PropsWithChildren } from '@grainular/nord';
 
-export const CardDescription = ({ children }: PropsWithChildren) =>
-    html`<div data-part="description">${children}</div>`;
+export const CardDescription = ({ children, ...rest }: PropsWithChildren) =>
+    html`<div data-part="description" ${attr(rest)}>${children}</div>`;

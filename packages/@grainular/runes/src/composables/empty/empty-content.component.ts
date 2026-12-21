@@ -1,3 +1,4 @@
-import { html, type PropsWithChildren } from '@grainular/nord';
+import { attr, html, type PropsWithChildren } from '@grainular/nord';
 
-export const EmptyContent = ({ children }: PropsWithChildren) => html`<div data-part="content">${children}</div>`;
+export const EmptyContent = ({ children, ...rest }: PropsWithChildren) =>
+    html`<div data-part="content" ${attr(rest)}>${children}</div>`;

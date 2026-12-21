@@ -53,6 +53,25 @@ With a single page-wide theme, this gives cards in the project list 18px of padd
 
 Reuse a base token or extend the scale in `tokens.css`. Define the component property in `definitions.css`, or in both theme entry points if its value differs between themes. Reference the definition in `controls.css`. Keep layout mechanics such as wrapping, alignment and visually hidden positioning in the component styles. The [theme tests](tests/themes/layers.test.ts) check the reference direction and required properties for both themes.
 
+## Native attributes
+
+Pass HTML attributes directly to any single-root component or part. Use HTML names such as `class`, `tabindex`, `aria-describedby` and `data-action`. Nørd's `attr()` handles reactive values and native boolean attributes.
+
+```ts
+import { Button } from '@grainular/runes';
+
+export const SaveAction = () =>
+    Button({
+        children: 'Save',
+        type: 'submit',
+        form: 'editor',
+        class: 'save-action',
+        'aria-describedby': 'save-hint',
+    });
+```
+
+Attributes apply to the outer element. For example, `PaginationItem` puts `id` on the `li`. Avoid setting an attribute that the component already manages. For example, `Button` uses `style` for its appearance and `label` sets `aria-label`. Use `onClick` for button events. Pass only trusted attribute names because extra props go directly to `attr()`.
+
 ## Choose the markup
 
 ```ts
