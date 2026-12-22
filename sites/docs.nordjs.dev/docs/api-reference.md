@@ -34,11 +34,11 @@ Import the application, template, directive, and struct APIs from `@grainular/no
 ```ts
 type Subscribable<T> = {
     (): T;
-    subscribe: (listener: (value: T) => void) => (() => void) | void;
+    subscribe: (listener: (value: T) => void) => () => void;
 };
 ```
 
-Return an unsubscribe function to support automatic cleanup when the binding is removed.
+The unsubscribe function is required, so Nørd can clean up when the binding is removed.
 
 ## Templates and components
 
