@@ -1,8 +1,10 @@
 import type { Subscribable } from '../application/subscribable';
+import { createNodeRange, type NodeRange } from '../internals/create-node-range';
 import { disconnectNodes } from '../internals/disconnect-nodes';
 import type { Fragment } from '../internals/fragment';
 import { hydrateFragment } from '../internals/hydrate-fragment';
 import { isSubscribableValue } from '../internals/is-subscribable-value';
+import { longestIncreasingSubsequence } from '../internals/longest-increasing-subsequence';
 import { type Settable, settable } from '../internals/settable';
 import { createStruct } from './create-struct';
 
@@ -30,6 +32,8 @@ import { createStruct } from './create-struct';
 type KeyFn<T> = (entry: T) => unknown;
 type RenderFn<T> = (entry: T, idx: Subscribable<number>, arr: readonly T[]) => Fragment;
 type EmptyRenderFn = () => Fragment;
+
+type Row = { range: NodeRange; index: Settable<number> };
 
 type EachFragment = Fragment & {
     /** Renders a fallback whenever the source array is empty. */
@@ -86,201 +90,100 @@ type EachStruct<T> = {
  * ```
  */
 export const $each = <T>(source: (() => readonly T[]) | Subscribable<readonly T[]>): EachStruct<T> => {
-    const createEach = (keyFn: (value: T) => unknown, render: RenderFn<T>): EachFragment => {
-        let emptyFragment: EmptyRenderFn | undefined;
+    const createEach = (keyFn: KeyFn<T>, render: RenderFn<T>): EachFragment => {
+        let renderEmpty: EmptyRenderFn | undefined;
 
         const struct = createStruct(
             (anchor, lifecycle) => {
-                const indexed = new Map<unknown, Settable<number>>();
-                const cache = new Map<unknown, { nodes: Node[] }>();
-                let prevKeys: unknown[] = [];
+                let rows = new Map<unknown, Row>();
                 let emptyNodes: Node[] = [];
 
-                const create = (item: T, idx: number, arr: readonly T[]) => {
-                    const reactiveIdx = settable(idx);
-                    indexed.set(keyFn(item), reactiveIdx);
-                    return {
-                        nodes: hydrateFragment(render(item, reactiveIdx, arr), lifecycle),
-                    };
+                const createRow = (item: T, position: number, items: readonly T[]): Row => {
+                    const index = settable(position);
+                    return { index, range: createNodeRange(hydrateFragment(render(item, index, items), lifecycle)) };
                 };
 
-                const insert = (nodes: Node[], cursor: Node) => {
-                    const parent = cursor.parentNode;
-                    const fragment = document.createDocumentFragment();
-                    fragment.append(...nodes);
-                    parent?.insertBefore(fragment, cursor);
-                };
-
-                const removeNodes = (nodes: Node[]) => {
-                    for (const node of nodes) {
-                        node.parentNode?.removeChild(node);
+                // Reuse the row of every known key, and create the missing ones
+                const collectRows = (items: readonly T[]) => {
+                    const next = new Map<unknown, Row>();
+                    for (const item of items) {
+                        const key = keyFn(item);
+                        if (next.has(key)) continue;
+                        next.set(key, rows.get(key) ?? createRow(item, next.size, items));
                     }
+                    return next;
+                };
+
+                const removeMissing = (next: Map<unknown, Row>) => {
+                    for (const [key, { range }] of rows) {
+                        if (!next.has(key)) disconnectNodes(range.nodes());
+                    }
+                };
+
+                // Rows that already follow each other in the right order stay in
+                // place, so they keep their focus, scroll position and iframes.
+                // We place the others back to front, as each row then has a
+                // settled neighbour to go in front of.
+                const placeRows = (next: Map<unknown, Row>) => {
+                    const ordered = [...next.values()];
+                    const settled = longestIncreasingSubsequence(
+                        Array.from(next, ([key, { index }]) => (rows.has(key) ? index() : -1)),
+                    );
+
+                    let cursor: Comment = anchor;
+                    for (let position = ordered.length - 1; position >= 0; position--) {
+                        const { range, index } = ordered[position];
+                        if (!settled.has(position)) cursor.before(...range.nodes());
+
+                        index.set(position);
+                        cursor = range.start;
+                    }
+                };
+
+                const toggleEmpty = (isEmpty: boolean) => {
+                    if (isEmpty && emptyNodes.length > 0) return;
+
+                    disconnectNodes(emptyNodes);
+                    emptyNodes = isEmpty && renderEmpty ? hydrateFragment(renderEmpty(), lifecycle) : [];
+                    anchor.before(...emptyNodes);
                 };
 
                 const reconcile = (items: readonly T[]) => {
-                    const keys = items.map(keyFn);
-                    const keyIndex = new Map<unknown, number>();
+                    const next = collectRows(items);
 
-                    for (let i = 0; i < prevKeys.length; i++) {
-                        keyIndex.set(prevKeys[i], i);
-                    }
+                    removeMissing(next);
+                    toggleEmpty(next.size === 0);
+                    placeRows(next);
 
-                    const sources = new Int32Array(keys.length).fill(-1);
-
-                    for (let i = 0; i < keys.length; i++) {
-                        const idx = keyIndex.get(keys[i]);
-                        sources[i] = idx !== undefined ? idx : -1;
-                    }
-
-                    const newKeySet = new Set(keys);
-                    for (const key of prevKeys) {
-                        if (!newKeySet.has(key)) {
-                            const entry = cache.get(key);
-
-                            if (entry) {
-                                removeNodes(entry.nodes);
-                            }
-
-                            cache.delete(key);
-                            indexed.delete(key);
-                        }
-                    }
-
-                    if (items.length === 0) {
-                        if (emptyNodes.length === 0 && emptyFragment) {
-                            emptyNodes = hydrateFragment(emptyFragment(), lifecycle);
-                            anchor.before(...emptyNodes);
-                        }
-
-                        prevKeys = [];
-                        return;
-                    }
-
-                    if (emptyNodes.length > 0) {
-                        disconnectNodes(emptyNodes);
-                        emptyNodes = [];
-                    }
-
-                    const seq = getLIS(sources);
-                    let j = seq.length - 1;
-                    let cursor: Node = anchor;
-
-                    for (let i = keys.length - 1; i >= 0; i--) {
-                        const key = keys[i];
-                        let entry = cache.get(key);
-
-                        if (sources[i] === -1) {
-                            entry = create(items[i], i, items);
-                            cache.set(key, entry);
-                            insert(entry.nodes, cursor);
-                        } else if (j < 0 || i !== seq[j]) {
-                            if (entry) {
-                                insert(entry.nodes, cursor);
-                            }
-                        } else {
-                            j--;
-                        }
-
-                        indexed.get(key)?.set(i);
-
-                        if (entry) {
-                            cursor = entry.nodes[0];
-                        }
-                    }
-
-                    prevKeys = keys;
+                    rows = next;
                 };
 
                 reconcile(source());
+                const unsubscribe = isSubscribableValue(source) ? source.subscribe(reconcile) : undefined;
 
-                if (isSubscribableValue(source)) {
-                    const unsubscribe = source.subscribe(reconcile);
-                    return () => {
-                        unsubscribe?.();
-                        cache.forEach(({ nodes }) => {
-                            removeNodes(nodes);
-                        });
-                        disconnectNodes(emptyNodes);
-                    };
-                }
+                return () => {
+                    unsubscribe?.();
+                    removeMissing(new Map());
+                    disconnectNodes(emptyNodes);
+                };
             },
             () => {
                 const items = source();
-                return items.length > 0
-                    ? items.map((value, idx, arr) => render(value, settable(idx), arr).render()).join('')
-                    : (emptyFragment?.().render() ?? '');
+                if (items.length === 0) return renderEmpty?.().render() ?? '';
+                return items.map((item, idx) => render(item, settable(idx), items).render()).join('');
             },
         );
 
         return Object.assign(struct, {
             $empty: (render: EmptyRenderFn) => {
-                emptyFragment = render;
+                renderEmpty = render;
                 return struct;
             },
         });
     };
 
     return {
-        $as: (render: RenderFn<T>) => createEach((value) => value, render),
-        $withKey: (keyFn: KeyFn<T>) => ({
-            $as: (render: RenderFn<T>) => createEach(keyFn, render),
-        }),
+        $as: (render) => createEach((item) => item, render),
+        $withKey: (keyFn) => ({ $as: (render) => createEach(keyFn, render) }),
     };
 };
-
-/**
- * Computes the longest increasing subsequence (LIS) of the given source
- * indices. Used during reconciliation to determine the minimal set of DOM
- * moves required to update the list.
- *
- * Indices of `-1` denote new items with no previous position and are skipped.
- *
- * @param {Int32Array} sourceIndices - An array mapping each new item's
- * position to its previous position, or `-1` if it is newly inserted.
- *
- * @returns {number[]} The values at the LIS positions in `sourceIndices`.
- */
-function getLIS(sourceIndices: Int32Array): number[] {
-    const predecessors = new Int32Array(sourceIndices.length);
-    const tails: number[] = [];
-
-    predecessors.fill(-1);
-
-    for (let i = 0; i < sourceIndices.length; i++) {
-        const value = sourceIndices[i];
-
-        // New items are not part of the stable subsequence
-        if (value === -1) continue;
-
-        let low = 0;
-        let high = tails.length;
-
-        while (low < high) {
-            const mid = (low + high) >> 1;
-
-            if (sourceIndices[tails[mid]] < value) {
-                low = mid + 1;
-            } else {
-                high = mid;
-            }
-        }
-
-        if (low > 0) {
-            predecessors[i] = tails[low - 1];
-        }
-
-        tails[low] = i;
-    }
-
-    if (tails.length === 0) return [];
-
-    const result = new Array<number>(tails.length);
-    let current = tails[tails.length - 1];
-
-    for (let i = tails.length - 1; i >= 0; i--) {
-        result[i] = current;
-        current = predecessors[current];
-    }
-
-    return result;
-}
