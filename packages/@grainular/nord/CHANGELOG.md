@@ -1,5 +1,11 @@
 # @grainular/nord
 
+## 2.6.2
+
+### Patch Changes
+
+- [#232](https://github.com/Grainular-Nord/nord/pull/232) [`62c95f8`](https://github.com/Grainular-Nord/nord/commit/62c95f83310397c53d333931602062e49b020eba) Thanks [@IamSebastianDev](https://github.com/IamSebastianDev)! - Require `Subscribable.subscribe` to return a cleanup function again. This restores compatibility with grains, so a `Subscribable` can be passed to `derived`, `combined` and `flattened`. Custom sources without cleanup can return `() => {}`.
+
 ## 2.6.1
 
 ### Patch Changes
