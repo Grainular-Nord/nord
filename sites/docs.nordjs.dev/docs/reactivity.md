@@ -23,13 +23,13 @@ A subscribable is a function that returns the current value and exposes a `subsc
 ```ts title="subscribable.ts"
 type Subscribable<T> = {
     (): T;
-    subscribe: (listener: (value: T) => void) => (() => void) | void;
+    subscribe: (listener: (value: T) => void) => () => void;
 };
 ```
 
 Interpolating a subscribable binds it to a text node or attribute. When the value changes, Nørd updates that binding.
 
-Return an unsubscribe function so Nørd can release the listener when the node is removed. The type also accepts `void`, in which case the source must manage the listener’s lifetime.
+Return an unsubscribe function so Nørd can release the listener when the node is removed. If the source has nothing to release, return `() => {}`.
 
 :::Tip{title="Reactivity is explicit"}
 Nørd does not collect dependencies while a component runs. Pass a subscribable to the DOM location that should update, or use a struct when a value controls a region of DOM.
