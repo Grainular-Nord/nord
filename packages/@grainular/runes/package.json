@@ -49,6 +49,7 @@
         "url": "git+https://github.com/Grainular-Nord/nord.git"
     },
     "peerDependencies": {
+        "@grainular/grains": "^2.0.0",
         "@grainular/nord": "^2.6.0"
     }
 }

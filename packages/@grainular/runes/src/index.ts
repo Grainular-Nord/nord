@@ -124,3 +124,6 @@ export { Toolbar } from './composables/toolbars/toolbar.component';
 export { ToolbarGroup } from './composables/toolbars/toolbar-group.component';
 export { ToolbarSeparator } from './composables/toolbars/toolbar-separator.component';
 export type { ToolbarProps, ToolbarOptions, ToolbarGroupProps } from './composables/toolbars/toolbar.types';
+
+export { createTabs } from './interactables/tabs/tabs.factory';
+export type { TabListProps, TabPanelProps, TabProps } from './interactables/tabs/tabs.types';

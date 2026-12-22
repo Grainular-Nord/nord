@@ -4,9 +4,8 @@
 
 ## Suggested first uses
 
-1. Use `Tabs` for Preview and Code. Preserve edited props, the selected syntax and focus when switching panels.
-2. Use `ButtonGroup` for joined actions such as choosing an export format. Keep each action independently focusable.
-3. Use `Link` for documentation navigation. Preserve native anchor behavior and identify the current page.
+1. Use `ButtonGroup` for joined actions such as choosing an export format. Keep each action independently focusable.
+2. Use `Link` for documentation navigation. Preserve native anchor behavior and identify the current page.
 
 ## Deferred domains
 
@@ -62,7 +61,7 @@ An interactable coordinates state, focus or keyboard behavior across elements. P
 | Component                                       | Status      | Interaction contract                                                                      |
 | ----------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
 | [Popover](src/interactables/popover/popover.md) | Implemented | `createPopover` connects a trigger, panel and close action through the native Popover API |
-| Tabs                                            | Next        | One active panel, linked tabs and panels, arrow navigation and predictable focus          |
+| [Tabs](src/interactables/tabs/tabs.md)          | Implemented | `createTabs` returns connected parts with one active panel and arrow navigation           |
 | Dialog                                          | Proposed    | Native modal dialog with initial focus, cancellation and focus return                     |
 | Accordion                                       | Proposed    | Coordinate disclosure items with single or multiple open panels                           |
 | Tooltip                                         | Proposed    | Describe a trigger on hover and focus, with Escape dismissal                              |

@@ -2,7 +2,7 @@ import { theme } from '../theme';
 import { appearance } from './appearance';
 import { combined, derived, grain } from '@grainular/grains';
 import { html, on, $render } from '@grainular/nord';
-import { Button } from '@grainular/runes';
+import { createTabs } from '@grainular/runes';
 import { previewFor, type PlaygroundConfig } from './preview';
 import { readValues, source, type Values } from './examples';
 
@@ -21,17 +21,16 @@ export default function Playground({ name, playground }: { name: string; playgro
     const query = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
     const props = grain(readValues(preview.fields, query));
     const { mode, button: appearanceButton } = appearance(query.get('mode'));
-    const code = grain(false);
+    const { selected: view, TabList, Tab, TabPanel } = createTabs(['preview', 'code']);
     const tags = grain(prefersTags());
     const status = grain('');
     const output = derived(combined([props, tags, theme]), ([values, useTags, selected]) => {
         const example = preview.example(values);
-        return source(name, example.props, useTags, selected, example.children);
+        return source(name, example.props, useTags, selected, example.children, playground.factory);
     });
 
     const highlighter = grain<typeof import('./highlight').highlight | null>(null);
-    const showCode = async () => {
-        code.set(true);
+    const loadHighlighter = async () => {
         if (highlighter()) return;
         try {
             const { highlight } = await import('./highlight');
@@ -41,8 +40,11 @@ export default function Playground({ name, playground }: { name: string; playgro
             status.set('Syntax highlighting unavailable');
         }
     };
-    const formatted = derived(combined([output, highlighter, code]), ([text, highlight, visible]) =>
-        visible && highlight ? highlight(text) : html`${text}`,
+    view.subscribe((selected) => {
+        if (selected === 'code') void loadHighlighter();
+    });
+    const formatted = derived(combined([output, highlighter, view]), ([text, highlight, selected]) =>
+        selected === 'code' && highlight ? highlight(text) : html`${text}`,
     );
 
     const canvas = grain(preview.example(props()).render());
@@ -149,8 +151,11 @@ export default function Playground({ name, playground }: { name: string; playgro
     };
     return html`<section class="runes-lab" aria-label="Component playground" data-runes-theme="runes">
         <div class="lab-tools">
-            ${Button({ children: 'Preview', size: 'sm', style: 'ghost', pressed: derived(code, (v) => !v), onClick: () => code.set(false) })}
-            ${Button({ children: 'Code', size: 'sm', style: 'ghost', pressed: code, onClick: showCode })}
+            ${TabList({
+                label: 'View',
+                class: 'lab-tabs',
+                children: [Tab({ value: 'preview', children: 'Preview' }), Tab({ value: 'code', children: 'Code' })],
+            })}
             <span class="lab-space"></span>
             ${appearanceButton}
             <button type="button" ${on('click', reset)}>Reset</button>
@@ -180,26 +185,30 @@ export default function Playground({ name, playground }: { name: string; playgro
         </div>
         <div class="lab-body">
             <div class="lab-stage">
-                <div
-                    class="lab-canvas"
-                    hidden="${code}"
-                    data-runes-theme="${theme}"
-                    data-theme="${mode}"
-                    ${on('toggle', syncDisclosure, { capture: true })}
-                >
-                    ${$render(canvas)}
-                </div>
-                <div class="lab-code" hidden="${derived(code, (v) => !v)}">
-                    <div class="lab-tools">
-                        <select aria-label="Example syntax" ${on('change', changeSyntax)}>
-                            <option value="ts">TypeScript</option>
-                            <option value="nord" selected="${tags()}">.nord · experimental</option>
-                        </select>
-                        <span class="lab-space"></span>
-                        <button type="button" ${on('click', () => copy(output(), 'Code copied'))}>Copy code</button>
-                    </div>
-                    <pre tabindex="0"><code>${$render(formatted)}</code></pre>
-                </div>
+                ${TabPanel({
+                    value: 'preview',
+                    children: html`<div
+                        class="lab-canvas"
+                        data-runes-theme="${theme}"
+                        data-theme="${mode}"
+                        ${on('toggle', syncDisclosure, { capture: true })}
+                    >
+                        ${$render(canvas)}
+                    </div>`,
+                })}
+                ${TabPanel({
+                    value: 'code',
+                    class: 'lab-code',
+                    children: html`<div class="lab-tools">
+                            <select aria-label="Example syntax" ${on('change', changeSyntax)}>
+                                <option value="ts">TypeScript</option>
+                                <option value="nord" selected="${tags()}">.nord · experimental</option>
+                            </select>
+                            <span class="lab-space"></span>
+                            <button type="button" ${on('click', () => copy(output(), 'Code copied'))}>Copy code</button>
+                        </div>
+                        <pre tabindex="0"><code>${$render(formatted)}</code></pre>`,
+                })}
                 <output role="status">${status}</output>
             </div>
             <div class="lab-controls">${$render(fields)}</div>

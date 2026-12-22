@@ -119,6 +119,12 @@
         --runes-table-cell-padding: var(--runes-space-5) var(--runes-space-6);
         --runes-table-font-size: var(--runes-font-size-md);
 
+        --runes-tabs-font-size: var(--runes-font-size-md);
+        --runes-tabs-gap: var(--runes-space-6);
+        --runes-tabs-indicator-width: var(--runes-line-medium);
+        --runes-tabs-list-gap: var(--runes-space-2);
+        --runes-tabs-tab-padding: var(--runes-space-4) var(--runes-space-6);
+
         --runes-toolbar-background: var(--runes-surface);
         --runes-toolbar-border: var(--runes-border-width) solid var(--runes-border);
         --runes-toolbar-gap: var(--runes-space-2);

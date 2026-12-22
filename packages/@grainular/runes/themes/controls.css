@@ -379,6 +379,46 @@
                 margin-block-start: var(--runes-empty-actions-offset);
             }
         }
+        [data-rune='tabs'] {
+            display: flex;
+            gap: var(--runes-tabs-list-gap);
+            margin-block-end: var(--runes-tabs-gap);
+            overflow-x: auto;
+            border-block-end: var(--runes-border-width) solid var(--runes-border);
+            > [data-part='tab'] {
+                flex: none;
+                padding: var(--runes-tabs-tab-padding);
+                border: 0;
+                border-block-end: var(--runes-tabs-indicator-width) solid transparent;
+                background: none;
+                color: var(--runes-text-muted);
+                font: var(--runes-title-weight) var(--runes-tabs-font-size) / var(--runes-inline-line-height)
+                    var(--runes-font);
+                cursor: pointer;
+                &:hover:enabled {
+                    color: var(--runes-text);
+                }
+                &[aria-selected='true'] {
+                    border-block-end-color: var(--runes-accent);
+                    color: var(--runes-text);
+                }
+                &:disabled {
+                    opacity: var(--runes-disabled-opacity);
+                    cursor: not-allowed;
+                }
+                &:focus-visible {
+                    outline: var(--runes-focus-width) solid var(--runes-focus-color, var(--runes-accent));
+                    /* The scrollable list would clip an outer ring. */
+                    outline-offset: calc(-1 * var(--runes-focus-width));
+                }
+                @media (forced-colors: active) {
+                    border-block-end-color: Canvas;
+                    &[aria-selected='true'] {
+                        border-block-end-color: Highlight;
+                    }
+                }
+            }
+        }
         [data-rune='toolbar'] {
             gap: var(--runes-toolbar-gap);
             &[data-style='outline'] {

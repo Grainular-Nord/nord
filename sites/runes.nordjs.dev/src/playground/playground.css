@@ -26,12 +26,6 @@
         gap: 0.3rem;
         padding: 0.65rem 0.8rem;
         border-bottom: 1px solid var(--aurora-border);
-        & button[aria-pressed='false'] {
-            color: var(--aurora-text-muted);
-        }
-        & button[aria-pressed='true'] {
-            background: color-mix(in srgb, var(--runes-accent) 10%, transparent);
-        }
         & button:not([data-rune]) {
             border: 0;
             background: transparent;
@@ -43,6 +37,14 @@
             &:hover {
                 color: var(--aurora-text);
                 background: var(--aurora-border-subtle);
+            }
+        }
+        & button[role='tab'] {
+            padding-inline: 0.75rem;
+            font-weight: 550;
+            &[aria-selected='true'] {
+                color: var(--aurora-text);
+                background: color-mix(in srgb, var(--runes-accent) 10%, transparent);
             }
         }
         & .lab-appearance {
@@ -59,6 +61,12 @@
             line-height: 1;
         }
     }
+    & .lab-tabs {
+        gap: inherit;
+        margin: 0;
+        border: 0;
+        overflow: visible;
+    }
     & .lab-space {
         flex: 1;
     }
@@ -70,6 +78,10 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         position: relative;
+    }
+    & .lab-stage > [role='tabpanel']:not(.lab-code, [hidden]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
     }
     & .lab-canvas {
         display: grid;
@@ -94,6 +106,10 @@
             inline-size: min(100%, 12rem);
             border: 1px dashed currentcolor;
             overflow-wrap: anywhere;
+        }
+        &:has(> [role='tablist']) {
+            align-content: center;
+            justify-items: stretch;
         }
         & [data-rune='scroll-area'] {
             inline-size: min(100%, 16rem);
