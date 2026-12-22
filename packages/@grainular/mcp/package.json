@@ -1,6 +1,6 @@
 {
     "name": "@grainular/mcp",
-    "version": "2.6.1",
+    "version": "2.6.2",
     "description": "MCP server exposing the Nørd documentation and installed API signatures to AI agents and editors.",
     "type": "module",
     "packageManager": "npm@11.6.0",

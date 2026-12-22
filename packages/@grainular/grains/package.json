@@ -1,6 +1,6 @@
 {
     "name": "@grainular/grains",
-    "version": "2.6.1",
+    "version": "2.6.2",
     "type": "module",
     "packageManager": "npm@11.6.0",
     "main": "./dist/cjs/index.cjs",
