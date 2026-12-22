@@ -148,13 +148,16 @@ for (const { name, slug } of componentPages()) {
         ]) {
             const example = preview.example(readValues(preview.fields, query));
             const expected = renderToString(example.render).trim();
-            const ts = source(name, example.props, false, 'headless', example.children);
-            const tags = source(name, example.props, true, 'headless', example.children);
+            const ts = source(name, example.props, false, 'headless', example.children, config.factory);
+            const tags = source(name, example.props, true, 'headless', example.children, config.factory);
             const compiled = transform(tags, { filename: 'example.nord' }).code;
-            assert.equal(await renderExample(ts), expected);
+            // Factories create new IDs for every instance and place their parts in a template.
+            const stable = (html) =>
+                config.factory ? html.replace(/tabs-\d+/g, 'tabs').replace(/>\s+</g, '><') : html;
+            assert.equal(stable(await renderExample(ts)), stable(expected));
             // Indentation between nested component tags becomes a whitespace text node.
             const actual = await renderExample(compiled);
-            const normalize = (html) => (config.children ? html.replace(/>\s+</g, '><') : html);
+            const normalize = (html) => (config.children ? stable(html).replace(/>\s+</g, '><') : html);
             assert.equal(normalize(actual), normalize(expected));
         }
     });

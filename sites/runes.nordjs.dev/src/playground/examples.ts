@@ -5,6 +5,8 @@ type Field =
 export type Fields = Record<string, Field>;
 export type Values = Record<string, string | boolean | number>;
 export type ChildExample = { component: string; props: Values; children?: ChildExample[] };
+// A factory such as createTabs, whose parts replace the root component.
+export type Factory = { name: string; values: string[] };
 type Props = Record<string, unknown>;
 
 export function readValues(fields: Fields, query = new URLSearchParams()): Values {
@@ -73,20 +75,43 @@ function call(name: string, props: Props, children: ChildExample[] = [], depth =
     return name + '({\n' + args.map((arg) => pad + '    ' + arg + ',').join('\n') + '\n' + pad + '})';
 }
 
-export function source(name: string, props: Props, tags: boolean, theme: string, children: ChildExample[] = []) {
-    const components = new Set([name]);
+export function source(
+    name: string,
+    props: Props,
+    tags: boolean,
+    theme: string,
+    children: ChildExample[] = [],
+    factory?: Factory,
+) {
+    const components = new Set(factory ? [] : [name]);
     function collect(child: ChildExample) {
         components.add(child.component);
         child.children?.forEach(collect);
     }
     children.forEach(collect);
-    const names = [...components];
+    const names = factory ? [factory.name] : [...components];
     const line = `import { ${names.join(', ')} } from '@grainular/runes';`;
     const imports = [
         line.length <= width ? line : `import {\n    ${names.join(',\n    ')},\n} from '@grainular/runes';`,
     ];
-    if (tags) imports.unshift("import { html } from '@grainular/nord';");
+    if (tags || factory) imports.unshift("import { html } from '@grainular/nord';");
     if (theme !== 'headless') imports.push(`import '@grainular/runes/themes/${theme}.css';`);
+    if (factory) {
+        const parts = children.map((child) =>
+            tags
+                ? tag(child.component, child.props, child.children, 2)
+                : '${' + call(child.component, child.props, child.children, 2) + '}',
+        );
+        const values = factory.values.map((value) => JSON.stringify(value)).join(', ');
+        return `${imports.join('\n')}
+
+export const Example = () => {
+    const { ${[...components].join(', ')} } = ${factory.name}([${values}]);
+    return html\`
+        ${parts.join('\n        ')}
+    \`;
+};`;
+    }
     const body = tags ? 'html`\n    ' + tag(name, props, children) + '\n`' : call(name, props, children);
     return imports.join('\n') + '\n\nexport const Example = () => ' + body + ';';
 }

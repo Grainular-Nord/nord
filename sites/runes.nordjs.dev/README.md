@@ -30,6 +30,8 @@ Fields map directly to props. A boolean creates a checkbox, a list of options cr
 
 Describe composables with a tree of `playground.children`. Each entry names a public `component` and can supply static `props`, nested `children` and a `bind` map from prop names to field names. For example, `bind: { children: footer }` sends the footer field to the button inside `CardFooter`. Bound fields stay off the root. Set `optional: true` to omit a part when a text prop is blank. Wrappers disappear when all their children are omitted. The preview, TypeScript and `.nord` examples share the resulting tree.
 
+For an interactable, set `playground.factory` to the exported factory and the values it registers, as in `tabs.md`. The entries in `children` then name the parts it returns, and the example has no root component.
+
 The gallery pairs `variant` with `style`, `underline` or `size` when available. Set `gallery` to override field defaults in the table.
 
 The Tokens section on each page lists the custom properties named after the component, such as `--runes-card-padding` for Card. `src/tokens.ts` reads them from `definitions.css` and the two theme files in the Runes package.
