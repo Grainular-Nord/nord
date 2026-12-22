@@ -154,3 +154,6 @@ html[data-theme='dark'] :is(.runes-intro, .runes-demo section, .runes-lab, .comp
 .aurora-markdown .runes-demo {
     margin-block: 1.5rem;
 }
+.component-tokens code {
+    white-space: nowrap;
+}

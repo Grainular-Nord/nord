@@ -1,8 +1,9 @@
 import { readData } from '@grainular/aurora/runtime';
 import type { ComponentPage } from './pages';
 import type { PlaygroundConfig } from './playground/preview';
+import type { Token } from './tokens';
 
-type Page = ComponentPage & { playground?: PlaygroundConfig };
+type Page = ComponentPage & { playground?: PlaygroundConfig; tokens: Token[] };
 
 export const currentComponent = () =>
     readData<Page>('component', {

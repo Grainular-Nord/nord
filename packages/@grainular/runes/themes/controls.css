@@ -327,8 +327,8 @@
             min-inline-size: 0;
             padding: var(--runes-empty-padding);
             border-radius: var(--runes-radius);
-            border: var(--runes-empty-border, none);
-            background: var(--runes-empty-background, none);
+            border: var(--runes-empty-border);
+            background: var(--runes-empty-background);
             color: var(--runes-text);
             text-align: center;
             > [data-part='icon'] {

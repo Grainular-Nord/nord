@@ -63,6 +63,8 @@
         --runes-details-padding-inline: var(--runes-space-7);
 
         --runes-empty-actions-offset: var(--runes-space-6);
+        --runes-empty-background: none;
+        --runes-empty-border: none;
         --runes-empty-content-width: var(--runes-measure-short);
         --runes-empty-gap: var(--runes-space-4);
         --runes-empty-icon-box-size: var(--runes-space-20);

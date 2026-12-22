@@ -8,6 +8,7 @@ import { transform } from '@grainular/preprocessor';
 import { parse } from 'yaml';
 import { previewFor } from '../src/playground/preview.ts';
 import { componentPages } from '../src/pages.ts';
+import { componentTokens } from '../src/tokens.ts';
 import { resolveTheme } from '../src/theme.ts';
 import { source, readValues } from '../src/playground/examples.ts';
 
@@ -72,6 +73,15 @@ test('progress links preserve zero, reject invalid values and omit the value whe
     assert.ok(!('value' in unknown));
     assert.ok(!('indeterminate' in unknown));
     assert.equal(unknown.max, 100);
+});
+
+test('components list the custom properties named after them', () => {
+    const slugs = componentPages().map(({ slug }) => slug);
+    const names = (slug) => componentTokens(slug, slugs).map(({ name }) => name);
+    assert.ok(names('card').includes('--runes-card-padding'));
+    assert.deepEqual(names('button-group'), ['--runes-button-group-text-padding']);
+    assert.ok(!names('button').includes('--runes-button-group-text-padding'));
+    assert.deepEqual(names('visually-hidden'), []);
 });
 
 test('nested Card tags preserve explicit parts without an additional content wrapper', async () => {

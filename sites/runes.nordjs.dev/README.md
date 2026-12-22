@@ -32,4 +32,6 @@ Describe composables with a tree of `playground.children`. Each entry names a pu
 
 The gallery pairs `variant` with `style`, `underline` or `size` when available. Set `gallery` to override field defaults in the table.
 
+The Tokens section on each page lists the custom properties named after the component, such as `--runes-card-padding` for Card. `src/tokens.ts` reads them from `definitions.css` and the two theme files in the Runes package.
+
 The site imports `@grainular/runes` by name. Rebuild the package after changing its implementation.
