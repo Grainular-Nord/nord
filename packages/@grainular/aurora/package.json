@@ -30,14 +30,14 @@
     "@grainular/grains": "*",
     "@grainular/nord": "*",
     "@types/bun": "latest",
-    "@types/node": "^26.6.6",
-    "vite": "^8.3.5",
-    "@tsdown/css": "^0.23.3",
-    "tsdown": "^0.23.3",
+    "@types/node": "^26.6.12",
+    "vite": "^8.4.2",
+    "@tsdown/css": "^0.23.10",
+    "tsdown": "^0.23.10",
     "typescript": "^7"
   },
   "dependencies": {
-    "@shikijs/rehype": "^4.5.0",
+    "@shikijs/rehype": "^4.6.1",
     "shiki": "^4.0.2",
     "unist-util-visit": "^5.2.0",
     "vite-plugin-nord-md": "*"
