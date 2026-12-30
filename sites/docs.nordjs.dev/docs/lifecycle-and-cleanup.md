@@ -27,7 +27,7 @@ import { App } from './app';
 const dispose = mount(App, { to: document.querySelector('#app') });
 ```
 
-The mount target is the root of Nørd’s lifecycle observer. After removing the rendered nodes, call `dispose()` to process pending cleanup and stop observing. Calling it alone leaves the DOM in place.
+Call `dispose()` to remove the nodes rendered by this mount, run their cleanup callbacks, and stop observing the target. You can call it more than once. If another application has since mounted into the same target, disposing the first one leaves the new application in place.
 
 ## Component evaluation
 
