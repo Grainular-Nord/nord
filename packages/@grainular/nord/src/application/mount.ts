@@ -1,4 +1,5 @@
 import type { PureComponent } from '../component/component-types';
+import { disconnectNodes } from '../internals/disconnect-nodes';
 import { createLifecycleObserver } from './lifecycle-observer';
 
 type MountOptions = {
@@ -12,8 +13,8 @@ type MountOptions = {
  * mount target is a valid `Element` or `DocumentFragment`.
  *
  * Mounting replaces the target’s children synchronously. The lifecycle
- * observer runs mounted callbacks after the nodes connect. Remove the
- * rendered nodes before calling the returned disposer.
+ * observer runs mounted callbacks after the nodes connect. Call the
+ * returned disposer to remove this application's nodes and run cleanup.
  *
  * @param {PureComponent} component - The component to mount.
  * @param {MountOptions} options - Mount options. `to` specifies the target
@@ -22,8 +23,8 @@ type MountOptions = {
  * @throws {ReferenceError} If the target element is null, undefined, or not
  * a valid `Element` or `DocumentFragment`.
  *
- * @returns {() => void} A dispose function that disconnects the lifecycle
- * observer created during mount.
+ * @returns {() => void} A function that unmounts this application and
+ * disconnects its lifecycle observer.
  *
  * @example
  * ```ts
@@ -54,12 +55,16 @@ export const mount = (component: PureComponent, { to: target }: MountOptions) =>
     const dispose = lifecycle.connect(target);
     component().hydrate(anchor, { lifecycle });
 
-    // Update the nodes and render the application
-    // to the actual dom. This will remove all
-    // existing nodes, meaning if there was a ssr
-    // render beforehand, it's now gone
+    // Inserting the fragment empties it. Keep only this mount's roots so
+    // disposing an old application cannot clear a newer one in the same target.
+    let roots: ChildNode[] | null = Array.from(fragment.childNodes);
     target.replaceChildren(fragment);
 
-    // Return a cleanup fn.
-    return () => dispose();
+    return () => {
+        if (!roots) return;
+        const nodes = roots;
+        roots = null;
+        disconnectNodes(nodes);
+        dispose();
+    };
 };
