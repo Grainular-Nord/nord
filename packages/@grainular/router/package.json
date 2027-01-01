@@ -19,8 +19,8 @@
         "@grainular/nord": "*",
         "@repository/config": "*",
         "@types/bun": "latest",
-        "tsdown": "^0.23.3",
-        "typescript": "7.0.2"
+        "tsdown": "^0.23.13",
+        "typescript": "7.1.2"
     },
     "peerDependencies": {
         "@grainular/nord": "^2.0.0",
