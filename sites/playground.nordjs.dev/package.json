@@ -9,14 +9,14 @@
     "docs:preview": "aurora preview"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "dependencies": {
     "@grainular/aurora": "*",
     "@grainular/codemirror": "*",
     "@grainular/grains": "*",
     "@grainular/nord": "*",
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.3"
   }
 }
